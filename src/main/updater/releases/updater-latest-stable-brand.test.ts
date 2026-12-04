@@ -83,9 +83,9 @@ describe('latest stable release lookup under the brand', () => {
     const requested: string[] = []
     serveLatestRedirect(`/${MAIN_RELEASE_REPO}/releases/tag/oxeeui-v0.4.243`, requested)
     serveManifests()
-    const { fetchLatestStableReleaseTag } = await import('./updater-prerelease-feed')
+    const { fetchLatestStableReleaseTag } = await import('./updater-latest-stable-release')
 
-    expect(await fetchLatestStableReleaseTag()).toBe('oxeeui-v0.4.243')
+    expect((await fetchLatestStableReleaseTag('0.4.200')).tag).toBe('oxeeui-v0.4.243')
     expect(requested[0]).toBe(LATEST_URL)
   })
 
@@ -93,8 +93,8 @@ describe('latest stable release lookup under the brand', () => {
     // Negative control: a redirect off this repo must never pin the feed.
     serveLatestRedirect(`/${'stablyai'}/${'orca'}/releases/tag/v1.4.243`, [])
     serveManifests()
-    const { fetchLatestStableReleaseTag } = await import('./updater-prerelease-feed')
+    const { fetchLatestStableReleaseTag } = await import('./updater-latest-stable-release')
 
-    expect(await fetchLatestStableReleaseTag()).toBeNull()
+    expect((await fetchLatestStableReleaseTag('0.4.200')).tag).toBeNull()
   })
 })

@@ -54,20 +54,23 @@ const HOOKS: [file: string, markers: string[]][] = [
   // in this repo win instead, and every update check ends in "not ready".
   // src/main/updater/releases/updater-prerelease-feed-brand-tags.test.ts is the
   // regression test.
+  // The feed reader moved into the readiness module upstream; the prerelease feed
+  // keeps re-exporting the brand-aware normalizer its callers import.
+  ['src/main/updater/releases/updater-prerelease-feed.ts', ['export { normalizeTagToVersion }']],
+  // The readiness probe reads the releases feed and checks a release's installers
+  // exist before offering it. Upstream wrote its own feed, tag pattern and download
+  // base here, so every update would have been found, probed and judged against
+  // another product's releases.
   [
-    'src/main/updater/releases/updater-prerelease-feed.ts',
-    [
-      'MAIN_RELEASE_REPO',
-      'MAIN_RELEASE_TAG_HREF_RE',
-      'MAIN_RELEASE_LATEST_TAG_PATH_RE',
-      'selectOwnReleaseTags',
-      'export { normalizeTagToVersion }'
-    ]
+    'src/main/updater/releases/updater-release-readiness.ts',
+    ['MAIN_RELEASE_REPO', 'MAIN_RELEASE_TAG_HREF_RE', 'selectOwnReleaseTags']
   ],
-  // The readiness probe that checks a release's installers exist before offering
-  // it. Upstream wrote its own download base here, so every update would have
-  // been probed, and judged, against another product's release assets.
-  ['src/main/updater/releases/updater-release-readiness.ts', ['MAIN_RELEASE_REPO']],
+  // The stable fallback's Latest-release lookup; upstream's literal resolves another
+  // product's tag. updater-latest-stable-brand.test.ts drives it.
+  [
+    'src/main/updater/releases/updater-latest-stable-release.ts',
+    ['MAIN_RELEASE_REPO', 'MAIN_RELEASE_LATEST_TAG_PATH_RE']
+  ],
   [
     'src/renderer/src/components/settings/navigation/useSettingsNavigationMetadata.ts',
     ['isBrandSettingsSectionHidden']

@@ -92,10 +92,12 @@ describe('update feed', () => {
   // drives the lookup itself.
   it('resolves the stable fallback against the brand repository', () => {
     const feed = readFileSync(
-      resolve('src/main/updater/releases/updater-prerelease-feed.ts'),
+      resolve('src/main/updater/releases/updater-latest-stable-release.ts'),
       'utf8'
     )
-    expect(feed).toContain('`https://github.com/${MAIN_RELEASE_REPO}/releases/latest`')
+    expect(feed).toContain(
+      'const LATEST_RELEASE_URL = `https://github.com/${MAIN_RELEASE_REPO}/releases/latest`'
+    )
     expect(feed).toContain('target.pathname.match(MAIN_RELEASE_LATEST_TAG_PATH_RE)')
   })
 })

@@ -3,6 +3,8 @@ import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { createKatexWoff2OnlyPlugin } from './config/build-plugins/katex-woff2-only'
+import { createMinifyLocaleJsonPlugin } from './config/build-plugins/minify-locale-json'
 import { createPdfjsViewerAssetsPlugin } from './config/build-plugins/pdfjs-viewer-assets'
 import { createViteCacheRetentionPlugin } from './config/build-plugins/vite-cache-retention'
 import {
@@ -21,12 +23,13 @@ export default defineConfig({
   plugins: [
     react(reactPluginOptions()),
     tailwindcss(),
+    createKatexWoff2OnlyPlugin(),
+    createMinifyLocaleJsonPlugin(),
     createPdfjsViewerAssetsPlugin(),
     createViteCacheRetentionPlugin(),
     brandHtmlTitle()
   ],
   define: {
-    ORCA_FEATURE_WALL_ENABLED: 'true',
     ORCA_BUILD_COMMIT: JSON.stringify(resolveBuildSourceCommit())
   },
   resolve: {
@@ -46,12 +49,17 @@ export default defineConfig({
     emptyOutDir: true,
     reportCompressedSize: false,
     chunkSizeWarningLimit: RENDERER_CHUNK_SIZE_WARNING_LIMIT_KB,
+    target: 'es2020',
     rollupOptions: {
       input: resolve('src/renderer/web-index.html'),
-      onwarn: ignoreIneffectiveDynamicImport
+      onwarn: ignoreIneffectiveDynamicImport,
+      output: { charset: 'ascii' }
     }
   },
   worker: {
-    format: 'es'
+    format: 'es',
+    rollupOptions: {
+      output: { charset: 'ascii' }
+    }
   }
 })
