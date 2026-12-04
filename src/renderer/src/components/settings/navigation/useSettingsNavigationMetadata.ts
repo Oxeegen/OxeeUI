@@ -59,6 +59,7 @@ import { useTranslate, type Translate } from '@/i18n/use-translate'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
+import { isBrandSettingsSectionHidden } from '@brand/settings/hidden-sections'
 
 export function buildSettingsNavigationMetadata(
   {
@@ -275,7 +276,7 @@ export function useSettingsNavigationMetadata(
               }
             },
             t
-          )
+          ).filter((section) => !isBrandSettingsSectionHidden(section.id))
         : NO_SETTINGS_NAV_SECTIONS,
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- translate() inside buildSettingsNavigationMetadata reads the UI language and catalogs implicitly.
     [

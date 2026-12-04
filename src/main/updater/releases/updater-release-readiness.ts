@@ -1,8 +1,11 @@
 import { net } from 'electron'
 import { parse } from 'yaml'
 import {
+  MAIN_RELEASE_REPO,
+  MAIN_RELEASE_TAG_HREF_RE,
   getUpdateManifestNamesForPlatform,
   normalizeTagToVersion,
+  selectOwnReleaseTags,
   WINDOWS_ARM64_UPDATE_CHANNEL
 } from '../../../shared/updater/release-channel'
 import type { RemoteServerUpdateInstallMode } from '../../../shared/remote-runtime/host-catalog/remote-server-update'
@@ -11,10 +14,13 @@ import { isWindowsArm64 } from '../../windows-arm64'
 import { compareVersions, isValidVersion } from './updater-fallback'
 import { raceWithAbort, type DatedReleaseTag } from './updater-release-delay'
 
-const ATOM_FEED_URL = 'https://github.com/stablyai/orca/releases.atom'
+// Why derived rather than literal: the feed must be this product's own releases,
+// or an up-to-date build reads another product's higher versions as updates.
+const ATOM_FEED_URL = `https://github.com/${MAIN_RELEASE_REPO}/releases.atom`
 // Atom includes stable and prerelease tags without channel filtering.
 const ENTRY_RE = /<entry>([\s\S]*?)<\/entry>/g
-const TAG_HREF_RE = /href="https:\/\/github\.com\/stablyai\/orca\/releases\/tag\/([^"]+)"/
+// Why the brand pattern: upstream's literal repo would match none of this product's tags.
+const TAG_HREF_RE = MAIN_RELEASE_TAG_HREF_RE
 const ENTRY_UPDATED_RE = /<updated>([^<]+)<\/updated>/
 let inFlightFeedFetch: Promise<DatedReleaseTag[] | null> | null = null
 const inFlightAssetHeads = new Map<string, Promise<ReleaseReadiness>>()
@@ -48,8 +54,10 @@ export async function fetchReleaseFeedTags(
           tags.push({ tag, version, releasedAt: Number.isNaN(releasedAt) ? null : releasedAt })
         }
       }
-      tags.sort((left, right) => compareVersions(right.version, left.version))
-      return tags
+      // Why: this repo also lists the tags it was forked from; see selectOwnReleaseTags.
+      const feedTags = selectOwnReleaseTags(tags)
+      feedTags.sort((left, right) => compareVersions(right.version, left.version))
+      return feedTags
     } catch {
       return null
     }
@@ -63,7 +71,9 @@ export async function fetchReleaseFeedTags(
   return raceWithAbort(load, signal)
 }
 
-const RELEASES_DOWNLOAD_BASE = 'https://github.com/stablyai/orca/releases/download'
+// Why derived rather than literal: updates must download from this product's own
+// releases; upstream's literal would fetch another product's installers.
+const RELEASES_DOWNLOAD_BASE = `https://github.com/${MAIN_RELEASE_REPO}/releases/download`
 export const FETCH_TIMEOUT_MS = 5000
 
 export function getReleaseDownloadUrl(tag: string): string {
@@ -195,7 +205,9 @@ async function getReleaseAssetReadiness(
     forceManualRedirect ||
     (process.platform === 'win32' &&
       (isRelativeAsset ||
-        /^https:\/\/github\.com\/stablyai\/orca\/releases\/download\//i.test(assetName)))
+        // Why derived: a literal here named upstream's repo, so an absolute asset URL
+        // on this product's own releases took the slower non-GitHub probe instead.
+        assetName.toLowerCase().startsWith(`${RELEASES_DOWNLOAD_BASE}/`.toLowerCase())))
   const assetUrl = isRelativeAsset
     ? getReleaseAssetUrl(tag, assetName.split('/').findLast(Boolean) ?? assetName)
     : assetName
