@@ -69,6 +69,7 @@ concurrency:
 jobs:
   changes:
     if: >-
+      github.repository == 'stablyai/orca' && (
       github.event_name == 'push' ||
       (github.event_name == 'pull_request' && github.event.pull_request.draft != true)
     runs-on: ubuntu-latest
@@ -155,8 +156,10 @@ jobs:
     # Missing/failed detection runs the full matrix; scheduled and manual runs stay unconditional.
     # Drafts re-trigger at readiness; inherited caller events must not depend on PR fields.
     if: >-
-      ${{ !cancelled() && needs.changes.outputs.should_run != 'false' &&
-      (github.event_name != 'pull_request' || github.event.pull_request.draft != true) }}
+      ${{ github.repository == 'stablyai/orca' && (
+       !cancelled() && needs.changes.outputs.should_run != 'false' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.draft != true) 
+      ) }}
     strategy:
       fail-fast: false
       matrix:
@@ -488,7 +491,8 @@ jobs:
   mobile_web_bundle:
     needs: changes
     if: >-
-      ${{ !cancelled() && needs.changes.outputs.should_run != 'false' &&
+      ${{ github.repository == 'stablyai/orca' && (
+       !cancelled() && needs.changes.outputs.should_run != 'false' &&
       needs.changes.outputs.qualification != 'false' &&
       (github.event_name != 'pull_request' || github.event.pull_request.draft != true) }}
     runs-on: ubuntu-latest
@@ -517,11 +521,13 @@ jobs:
       cancel-in-progress: ${{ github.event_name == 'push' && !inputs.build_template && inputs.ref == '' }}
     # Each Linux lane owns its inputs; the template still requires every lane to pass.
     if: >-
-      ${{ !cancelled() &&
+      ${{ github.repository == 'stablyai/orca' && (
+       !cancelled() &&
       needs.changes.outputs.should_run != 'false' &&
       needs.changes.outputs.qualification != 'false' &&
       needs.mobile_web_bundle.result == 'success' &&
-      (github.event_name != 'pull_request' || github.event.pull_request.draft != true) }}
+      (github.event_name != 'pull_request' || github.event.pull_request.draft != true) 
+      ) }}
     strategy:
       fail-fast: false
       matrix:
@@ -625,7 +631,8 @@ jobs:
       group: node-server-linux_glibc217_compat-${{ github.event_name == 'push' && !inputs.build_template && inputs.ref == '' && github.ref || github.run_id }}
       cancel-in-progress: ${{ github.event_name == 'push' && !inputs.build_template && inputs.ref == '' }}
     if: >-
-      ${{ !cancelled() &&
+      ${{ github.repository == 'stablyai/orca' && (
+       !cancelled() &&
       needs.changes.outputs.should_run != 'false' &&
       needs.changes.outputs.qualification != 'false' &&
       (github.event_name != 'pull_request' || github.event.pull_request.draft != true) &&
@@ -684,11 +691,13 @@ jobs:
       group: node-server-linux_musl-${{ matrix.os }}-${{ github.event_name == 'push' && !inputs.build_template && inputs.ref == '' && github.ref || github.run_id }}
       cancel-in-progress: ${{ github.event_name == 'push' && !inputs.build_template && inputs.ref == '' }}
     if: >-
-      ${{ !cancelled() &&
+      ${{ github.repository == 'stablyai/orca' && (
+       !cancelled() &&
       needs.changes.outputs.should_run != 'false' &&
       needs.changes.outputs.qualification != 'false' &&
       needs.mobile_web_bundle.result == 'success' &&
-      (github.event_name != 'pull_request' || github.event.pull_request.draft != true) }}
+      (github.event_name != 'pull_request' || github.event.pull_request.draft != true) 
+      ) }}
     strategy:
       fail-fast: false
       matrix:
@@ -831,7 +840,7 @@ jobs:
   # Design D2: the desktop ships every target's addons, merged from the lanes that qualified them.
   desktop_template:
     needs: changes
-    if: ${{ !cancelled() && inputs.build_template }}
+    if: ${{ github.repository == 'stablyai/orca' && (!cancelled() && inputs.build_template) }}
     permissions:
       contents: read
       actions: read

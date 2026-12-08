@@ -29,6 +29,7 @@ concurrency:
 
 jobs:
   submit-gradle-dependencies:
+    if: github.repository == 'stablyai/orca'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
 

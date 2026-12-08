@@ -12,12 +12,13 @@ import {
   type DatedReleaseTag,
   type ReleaseDelayResult
 } from './updater-release-delay'
+import { normalizeTagToVersion } from '../../../shared/updater/release-channel'
+
+// Why re-exported: callers and tests import it from this module; the brand-aware
+// version (it reads this product's `oxeeui-v` tags) lives with the release helpers.
+export { normalizeTagToVersion }
 
 const MAX_MANIFEST_PROBE_CANDIDATES = 6
-
-export function normalizeTagToVersion(tag: string): string {
-  return tag.replace(/^v/i, '')
-}
 
 type ReleaseFeedTag = DatedReleaseTag
 

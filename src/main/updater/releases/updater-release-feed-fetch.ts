@@ -1,13 +1,21 @@
 import { net } from 'electron'
-import { normalizeTagToVersion } from '../../../shared/updater/release-channel'
+import {
+  MAIN_RELEASE_REPO,
+  MAIN_RELEASE_TAG_HREF_RE,
+  normalizeTagToVersion,
+  selectOwnReleaseTags
+} from '../../../shared/updater/release-channel'
 import { compareVersions, isValidVersion } from './updater-fallback'
 import { raceWithAbort, type DatedReleaseTag } from './updater-release-delay'
 import { FETCH_TIMEOUT_MS } from './updater-release-readiness'
 
-const ATOM_FEED_URL = 'https://github.com/stablyai/orca/releases.atom'
+// Why derived rather than literal: the feed must be this product's own releases,
+// or an up-to-date build reads another product's higher versions as updates.
+const ATOM_FEED_URL = `https://github.com/${MAIN_RELEASE_REPO}/releases.atom`
 // Atom includes stable and prerelease tags without channel filtering.
 const ENTRY_RE = /<entry>([\s\S]*?)<\/entry>/g
-const TAG_HREF_RE = /href="https:\/\/github\.com\/stablyai\/orca\/releases\/tag\/([^"]+)"/
+// Why the brand pattern: upstream's literal repo would match none of this product's tags.
+const TAG_HREF_RE = MAIN_RELEASE_TAG_HREF_RE
 const ENTRY_UPDATED_RE = /<updated>([^<]+)<\/updated>/
 // Why: the feed is ~3 MB uncompressed and GitHub can take seconds to render it, so a total 5 s
 // deadline failed slow links mid-body (#55015). Only a body stall fails fast; retries and the
@@ -101,6 +109,8 @@ function parseReleaseFeed(body: string): DatedReleaseTag[] {
       tags.push({ tag, version, releasedAt: Number.isNaN(releasedAt) ? null : releasedAt })
     }
   }
-  tags.sort((left, right) => compareVersions(right.version, left.version))
-  return tags
+  // Why: this repo also lists the tags it was forked from; see selectOwnReleaseTags.
+  const feedTags = selectOwnReleaseTags(tags)
+  feedTags.sort((left, right) => compareVersions(right.version, left.version))
+  return feedTags
 }

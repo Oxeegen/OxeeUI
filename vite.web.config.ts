@@ -18,6 +18,7 @@ import {
   layoutOwnerSwitchFoldPlugins
 } from './config/build-plugins/layout-owner-switch-fold'
 import { resolveBuildSourceCommit } from './config/scripts/build-identity/build-source-commit.mjs'
+import { brandHtmlTitle } from './brand/vite/html-title'
 
 export default defineConfig({
   root: resolve('src/renderer'),
@@ -32,7 +33,8 @@ export default defineConfig({
     createKatexWoff2OnlyPlugin(),
     createMinifyLocaleJsonPlugin(),
     createPdfjsViewerAssetsPlugin(),
-    createViteCacheRetentionPlugin()
+    createViteCacheRetentionPlugin(),
+    brandHtmlTitle()
   ],
   define: {
     ORCA_BUILD_COMMIT: JSON.stringify(resolveBuildSourceCommit()),
@@ -40,6 +42,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
+      '@brand': resolve('brand'),
       ...markdownParserAliases,
       // Pin the browser-safe UMD entry so an unpatched package.json cannot bundle lib/addon-ligatures.mjs (which imports node:diagnostics_channel).
       '@xterm/addon-ligatures': resolve(
