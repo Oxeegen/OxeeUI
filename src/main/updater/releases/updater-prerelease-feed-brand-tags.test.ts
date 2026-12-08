@@ -60,7 +60,8 @@ function respondWithFeed(tags: string[], taggedReleases: string[]): string[] {
   const probedTags: string[] = []
   netFetchMock.mockImplementation((url: string) => {
     if (url === `${RELEASES_BASE}/releases.atom`) {
-      return Promise.resolve({ ok: true, text: () => Promise.resolve(buildAtomFeed(tags)) })
+      // A real Response: the feed reader streams the body rather than calling text().
+      return Promise.resolve(new Response(buildAtomFeed(tags)))
     }
     const match = url.match(/\/releases\/download\/([^/]+)\/(.+)$/)
     if (match) {

@@ -219,12 +219,14 @@ export function resolveCodexHookAnswerForLaunch(waitMs: number): Promise<CodexHo
 
 /** Include all remembered versions to recognize Orca's earlier approvals. */
 export function readEveryKnownCodexHookHashes(): CodexHookHashes[] {
-  return [
-    ...[...answers.values()].flatMap(({ answer }) =>
-      answer.kind === 'hashes' ? [answer.hashes] : []
-    ),
-    ...readEveryMemoizedCodexHookHashes()
-  ]
+  return [...readAnsweredCodexHookHashes(), ...readEveryMemoizedCodexHookHashes()]
+}
+
+/** Only the answers held in this process's memory. */
+export function readAnsweredCodexHookHashes(): CodexHookHashes[] {
+  return [...answers.values()].flatMap(({ answer }) =>
+    answer.kind === 'hashes' ? [answer.hashes] : []
+  )
 }
 
 export const _internals = {

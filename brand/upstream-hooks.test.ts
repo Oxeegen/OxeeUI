@@ -57,14 +57,15 @@ const HOOKS: [file: string, markers: string[]][] = [
   // The feed reader moved into the readiness module upstream; the prerelease feed
   // keeps re-exporting the brand-aware normalizer its callers import.
   ['src/main/updater/releases/updater-prerelease-feed.ts', ['export { normalizeTagToVersion }']],
-  // The readiness probe reads the releases feed and checks a release's installers
-  // exist before offering it. Upstream wrote its own feed, tag pattern and download
-  // base here, so every update would have been found, probed and judged against
-  // another product's releases.
+  // The releases feed reader. Upstream wrote its own feed and tag pattern here, so
+  // every update would have been found among another product's releases.
   [
-    'src/main/updater/releases/updater-release-readiness.ts',
+    'src/main/updater/releases/updater-release-feed-fetch.ts',
     ['MAIN_RELEASE_REPO', 'MAIN_RELEASE_TAG_HREF_RE', 'selectOwnReleaseTags']
   ],
+  // The readiness probe checks a release's installers exist before offering it;
+  // upstream's download base would have probed another product's assets.
+  ['src/main/updater/releases/updater-release-readiness.ts', ['MAIN_RELEASE_REPO']],
   // The stable fallback's Latest-release lookup; upstream's literal resolves another
   // product's tag. updater-latest-stable-brand.test.ts drives it.
   [
