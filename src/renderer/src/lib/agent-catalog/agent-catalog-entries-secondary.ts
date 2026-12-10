@@ -131,6 +131,13 @@ export function secondaryAgentCatalogEntries(): AgentCatalogEntry[] {
       homepageUrl: 'https://hermes-agent.nousresearch.com/docs/'
     },
     {
+      id: 'oxee-hermes',
+      label: translate('auto.lib.agent.catalog.oxee_hermes_label', 'Oxee Hermes'),
+      cmd: 'oxee-hermes',
+      searchAliases: ['oxee', 'oxeegen'],
+      homepageUrl: 'https://github.com/Oxeegen/OxeeHermes'
+    },
+    {
       id: 'devin',
       label: translate('auto.lib.agent.catalog.fc80296033', 'Devin'),
       cmd: 'devin',
