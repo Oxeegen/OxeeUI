@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { AgentLaunchTextModelDefault } from './AgentLaunchTextModelDefault'
 import { AgentPickerModelRow } from './AgentPickerModelRow'
 import { agentLaunchSetupModelRows } from './agent-launch-setup-option-rows'
-import { useAgentLaunchSetupState } from './agent-launch-setup-state'
+import { useAgentLaunchSetupState, useDemandSetupModelEfforts } from './agent-launch-setup-state'
 import { useSetupModelHighlight } from './use-setup-model-highlight'
 import { AgentPickerLegacyModelsToggle } from './AgentPickerLegacyModelsToggle'
 import { useLegacyModelsExpanded } from './use-legacy-models-expanded'
@@ -69,6 +69,7 @@ export type AgentLaunchSetupPanelProps = {
   searchSlot?: HTMLElement | null
   /** Select mode: a column right of the models that takes effort and speed out of the footer. */
   effortSlot?: HTMLElement | null
+  effortDefault?: boolean
   /** Row and search bar density; `switcher` matches the in-chat switcher mock. */
   density?: 'model' | 'switcher'
 }
@@ -95,6 +96,7 @@ export function AgentLaunchSetupPanel({
   frame = unframed,
   searchSlot,
   effortSlot,
+  effortDefault = true,
   density = 'model'
 }: AgentLaunchSetupPanelProps) {
   const isSwitcher = density === 'switcher'
@@ -125,9 +127,10 @@ export function AgentLaunchSetupPanel({
     setModelQuery(query)
     onSearchQueryChange?.(query)
   }
-  const state = useAgentLaunchSetupState(entry, draft, disabled)
+  const state = useAgentLaunchSetupState(entry, draft, disabled, effortDefault)
   const { models, currentModel, hasModels, catalogPending, catalogMessage, modelInArguments } =
     state
+  useDemandSetupModelEfforts(entry, currentModel)
   const installed = entry.surfaces.length > 0
   const { searching, results, agentResults, choices, choiceResults, startKey } =
     useAgentPickerSearch(search, modelQuery)

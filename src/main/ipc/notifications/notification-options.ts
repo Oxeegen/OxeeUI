@@ -1,4 +1,3 @@
-import { BRAND } from '@brand/config/brand'
 import { readWholeAgentSessionFailureFact } from '../../../shared/agent-session/failures/agent-session-failure'
 import {
   AGENT_SESSION_FAILURE_COPY,
@@ -12,8 +11,11 @@ import { formatAgentTypeLabel } from '../../../shared/agent-status/presentation/
 import type { NotificationDispatchRequest } from '../../../shared/notifications/notification-settings-types'
 import {
   hasSlackMentionMarkup,
-  slackMentionsPlainText
+  transformWithPlainSlackMentions
 } from '../../../shared/connectors/slack-message-markup'
+import { markdownPlainText } from '../../../shared/markdown/markdown-plain-text'
+import { sliceAtCodeUnitLimit } from '../../../shared/text/surrogate-safe-text-slice'
+import { brandTestNotification } from './brand-test-notification'
 
 type NotificationTranslator = (key: string, fallback: string) => string
 
@@ -22,6 +24,8 @@ const englishNotificationCopy: NotificationTranslator = (_key, fallback) => fall
 const NOTIFICATION_AGENT_LABEL_MAX_LENGTH = 40
 const NOTIFICATION_TITLE_CONTEXT_MAX_LENGTH = 80
 const NOTIFICATION_BODY_PREVIEW_MAX_LENGTH = 180
+// Bound Markdown stripping on huge replies while leaving ample headroom before the 180-char cut.
+const NOTIFICATION_MARKDOWN_SCAN_LIMIT = 4_096
 
 export function buildNotificationOptions(
   args: NotificationDispatchRequest,
@@ -43,15 +47,7 @@ export function buildNotificationOptions(
   }
 
   if (args.source === 'test') {
-    return {
-      // Why BRAND in the fallbacks: the English fallback is used as-is by the default
-      // translator and before i18n starts, so it never passes the rebrand post-processor.
-      title: translate('notifications.test.title', `${BRAND.productName} notifications are on`),
-      body: translate(
-        'notifications.test.body',
-        `This is a test notification from ${BRAND.productName}.`
-      )
-    }
+    return brandTestNotification(translate)
   }
 
   const richOptions = buildAgentTaskCompleteNotificationOptions(args, translate)
@@ -175,23 +171,49 @@ function buildAgentTaskCompleteRichBody(
   if (failure) {
     return failure
   }
-  // A reply written for Slack names people as Slack does; the notification shows names.
-  const assistantMessage = normalizeNotificationText(
-    args.agentLastAssistantMessage &&
-      (args.agentRepliesInSlack
-        ? slackMentionsPlainText(args.agentLastAssistantMessage)
-        : args.agentLastAssistantMessage),
-    NOTIFICATION_BODY_PREVIEW_MAX_LENGTH
-  )
-  if (assistantMessage) {
-    return assistantMessage
+  const pending = buildAgentPendingBody(args, translate)
+  if (pending !== undefined) {
+    return pending
   }
+  const reply = args.agentLastAssistantMessage?.trim()
+  if (reply) {
+    const bounded = sliceAtCodeUnitLimit(reply, NOTIFICATION_MARKDOWN_SCAN_LIMIT)
+    const plain = args.agentRepliesInSlack
+      ? transformWithPlainSlackMentions(bounded, markdownPlainText)
+      : markdownPlainText(bounded)
+    // Markup-only replies (e.g. a horizontal rule) fall back to the status line, not an older tool call.
+    return normalizeNotificationText(plain, NOTIFICATION_BODY_PREVIEW_MAX_LENGTH) || null
+  }
+  return buildAgentToolBody(args.agentToolName, args.agentToolInput, translate)
+}
 
-  const toolName = normalizeNotificationText(args.agentToolName, 60)
-  const toolInput = normalizeNotificationText(
-    args.agentToolInput,
-    NOTIFICATION_BODY_PREVIEW_MAX_LENGTH
-  )
+function buildAgentPendingBody(
+  args: NotificationDispatchRequest,
+  translate: NotificationTranslator
+): string | null | undefined {
+  const pending = args.agentPendingPrompt
+  if (!pending) {
+    return undefined
+  }
+  if ('question' in pending) {
+    const raw = pending.question?.trim()
+    return raw
+      ? normalizeNotificationText(
+          markdownPlainText(sliceAtCodeUnitLimit(raw, NOTIFICATION_MARKDOWN_SCAN_LIMIT)),
+          NOTIFICATION_BODY_PREVIEW_MAX_LENGTH
+        ) || null
+      : undefined
+  }
+  return buildAgentToolBody(args.agentToolName, args.agentToolInput, translate) ?? undefined
+}
+
+function buildAgentToolBody(
+  rawToolName: string | undefined,
+  rawToolInput: string | undefined,
+  translate: NotificationTranslator
+): string | null {
+  const toolName = normalizeNotificationText(rawToolName, 60)
+  const toolInput = normalizeNotificationText(rawToolInput, NOTIFICATION_BODY_PREVIEW_MAX_LENGTH)
   if (toolName && toolInput) {
     return fillNotificationPlaceholders(
       translate('notifications.agentTool.usingWithInput', 'Using {{tool}}: {{input}}'),
@@ -308,12 +330,7 @@ function formatNotificationAgentLabel(agentType: string | null | undefined): str
 
 function normalizeNotificationText(value: string | null | undefined, maxLength: number): string {
   const normalized = value?.replace(/\s+/g, ' ').trim() ?? ''
-  if (normalized.length <= maxLength) {
-    return normalized
-  }
-  const truncated = normalized.slice(0, maxLength - 1)
-  const lastCode = truncated.charCodeAt(truncated.length - 1)
-  const safeTruncated =
-    lastCode >= 0xd800 && lastCode <= 0xdbff ? truncated.slice(0, -1) : truncated
-  return `${safeTruncated}…`
+  return normalized.length <= maxLength
+    ? normalized
+    : `${sliceAtCodeUnitLimit(normalized, maxLength - 1)}…`
 }
