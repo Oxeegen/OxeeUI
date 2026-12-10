@@ -81,7 +81,11 @@ function hermesAccountBinding(): AcpAccountBinding {
   }
 }
 
-export function hermesLaunchSpec(agent: TuiAgent, command: string): AcpLaunchSpec {
+export function hermesLaunchSpec(
+  agent: TuiAgent,
+  command: string,
+  minimumVersions: readonly string[]
+): AcpLaunchSpec {
   return {
     agent,
     command,
@@ -98,8 +102,10 @@ export function hermesLaunchSpec(agent: TuiAgent, command: string): AcpLaunchSpe
       join(homePath, '.local', 'bin'),
       join(getHermesHome(env, homePath), 'bin')
     ],
-    // 0.23.0 restored ACP after the gateway rewrite broke it.
-    minimumVersions: ['0.23.0'],
+    // Hermes: 0.23.0 restored ACP after the gateway rewrite broke it. The Oxee fork numbers its
+    // releases independently (0.8.x carries the same Hermes 0.23.1 baseline), so its floor is set
+    // per spec by the caller.
+    minimumVersions,
     // Its modes only gate edits; command approvals follow the profile, so Orca answers them in full access.
     permissionModeConfig: {
       values: { ask: 'ask', 'accept-edits': 'workspace_session', 'full-access': 'session' },
@@ -139,6 +145,13 @@ export function hermesLaunchSpec(agent: TuiAgent, command: string): AcpLaunchSpe
   }
 }
 
-export const HERMES_LAUNCH_SPEC: AcpLaunchSpec = hermesLaunchSpec('hermes', 'hermes')
+export const HERMES_LAUNCH_SPEC: AcpLaunchSpec = hermesLaunchSpec('hermes', 'hermes', ['0.23.0'])
 
-export const OXEE_HERMES_LAUNCH_SPEC: AcpLaunchSpec = hermesLaunchSpec('oxee-hermes', 'oxee-hermes')
+export const OXEE_HERMES_LAUNCH_SPEC: AcpLaunchSpec = hermesLaunchSpec(
+  'oxee-hermes',
+  'oxee-hermes',
+  [
+    // The fork's own release line, first published 2026-10-29 with the Hermes 0.23.1 ACP baseline.
+    '0.8.0'
+  ]
+)
