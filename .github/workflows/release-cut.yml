@@ -469,6 +469,7 @@ jobs:
 
   # Runs release-source code with a read-only token, so it only builds the tag locally; cut verifies and pushes it.
   prepare:
+    if: github.repository == 'stablyai/orca'
     needs: resolve
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -742,7 +743,7 @@ jobs:
       - resolve
       - prepare
     # Dry runs from other branches stop at prepare: only main may enter the release environment.
-    if: (needs.resolve.outputs.version != '' || needs.resolve.outputs.recovered_tag != '') && (!(github.event_name == 'workflow_dispatch' && inputs.dry_run) || github.ref == 'refs/heads/main')
+    if: github.repository == 'stablyai/orca' && ((needs.resolve.outputs.version != '' || needs.resolve.outputs.recovered_tag != '') && (!(github.event_name == 'workflow_dispatch' && inputs.dry_run) || github.ref == 'refs/heads/main'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: release
@@ -919,7 +920,7 @@ jobs:
 
   create-release:
     needs: cut
-    if: needs.cut.outputs.should_release == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.cut.outputs.should_release == 'true')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -952,7 +953,7 @@ jobs:
 
   dependency-security:
     needs: cut
-    if: needs.cut.outputs.should_release == 'true' && !contains(needs.cut.outputs.tag, '-')
+    if: github.repository == 'stablyai/orca' && (needs.cut.outputs.should_release == 'true' && !contains(needs.cut.outputs.tag, '-'))
     uses: ./.github/workflows/dependency-security.yml
     with:
       ref: ${{ needs.cut.outputs.release_sha }}
@@ -960,7 +961,7 @@ jobs:
 
   terminal-rendering-golden:
     needs: cut
-    if: needs.cut.outputs.should_release == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.cut.outputs.should_release == 'true')
     name: golden e2e ${{ matrix.platform }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
@@ -1069,7 +1070,7 @@ jobs:
 
   skill-sharing-release-gate:
     needs: cut
-    if: needs.cut.outputs.should_release == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.cut.outputs.should_release == 'true')
     name: skill sharing release gate ${{ matrix.platform }}
     runs-on: ${{ matrix.os }}
     # The full suite is release-blocking on macOS. Windows still produces the
@@ -1123,7 +1124,7 @@ jobs:
 
   skill-sharing-linux-floor-release-gate:
     needs: cut
-    if: needs.cut.outputs.should_release == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.cut.outputs.should_release == 'true')
     name: skill sharing release gate linux-glibc-2.31
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -1175,7 +1176,7 @@ jobs:
   # but they include heavier app-like flows and must not block publishing.
   orcad-template:
     needs: cut
-    if: needs.cut.outputs.should_release == 'true' && needs.cut.outputs.ships_orcad_template == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.cut.outputs.should_release == 'true' && needs.cut.outputs.ships_orcad_template == 'true')
     permissions:
       contents: read
       actions: read
@@ -1190,7 +1191,7 @@ jobs:
     needs:
       - cut
       - orcad-template
-    if: ${{ !cancelled() && needs.cut.outputs.should_release == 'true' && needs.orcad-template.result == 'success' }}
+    if: ${{ github.repository == 'stablyai/orca' && (!cancelled() && needs.cut.outputs.should_release == 'true' && needs.orcad-template.result == 'success') }}
     permissions:
       contents: read
       actions: read
@@ -1208,11 +1209,13 @@ jobs:
       - skill-sharing-release-gate
       - skill-sharing-linux-floor-release-gate
     if: >-
+      github.repository == 'stablyai/orca' && (
       always() &&
       needs.cut.outputs.should_release == 'true' &&
       needs.terminal-rendering-golden.result == 'success' &&
       needs.skill-sharing-release-gate.result == 'success' &&
       needs.skill-sharing-linux-floor-release-gate.result == 'success'
+      )
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -1223,7 +1226,7 @@ jobs:
   # Compilation can overlap the release gates; signing remains behind release-preflight.
   release-javascript:
     needs: cut
-    if: needs.cut.outputs.should_release == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.cut.outputs.should_release == 'true')
     permissions:
       contents: read
     uses: ./.github/workflows/release-javascript.yml
@@ -1240,6 +1243,7 @@ jobs:
       - release-javascript
       - build-mac
     if: >-
+      github.repository == 'stablyai/orca' && (
       !cancelled() &&
       needs.cut.result == 'success' &&
       needs.cut.outputs.should_release == 'true' &&
@@ -1814,11 +1818,13 @@ jobs:
       - build
       - build-mac
     if: >-
+      github.repository == 'stablyai/orca' && (
       !cancelled() &&
       needs.cut.result == 'success' &&
       needs.create-release.result == 'success' &&
       needs.build.result == 'success' &&
       needs.build-mac.result == 'success'
+      )
     runs-on: windows-2022
     # Fit 1h inner+4h installer SignPath waits and repack under hosted runner’s 6h cap.
     timeout-minutes: 360
@@ -2816,6 +2822,7 @@ jobs:
       - create-release
       - release-javascript
     if: >-
+      github.repository == 'stablyai/orca' && (
       !cancelled() &&
       needs.cut.result == 'success' &&
       needs.cut.outputs.should_release == 'true' &&
@@ -2860,10 +2867,12 @@ jobs:
       - build
     # Qualify macOS even when a sibling build fails; publication still requires every build.
     if: >-
+      github.repository == 'stablyai/orca' && (
       !cancelled() &&
       needs.cut.result == 'success' &&
       needs.cut.outputs.should_release == 'true' &&
       needs.build-mac.result == 'success'
+      )
     runs-on: ubuntu-latest
     # Outlast the 110m dispatch deadline so the script, not the runner, reports a late build.
     timeout-minutes: 120
@@ -2908,6 +2917,7 @@ jobs:
       - terminal-rendering-golden
     # Why explicit: a skipped orcad-template (tags that predate it) would skip every job after it.
     if: >-
+      github.repository == 'stablyai/orca' && (
       !cancelled() &&
       needs.cut.result == 'success' &&
       needs.create-release.result == 'success' &&
@@ -2920,6 +2930,7 @@ jobs:
       needs.skill-sharing-linux-floor-release-gate.result == 'success' &&
       needs.skill-sharing-release-gate.result == 'success' &&
       needs.terminal-rendering-golden.result == 'success'
+      )
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -3012,7 +3023,7 @@ jobs:
       - cut
       - publish-release
       - orca-server-artifact
-    if: ${{ !cancelled() && needs.publish-release.result == 'success' && needs.orca-server-artifact.result == 'success' && needs.orca-server-artifact.outputs.packed == 'true' && needs.cut.outputs.tag != '' }}
+    if: ${{ github.repository == 'stablyai/orca' && (!cancelled() && needs.publish-release.result == 'success' && needs.orca-server-artifact.result == 'success' && needs.orca-server-artifact.outputs.packed == 'true' && needs.cut.outputs.tag != '') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -3043,7 +3054,7 @@ jobs:
       - cut
       - publish-release
     # Why explicit: a skipped orcad-template (tags that predate it) would skip every job after it.
-    if: ${{ !cancelled() && needs.publish-release.result == 'success' && needs.cut.outputs.tag != '' }}
+    if: ${{ github.repository == 'stablyai/orca' && (!cancelled() && needs.publish-release.result == 'success' && needs.cut.outputs.tag != '') }}
     runs-on: ubuntu-latest
     permissions:
       actions: write
@@ -3073,7 +3084,7 @@ jobs:
     # event to other workflows. Dispatch the trusted default-branch workflow;
     # it validates and checks out the released tag before deploying.
     # Why explicit: a skipped orcad-template (tags that predate it) would skip every job after it.
-    if: ${{ !cancelled() && needs.publish-release.result == 'success' && needs.cut.outputs.tag != '' }}
+    if: ${{ github.repository == 'stablyai/orca' && (!cancelled() && needs.publish-release.result == 'success' && needs.cut.outputs.tag != '') }}
     runs-on: ubuntu-latest
     permissions:
       actions: write
@@ -3107,7 +3118,7 @@ jobs:
       - cut
       - publish-release
     # Why stable-only: orca.dev's mirror link tracks GitHub's latest release, which skips RCs.
-    if: ${{ !cancelled() && needs.publish-release.result == 'success' && needs.cut.outputs.tag != '' && !contains(needs.cut.outputs.tag, '-rc.') && startsWith(needs.cut.outputs.tag, 'v') }}
+    if: ${{ github.repository == 'stablyai/orca' && (!cancelled() && needs.publish-release.result == 'success' && needs.cut.outputs.tag != '' && !contains(needs.cut.outputs.tag, '-rc.') && startsWith(needs.cut.outputs.tag, 'v')) }}
     uses: ./.github/workflows/release-mirror-r2.yml
     with:
       tag: ${{ needs.cut.outputs.tag }}
@@ -3118,7 +3129,7 @@ jobs:
       - resolve
     # Why: publish-complete-draft-releases can expose a recovered RC without
     # running the build/publish jobs; still advance the RC cask to that tag.
-    if: ${{ needs.resolve.outputs.latest_published_rc_tag != '' }}
+    if: ${{ github.repository == 'stablyai/orca' && (needs.resolve.outputs.latest_published_rc_tag != '') }}
     uses: ./.github/workflows/homebrew-bump.yml
     with:
       tag: ${{ needs.resolve.outputs.latest_published_rc_tag }}
@@ -3129,7 +3140,7 @@ jobs:
       - cut
       - publish-release
     # Why explicit: a skipped orcad-template (tags that predate it) would skip every job after it.
-    if: ${{ !cancelled() && needs.publish-release.result == 'success' && needs.cut.outputs.tag != '' && startsWith(needs.cut.outputs.tag, 'v') }}
+    if: ${{ github.repository == 'stablyai/orca' && (!cancelled() && needs.publish-release.result == 'success' && needs.cut.outputs.tag != '' && startsWith(needs.cut.outputs.tag, 'v')) }}
     uses: ./.github/workflows/homebrew-bump.yml
     with:
       tag: ${{ needs.cut.outputs.tag }}

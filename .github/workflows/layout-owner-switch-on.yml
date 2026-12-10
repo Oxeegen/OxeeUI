@@ -22,7 +22,7 @@ concurrency:
 jobs:
   production-bundle-seams:
     name: production bundle test seams
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
+    if: github.repository == 'stablyai/orca' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -44,7 +44,7 @@ jobs:
 
   units:
     name: switch-on units
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
+    if: github.repository == 'stablyai/orca' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -95,7 +95,7 @@ jobs:
 
   e2e-window:
     name: switch-on e2e (window)
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
+    if: github.repository == 'stablyai/orca' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true)
     permissions:
       contents: read
     uses: ./.github/workflows/e2e.yml
@@ -108,7 +108,7 @@ jobs:
 
   e2e-restore:
     name: switch-on e2e (restore)
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
+    if: github.repository == 'stablyai/orca' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true)
     permissions:
       contents: read
     uses: ./.github/workflows/e2e.yml
@@ -121,7 +121,7 @@ jobs:
 
   e2e-paired:
     name: switch-on e2e (paired)
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
+    if: github.repository == 'stablyai/orca' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true)
     permissions:
       contents: read
     uses: ./.github/workflows/e2e.yml
@@ -136,7 +136,7 @@ jobs:
   # The PR label ssh-switch-off-baseline adds a switch-off leg for comparison.
   e2e-ssh-docker:
     name: switch-${{ matrix.owner == 'main' && 'on' || 'off' }} e2e (ssh orcad ${{ matrix.shard }})
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
+    if: github.repository == 'stablyai/orca' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -247,7 +247,7 @@ jobs:
   # requests, the last release's desktop and CLI, and a server with its window open.
   e2e-servers:
     name: switch-on e2e (servers)
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
+    if: github.repository == 'stablyai/orca' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true)
     permissions:
       contents: read
     uses: ./.github/workflows/e2e.yml

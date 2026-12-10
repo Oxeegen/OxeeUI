@@ -84,7 +84,7 @@ jobs:
   # As release-cut does: every SSH host runs orcad, deployed from the template this build ships.
   orcad-template:
     needs: preflight
-    if: needs.preflight.outputs.should_build == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.preflight.outputs.should_build == 'true')
     permissions:
       contents: read
       actions: read
@@ -97,7 +97,7 @@ jobs:
 
   release-javascript:
     needs: preflight
-    if: needs.preflight.outputs.should_build == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.preflight.outputs.should_build == 'true')
     uses: ./.github/workflows/release-javascript.yml
     with:
       ref: ${{ needs.preflight.outputs.head_sha }}
@@ -108,7 +108,7 @@ jobs:
       - preflight
       - orcad-template
       - release-javascript
-    if: needs.preflight.outputs.should_build == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.preflight.outputs.should_build == 'true')
     outputs:
       tag: ${{ steps.release.outputs.tag }}
       version: ${{ steps.hourly.outputs.version }}
@@ -474,7 +474,7 @@ jobs:
       - build-hourly-mac
       - release-javascript
     # Publish Windows only into the existing live mac release.
-    if: needs.build-hourly-mac.outputs.published == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.build-hourly-mac.outputs.published == 'true')
     permissions:
       contents: read
       actions: read
@@ -493,7 +493,7 @@ jobs:
       - build-hourly-mac
       - release-javascript
     # Publish Linux only into the existing live mac release.
-    if: needs.build-hourly-mac.outputs.published == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.build-hourly-mac.outputs.published == 'true')
     permissions:
       contents: read
       actions: read

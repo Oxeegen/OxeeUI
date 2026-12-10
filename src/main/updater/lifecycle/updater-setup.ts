@@ -1,6 +1,8 @@
-import { app } from 'electron'
-import type { BrowserWindow } from 'electron'
+// Why the electron imports share a line: upstream keeps this file at its 300-line cap,
+// so the brand's feed-URL import below has to cost nothing net.
+import { app, type BrowserWindow } from 'electron'
 import type { ReleaseBuild, ReleaseChannel } from '../../../shared/updater/release-channel'
+import { LATEST_RELEASE_DOWNLOAD_URL } from '../../../shared/updater/release-channel'
 import type { AutomaticUpdateMode } from '../../../shared/updater/automatic-update-mode'
 import type { ReleaseBuildListOptions } from '../releases/updater-release-build-cache'
 import {
@@ -226,9 +228,7 @@ export class UpdaterSetup extends UpdaterDownloadInstall {
 
     // Security: never re-add a verifyUpdateCodeSignature override — a no-op disables electron-updater's built-in Authenticode check and accepts any installer.
     if (this.activeUpdateSource === 'release') {
-      autoUpdater.setFeedURL(
-        getGenericUpdateFeedOptions('https://github.com/stablyai/orca/releases/latest/download')
-      )
+      autoUpdater.setFeedURL(getGenericUpdateFeedOptions(LATEST_RELEASE_DOWNLOAD_URL))
     }
     if (this.autoUpdaterInitialized) {
       return

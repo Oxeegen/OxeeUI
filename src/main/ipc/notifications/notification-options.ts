@@ -15,6 +15,7 @@ import {
 } from '../../../shared/connectors/slack-message-markup'
 import { markdownPlainText } from '../../../shared/markdown/markdown-plain-text'
 import { sliceAtCodeUnitLimit } from '../../../shared/text/surrogate-safe-text-slice'
+import { brandTestNotification } from './brand-test-notification'
 
 type NotificationTranslator = (key: string, fallback: string) => string
 
@@ -46,10 +47,7 @@ export function buildNotificationOptions(
   }
 
   if (args.source === 'test') {
-    return {
-      title: translate('notifications.test.title', 'Orca notifications are on'),
-      body: translate('notifications.test.body', 'This is a test notification from Orca.')
-    }
+    return brandTestNotification(translate)
   }
 
   const richOptions = buildAgentTaskCompleteNotificationOptions(args, translate)
