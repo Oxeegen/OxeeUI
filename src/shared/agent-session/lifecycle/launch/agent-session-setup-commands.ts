@@ -62,6 +62,12 @@ export const AGENT_SESSION_SETUP_COMMANDS = [
     loginCommand: ['hermes', 'model'],
     installCommand: 'curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash'
   },
+  // Oxee Hermes keeps Hermes' commands; its setup.exe is the supported installer.
+  {
+    agent: 'oxee-hermes',
+    loginCommand: ['oxee-hermes', 'model'],
+    installCommand: 'https://github.com/Oxeegen/OxeeHermes/releases/latest'
+  },
   {
     agent: 'kiro',
     loginCommand: ['kiro-cli', 'login'],

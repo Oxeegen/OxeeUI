@@ -76,6 +76,7 @@ export function isNewTurnEvent(source: AgentHookSource, eventName: unknown): boo
       return normalizedEventName === 'SessionStart' || normalizedEventName === 'UserPromptSubmit'
     }
     case 'hermes':
+    case 'oxee-hermes':
       return eventName === 'pre_llm_call' || eventName === 'on_session_start'
     case 'devin':
       // Devin handles SessionStart early; UserPromptSubmit is its turn boundary.
@@ -129,6 +130,7 @@ export function isTurnEndEvent(source: AgentHookSource, eventName: unknown): boo
     case 'copilot':
       return normalizeCopilotEventName(eventName) === 'Stop'
     case 'hermes':
+    case 'oxee-hermes':
       return eventName === 'post_llm_call'
     case 'jcode':
       return eventName === 'turn_end'
@@ -258,6 +260,7 @@ export function extractToolFields(
     case 'copilot':
       return extractCopilotToolFields(normalizeCopilotEventName(eventName), hookPayload)
     case 'hermes':
+    case 'oxee-hermes':
       return extractHermesToolFields(eventName, hookPayload)
     case 'devin':
       return extractClaudeToolFields(eventName, hookPayload)

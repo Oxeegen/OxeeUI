@@ -22,8 +22,11 @@ import {
 } from './hermes-arguments-profile'
 import { deliverHermesInstructions } from '../acp/launch/acp-instructions'
 import { hermesSessionEnvGap, publishHermesSessionToolEnv } from './hermes-session-tool-env'
+import type { TuiAgent } from '../../shared/agent-launch/catalog/tui-agent'
 
 // Chats and terminals share the profile's session store; `--resume` also takes a session title.
+// Hermes and its Oxeegen-branded fork (Oxee Hermes) write the same state layout, so one history
+// adapter serves both agents; only the launch command is agent-specific.
 const HERMES_SESSION_HISTORY: StructuredAgentSessionHistory = {
   rowAgents: ['hermes'],
   rowSessionId: (link) => link.handle.nativeId,
@@ -78,58 +81,64 @@ function hermesAccountBinding(): AcpAccountBinding {
   }
 }
 
-export const HERMES_LAUNCH_SPEC: AcpLaunchSpec = {
-  agent: 'hermes',
-  command: 'hermes',
-  // No bypass flag: Hermes freezes launch flags into the session, so full access answers requests.
-  args: () => ['acp'],
-  env: {},
-  // Bare `--version` checks for updates over the network first.
-  versionArgs: ['acp'],
-  dialect: HERMES_ACP_DIALECT,
-  loginCommand: agentSessionSetupFor('hermes')?.loginCommand ?? [],
-  account: hermesAccountBinding(),
-  // The installers' command folders: ~/.local/bin, and the home's own bin on Windows.
-  installDirectories: ({ env, homePath }) => [
-    join(homePath, '.local', 'bin'),
-    join(getHermesHome(env, homePath), 'bin')
-  ],
-  // 0.23.0 restored ACP after the gateway rewrite broke it.
-  minimumVersions: ['0.23.0'],
-  // Its modes only gate edits; command approvals follow the profile, so Orca answers them in full access.
-  permissionModeConfig: {
-    values: { ask: 'ask', 'accept-edits': 'workspace_session', 'full-access': 'session' },
-    fullAccessAnswersRequests: true,
-    // Hermes refuses every mode write mid-turn, even one that changes nothing.
-    reopenReportsEnforcedMode: true
-  },
-  // Only a session lists models, and Hermes stores it at session/new without an ACP delete, so its
-  // own CLI deletes the listing session once the process exits.
-  modelDiscovery: {
-    kind: 'session',
-    listingNamesConfiguredModel: false,
-    inPrivateFolder: true,
-    listsOnDemand: true,
-    discardSession: async ({ sessionId, runAgent }) => {
-      await runAgent(['sessions', 'delete', '--yes', sessionId])
+export function hermesLaunchSpec(agent: TuiAgent, command: string): AcpLaunchSpec {
+  return {
+    agent,
+    command,
+    // No bypass flag: Hermes freezes launch flags into the session, so full access answers requests.
+    args: () => ['acp'],
+    env: {},
+    // Bare `--version` checks for updates over the network first.
+    versionArgs: ['acp'],
+    dialect: HERMES_ACP_DIALECT,
+    loginCommand: agentSessionSetupFor(agent)?.loginCommand ?? [],
+    account: hermesAccountBinding(),
+    // The installers' command folders: ~/.local/bin, and the home's own bin on Windows.
+    installDirectories: ({ env, homePath }) => [
+      join(homePath, '.local', 'bin'),
+      join(getHermesHome(env, homePath), 'bin')
+    ],
+    // 0.23.0 restored ACP after the gateway rewrite broke it.
+    minimumVersions: ['0.23.0'],
+    // Its modes only gate edits; command approvals follow the profile, so Orca answers them in full access.
+    permissionModeConfig: {
+      values: { ask: 'ask', 'accept-edits': 'workspace_session', 'full-access': 'session' },
+      fullAccessAnswersRequests: true,
+      // Hermes refuses every mode write mid-turn, even one that changes nothing.
+      reopenReportsEnforcedMode: true
+    },
+    // Only a session lists models, and Hermes stores it at session/new without an ACP delete, so its
+    // own CLI deletes the listing session once the process exits.
+    modelDiscovery: {
+      kind: 'session',
+      listingNamesConfiguredModel: false,
+      inPrivateFolder: true,
+      listsOnDemand: true,
+      discardSession: async ({ sessionId, runAgent }) => {
+        await runAgent(['sessions', 'delete', '--yes', sessionId])
+      }
+    },
+    // It lists config.yaml's providers and the ones .env holds keys for; the account binding always
+    // sets HERMES_HOME to the profile the listing runs.
+    modelConfigFiles: ({ env }) => {
+      const home = env.HERMES_HOME?.trim()
+      return home ? [join(home, 'config.yaml'), join(home, '.env')] : []
+    },
+    instructions: deliverHermesInstructions,
+    instructionsInWorkspace: true,
+    compaction: true,
+    compactionInstructions: true,
+    transcriptImport: HERMES_TRANSCRIPT_IMPORT,
+    sessionHistory: HERMES_SESSION_HISTORY,
+    keepsEverySession: true,
+    // Tools run in the profile's gateway, which outlives the chat that started it and serves the rest.
+    sharedToolProcess: {
+      publishSessionEnv: publishHermesSessionToolEnv,
+      sessionEnvGap: hermesSessionEnvGap
     }
-  },
-  // It lists config.yaml's providers and the ones .env holds keys for; the account binding always
-  // sets HERMES_HOME to the profile the listing runs.
-  modelConfigFiles: ({ env }) => {
-    const home = env.HERMES_HOME?.trim()
-    return home ? [join(home, 'config.yaml'), join(home, '.env')] : []
-  },
-  instructions: deliverHermesInstructions,
-  instructionsInWorkspace: true,
-  compaction: true,
-  compactionInstructions: true,
-  transcriptImport: HERMES_TRANSCRIPT_IMPORT,
-  sessionHistory: HERMES_SESSION_HISTORY,
-  keepsEverySession: true,
-  // Tools run in the profile's gateway, which outlives the chat that started it and serves the rest.
-  sharedToolProcess: {
-    publishSessionEnv: publishHermesSessionToolEnv,
-    sessionEnvGap: hermesSessionEnvGap
   }
 }
+
+export const HERMES_LAUNCH_SPEC: AcpLaunchSpec = hermesLaunchSpec('hermes', 'hermes')
+
+export const OXEE_HERMES_LAUNCH_SPEC: AcpLaunchSpec = hermesLaunchSpec('oxee-hermes', 'oxee-hermes')

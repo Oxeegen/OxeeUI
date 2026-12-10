@@ -12,6 +12,7 @@ export const AGENT_CLI_PRODUCT_NAMES: Record<AgentCliUpdateAgent, string> = {
   kimi: 'Kimi Code',
   cursor: 'Cursor CLI',
   hermes: 'Hermes Agent',
+  'oxee-hermes': 'Oxee Hermes',
   goose: 'Goose CLI',
   aug: 'Auggie',
   kilo: 'Kilo CLI',

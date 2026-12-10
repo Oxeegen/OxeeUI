@@ -110,6 +110,13 @@ const NATIVE_CHAT_AGENT_PROFILES: Record<NativeChatAgent, NativeChatAgentProfile
     skipsSharedSkillFolders: true,
     keepsScannedSkills: true
   },
+  // Oxee Hermes runs the same Hermes Claude Codish skill layout.
+  'oxee-hermes': {
+    skillPrefix: '/',
+    skillSourceOwner: 'oxee-hermes',
+    skipsSharedSkillFolders: true,
+    keepsScannedSkills: true
+  },
   // Both report their user and project skills as `skill:<name>`, at rest too.
   kimi: null,
   // Kiro loads `.kiro/skills` only (never `.agents/skills`) and reports skills once a session starts.

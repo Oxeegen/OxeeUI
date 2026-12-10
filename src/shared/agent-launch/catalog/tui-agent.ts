@@ -34,6 +34,7 @@ export type TuiAgent =
   | 'qwen-code'
   | 'rovo' // Rovo Dev
   | 'hermes' // Hermes Agent
+  | 'oxee-hermes' // Oxee Hermes (Oxeegen's branded Hermes Agent fork)
   | 'openclaw'
   | 'copilot'
   | 'grok'

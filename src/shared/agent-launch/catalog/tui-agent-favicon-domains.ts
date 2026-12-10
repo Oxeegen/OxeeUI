@@ -31,6 +31,7 @@ export const TUI_AGENT_FAVICON_DOMAINS: Partial<Record<TuiAgent, string>> = {
   'qwen-code': 'qwenlm.github.io',
   rovo: 'atlassian.com',
   hermes: 'nousresearch.com',
+  'oxee-hermes': 'oxeegen.com',
   devin: 'devin.ai',
   openclaw: 'openclaw.ai',
   codebuddy: 'codebuddy.ai',

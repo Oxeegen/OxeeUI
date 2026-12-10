@@ -156,6 +156,12 @@ const AGENT_CLI_UPDATE_DEFINITIONS: Record<AgentCliUpdateAgent, AgentCliUpdateDe
     latest: () => ({ kind: 'github', repo: 'NousResearch/hermes-agent', tagPrefix: 'v' }),
     plan: () => ({ runnable: false, command: 'hermes update' })
   },
+  // Oxee Hermes ships its own release channel on the Oxeegen fork.
+  'oxee-hermes': {
+    updatesOutsideLauncher: true,
+    latest: () => ({ kind: 'github', repo: 'Oxeegen/OxeeHermes', tagPrefix: 'v' }),
+    plan: () => ({ runnable: false, command: 'oxee-hermes update' })
+  },
   // `goose update` replaces its own binary with the stable release's.
   goose: {
     latest: () => ({ kind: 'github', repo: 'aaif-goose/goose', tagPrefix: 'v' }),

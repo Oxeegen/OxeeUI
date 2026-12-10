@@ -90,6 +90,10 @@ export function getAgentResumeArgv(
       return providerSession.key === 'session_id'
         ? ['hermes', ...hermesStateDbProfileArgs(providerSession.transcriptPath), '--resume', id]
         : null
+    case 'oxee-hermes':
+      return providerSession.key === 'session_id'
+        ? ['oxee-hermes', ...hermesStateDbProfileArgs(providerSession.transcriptPath), '--resume', id]
+        : null
   }
 }
 
