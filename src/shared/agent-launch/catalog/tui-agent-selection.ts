@@ -22,6 +22,8 @@ export function installedAgentRefusal(
 
 // Single source for launcher order everywhere; also the fallback priority without a selected default.
 export const TUI_AGENT_AUTO_PICK_ORDER = [
+  // Oxeegen's branded agent preselects whenever it is installed; the pick falls through otherwise.
+  'oxee-hermes',
   'claude',
   'claude-agent-teams',
   'openclaude',

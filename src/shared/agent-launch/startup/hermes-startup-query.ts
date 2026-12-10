@@ -30,7 +30,14 @@ function tokenizeCommand(value: string, shell: AgentStartupShell): string[] | nu
 
 function isHermesExecutableToken(value: string): boolean {
   const basename = value.replaceAll('\\', '/').split('/').pop()?.toLowerCase() ?? ''
-  return basename === 'hermes' || basename === 'hermes.exe' || basename === 'hermes.cmd'
+  return (
+    basename === 'hermes' ||
+    basename === 'hermes.exe' ||
+    basename === 'hermes.cmd' ||
+    basename === 'oxee-hermes' ||
+    basename === 'oxee-hermes.exe' ||
+    basename === 'oxee-hermes.cmd'
+  )
 }
 
 const HERMES_VALUELESS_FLAGS = new Set([

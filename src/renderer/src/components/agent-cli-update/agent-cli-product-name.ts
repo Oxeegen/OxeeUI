@@ -35,6 +35,8 @@ export function agentCliProductName(
       return t('agentCliUpdate.cursorProduct', NAMES.cursor)
     case 'hermes':
       return t('agentCliUpdate.hermesProduct', NAMES.hermes)
+    case 'oxee-hermes':
+      return t('agentCliUpdate.oxeeHermesProduct', NAMES['oxee-hermes'])
     case 'goose':
       return t('agentCliUpdate.gooseProduct', NAMES.goose)
     case 'aug':

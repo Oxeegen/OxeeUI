@@ -36,7 +36,8 @@ export const RESUMABLE_TUI_AGENTS = [
   'dsh',
   'jcode',
   'kiro',
-  'hermes'
+  'hermes',
+  'oxee-hermes'
 ] as const satisfies readonly TuiAgent[]
 
 export type ResumableTuiAgent = (typeof RESUMABLE_TUI_AGENTS)[number]
@@ -233,6 +234,7 @@ export function extractAgentProviderSession(
     // Kiro also reports no transcript path; its ID feeds --resume-id.
     // Hermes' managed plugin posts the live session_id on every hook; `hermes --resume` takes it.
     case 'hermes':
+    case 'oxee-hermes':
     case 'kiro':
     case 'dsh': {
       const id = readSessionId(payload, ['session_id'])

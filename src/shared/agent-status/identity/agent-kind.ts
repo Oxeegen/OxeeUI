@@ -42,6 +42,8 @@ const TUI_AGENT_KIND_BY_AGENT = {
   'qwen-code': 'qwen-code',
   rovo: 'rovo',
   hermes: 'hermes',
+  // The branded fork shares Hermes' kind so telemetry collects both under one attribution.
+  'oxee-hermes': 'hermes',
   openclaw: 'openclaw',
   copilot: 'copilot',
   grok: 'grok',
@@ -62,7 +64,10 @@ export function tuiAgentToAgentKind(agent: TuiAgent): AgentKind {
 
 // Initial-workspace launches carry only agent_kind; reverse-map it to stamp the tab's launch agent.
 const AGENT_BY_TUI_AGENT_KIND: Partial<Record<AgentKind, TuiAgent>> = Object.fromEntries(
-  Object.entries(TUI_AGENT_KIND_BY_AGENT).map(([agent, kind]) => [kind, agent as TuiAgent])
+  // Reversed so the base agent wins when a brand fork shares its kind (hermes before oxee-hermes).
+  Object.entries(TUI_AGENT_KIND_BY_AGENT)
+    .toReversed()
+    .map(([agent, kind]) => [kind, agent as TuiAgent])
 )
 
 export function agentKindToTuiAgent(kind: AgentKind | null | undefined): TuiAgent | null {

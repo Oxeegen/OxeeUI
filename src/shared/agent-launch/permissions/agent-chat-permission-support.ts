@@ -45,6 +45,7 @@ export const NATIVE_CHAT_AGENTS = [
   'pi',
   'antigravity',
   'hermes',
+  'oxee-hermes',
   'goose',
   'aug',
   'kilo',
@@ -83,6 +84,7 @@ const AGENT_CHAT_PERMISSION_MODES_BY_AGENT: Record<
   // AGY offers native Accept edits and Auto modes; full access is a launch flag.
   antigravity: CLAUDE_CHAT_PERMISSION_MODES,
   hermes: EDIT_ACCEPTING_CHAT_PERMISSION_MODES,
+  'oxee-hermes': EDIT_ACCEPTING_CHAT_PERMISSION_MODES,
   // Auggie asks none unless its own tool permissions say so, as in its terminal.
   aug: null,
   kilo: ACP_CHAT_PERMISSION_MODES,

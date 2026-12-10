@@ -204,6 +204,7 @@ export function normalizeProviderEvent(input: {
       payload = normalizeCopilotEvent(state, eventName, promptText, paneKey, hookPayload)
       break
     case 'hermes':
+    case 'oxee-hermes':
       payload = normalizeHermesEvent(state, eventName, promptText, paneKey, hookPayload)
       break
     case 'devin':

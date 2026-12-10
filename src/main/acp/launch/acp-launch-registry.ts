@@ -36,7 +36,7 @@ import { ANTIGRAVITY_LAUNCH_SPEC } from '../../antigravity/antigravity-acp-launc
 import { COPILOT_LAUNCH_SPEC } from '../../copilot/copilot-acp-launch-spec'
 import { KIMI_LAUNCH_SPEC } from '../../kimi/kimi-acp-launch-spec'
 import { CURSOR_LAUNCH_SPEC } from '../../cursor/cursor-acp-launch-spec'
-import { HERMES_LAUNCH_SPEC } from '../../hermes/hermes-acp-launch-spec'
+import { HERMES_LAUNCH_SPEC, OXEE_HERMES_LAUNCH_SPEC } from '../../hermes/hermes-acp-launch-spec'
 import { KIRO_LAUNCH_SPEC } from '../../kiro/kiro-acp-launch-spec'
 import { GOOSE_LAUNCH_SPEC } from '../../goose/goose-acp-launch-spec'
 import { AUGGIE_LAUNCH_SPEC } from '../../auggie/auggie-acp-launch-spec'
@@ -197,6 +197,10 @@ export const ACP_LAUNCH_SPECS: readonly AcpLaunchSpec[] = [
   COPILOT_LAUNCH_SPEC,
   KIMI_LAUNCH_SPEC,
   CURSOR_LAUNCH_SPEC,
+  // Oxee Hermes precedes the upstream Hermes entry: with both CLIs on a
+  // path — the fork ships hermes.exe in its payload — first-run chat
+  // defaults to the Oxeegen agent.
+  OXEE_HERMES_LAUNCH_SPEC,
   HERMES_LAUNCH_SPEC,
   KIRO_LAUNCH_SPEC,
   GOOSE_LAUNCH_SPEC,

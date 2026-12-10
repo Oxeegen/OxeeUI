@@ -279,6 +279,13 @@ const TUI_AGENT_CONFIG_SOURCE: Record<TuiAgent, TuiAgentConfigSource> = {
     // Why: Hermes delivers the prompt via its startup-query contract, submitting only after the composer is ready.
     promptInjectionMode: 'hermes-query'
   },
+  'oxee-hermes': {
+    detectCmd: 'oxee-hermes',
+    // Oxee Hermes keeps Hermes' hosted TUI contract; --tui selects the full-screen interface.
+    launchCmd: 'oxee-hermes --tui',
+    // Same startup-query contract as Hermes: the prompt is submitted only after the composer is ready.
+    promptInjectionMode: 'hermes-query'
+  },
   // prettier-ignore
   openclaw: { detectCmd: 'openclaw', promptInjectionMode: 'stdin-after-start' },
   copilot: {
