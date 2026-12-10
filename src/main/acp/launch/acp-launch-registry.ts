@@ -197,8 +197,11 @@ export const ACP_LAUNCH_SPECS: readonly AcpLaunchSpec[] = [
   COPILOT_LAUNCH_SPEC,
   KIMI_LAUNCH_SPEC,
   CURSOR_LAUNCH_SPEC,
-  HERMES_LAUNCH_SPEC,
+  // Oxee Hermes precedes the upstream Hermes entry: with both CLIs on a
+  // path — the fork ships hermes.exe in its payload — first-run chat
+  // defaults to the Oxeegen agent.
   OXEE_HERMES_LAUNCH_SPEC,
+  HERMES_LAUNCH_SPEC,
   KIRO_LAUNCH_SPEC,
   GOOSE_LAUNCH_SPEC,
   AUGGIE_LAUNCH_SPEC,
