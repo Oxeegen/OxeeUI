@@ -27,6 +27,7 @@ env:
 
 jobs:
   cache:
+    if: github.repository == 'stablyai/orca'
     runs-on: ubuntu-slim
     timeout-minutes: 10
     outputs:
@@ -98,7 +99,7 @@ jobs:
       contents: read
       actions: read
     needs: cache
-    if: needs.cache.outputs.hit != 'true'
+    if: github.repository == 'stablyai/orca' && (needs.cache.outputs.hit != 'true')
     uses: ./.github/workflows/node-server-tests.yml
     with:
       ref: ${{ inputs.ref }}
@@ -109,7 +110,7 @@ jobs:
 
   save:
     needs: [cache, qualify]
-    if: ${{ !inputs.disable_cache && needs.qualify.result == 'success' }}
+    if: ${{ github.repository == 'stablyai/orca' && (!inputs.disable_cache && needs.qualify.result == 'success') }}
     runs-on: ubuntu-slim
     timeout-minutes: 10
     steps:

@@ -84,6 +84,7 @@ on:
 
 jobs:
   build:
+    if: github.repository == 'stablyai/orca'
     name: build e2e app
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ inputs.build_orcad && 25 || 15 }}
@@ -217,7 +218,7 @@ jobs:
   e2e:
     name: e2e
     needs: [build]
-    if: inputs.test_files == ''
+    if: github.repository == 'stablyai/orca' && (inputs.test_files == '')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
 
@@ -276,7 +277,7 @@ jobs:
     env:
       ORCA_BACKGROUND_LAUNCH: ${{ inputs.background_launch && '1' || '' }}
     needs: [build]
-    if: inputs.test_files != ''
+    if: github.repository == 'stablyai/orca' && (inputs.test_files != '')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
 
@@ -402,7 +403,7 @@ jobs:
     env:
       ORCA_BACKGROUND_LAUNCH: ${{ inputs.background_launch && '1' || '' }}
     needs: [build]
-    if: inputs.test_files != '' && contains(inputs.test_files, '"tests/layout-owner-e2e/workspace-layout-oracle.spec.ts"')
+    if: github.repository == 'stablyai/orca' && (inputs.test_files != '' && contains(inputs.test_files, '"tests/layout-owner-e2e/workspace-layout-oracle.spec.ts"'))
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:

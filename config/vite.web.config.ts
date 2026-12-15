@@ -18,6 +18,7 @@ import {
 import { reactPluginOptions } from './build-plugins/react-compiler.ts'
 import { createDarkBuildMarkerPlugin } from './build-plugins/dark-build-marker.ts'
 import { resolveBuildSourceCommit } from './scripts/build-identity/build-source-commit.mjs'
+import { brandHtmlTitle } from '../brand/vite/html-title.ts'
 
 const { darkBuildDefines }: { darkBuildDefines: () => Record<string, string> } = createRequire(
   import.meta.url
@@ -39,7 +40,8 @@ export default defineConfig({
     createInlinedWasmAssetsPlugin({ keepInlined: ['pierre-highlights-emitter'] }),
     createPierreHighlightsCoreAliasPlugin(),
     createPierreDiffsShikiStubPlugin(),
-    createViteCacheRetentionPlugin()
+    createViteCacheRetentionPlugin(),
+    brandHtmlTitle()
   ],
   define: {
     ORCA_BUILD_COMMIT: JSON.stringify(resolveBuildSourceCommit()),
@@ -47,6 +49,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
+      '@brand': resolve('brand'),
       ...markdownParserAliases,
       // Pin the browser-safe UMD entry so an unpatched package.json cannot bundle lib/addon-ligatures.mjs (which imports node:diagnostics_channel).
       '@xterm/addon-ligatures': resolve(

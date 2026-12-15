@@ -1,5 +1,6 @@
 import { app, BrowserWindow, nativeTheme, powerMonitor, screen } from 'electron'
 import { release } from 'node:os'
+import { BRAND } from '@brand/config/brand'
 import { pathToFileURL } from 'node:url'
 import { desktopPreloadPath, desktopRendererHtmlPath } from './desktop-bundle-paths'
 import { installRendererHangStackPolicy } from '../hang-watchdog/renderer-hang-stack-policy'
@@ -130,7 +131,9 @@ export function createMainWindow(
     ...(savedBounds ? { x: savedBounds.x, y: savedBounds.y } : {}),
     minWidth: MIN_WIDTH,
     minHeight: MIN_HEIGHT,
-    title: opts?.title ?? 'Orca',
+    // Why brand-derived: this is the window title before the renderer's own
+    // document.title takes over, and the taskbar reads it either way.
+    title: opts?.title ?? BRAND.productName,
     show: false,
     // Save menu-bar space on Windows/Linux; Alt reveals it and macOS uses the system menu.
     autoHideMenuBar: true,

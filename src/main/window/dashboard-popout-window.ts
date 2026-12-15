@@ -1,3 +1,4 @@
+import { BRAND } from '@brand/config/brand'
 import { translateMain } from '../i18n/main-i18n'
 import type { BrowserWindow } from 'electron'
 import type { NativeSettingsProjection } from '../core-desktop/native-settings-projection'
@@ -24,7 +25,8 @@ function broadcastPopoutOpenChanged(open: boolean): void {
 }
 
 const dashboardTitle = (): string =>
-  translateMain('native.dialog.dashboardTitle', 'Orca Agent Dashboard')
+  // Why BRAND in the fallback: belt and braces with the rebrand post-processor.
+  translateMain('native.dialog.dashboardTitle', `${BRAND.productName} Agent Dashboard`)
 
 /** Reuse a native-framed companion window with the main preload and its own popout.html renderer. */
 export function createOrFocusDashboardPopout(

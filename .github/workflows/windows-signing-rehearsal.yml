@@ -39,6 +39,7 @@ concurrency:
 
 jobs:
   quota-gate:
+    if: github.repository == 'stablyai/orca'
     runs-on: ubuntu-slim
     timeout-minutes: 10
     permissions:
@@ -219,6 +220,7 @@ jobs:
   # Ship the same qualified template as release-cut so the reseal over SignPath-rewritten binaries is rehearsed too.
   # Disable cache restore and save so credentialed signing builds never reuse or pollute template caches.
   orcad-template:
+    if: github.repository == 'stablyai/orca'
     needs: quota-gate
     permissions:
       contents: read
@@ -233,6 +235,7 @@ jobs:
   # Secretless build job: builds from resolved_sha without SignPath or Slack credentials and uploads
   # SHA-256-bound artifacts consumed by sign-and-verify on a fresh runner pinned to trusted main.
   build-unsigned:
+    if: github.repository == 'stablyai/orca'
     needs:
       - quota-gate
       - orcad-template
@@ -582,6 +585,7 @@ jobs:
   # Credentialed signing job: checks out ONLY trusted main (github.sha), verifies SHA-256 of every
   # byte from build-unsigned by exact artifact ID, then submits to SignPath and verifies signatures.
   sign-and-verify:
+    if: github.repository == 'stablyai/orca'
     needs:
       - quota-gate
       - build-unsigned
@@ -2087,6 +2091,7 @@ jobs:
   # Secretless post-signing verification: silently installs the signed installer on a clean runner
   # with zero credentials to verify the installed Uninstall Orca.exe digest and signature.
   verify-installed-uninstaller:
+    if: github.repository == 'stablyai/orca'
     needs:
       - quota-gate
       - sign-and-verify
@@ -2167,8 +2172,10 @@ jobs:
       - sign-and-verify
       - verify-installed-uninstaller
     if: >-
+      github.repository == 'stablyai/orca' && (
       always() && inputs.signing-policy-slug == 'release-signing' &&
       (needs.sign-and-verify.result == 'failure' || needs.verify-installed-uninstaller.result == 'failure')
+      )
     runs-on: ubuntu-slim
     timeout-minutes: 5
     permissions: {}
