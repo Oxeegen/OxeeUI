@@ -16,7 +16,7 @@ import { describe, expect, it } from 'vitest'
  */
 const HOOKS: [file: string, markers: string[]][] = [
   ['electron.vite.config.ts', ["'@brand': resolve('brand')"]],
-  ['vite.web.config.ts', ["'@brand': resolve('brand')"]],
+  ['config/vite.web.config.ts', ["'@brand': resolve('brand')"]],
   [
     'config/vitest.config.ts',
     ["find: '@brand', replacement: resolve('brand')", "'brand/**/*.test.ts'"]
@@ -97,7 +97,7 @@ const HOOKS: [file: string, markers: string[]][] = [
   // The window title, which is what the OS taskbar and window switcher show.
   // It never passes through i18next, so the render-time swap cannot reach it.
   ['electron.vite.config.ts', ['brandHtmlTitle']],
-  ['vite.web.config.ts', ['brandHtmlTitle']],
+  ['config/vite.web.config.ts', ['brandHtmlTitle']],
   ['src/main/window/createMainWindow.ts', ['BRAND.productName']],
   ['src/main/window/dashboard-popout-window.ts', ['BRAND.productName']],
   ['src/main/window/main-window/main-window-close-lifecycle.ts', ['BRAND.productName']],

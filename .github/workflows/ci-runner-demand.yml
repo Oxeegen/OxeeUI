@@ -16,11 +16,12 @@ concurrency:
 jobs:
   report:
     if: github.repository == 'stablyai/orca'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-slim
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
         with:
+          filter: blob:none
           sparse-checkout: config/scripts
           persist-credentials: false
       - name: Measure the previous complete 24 hours

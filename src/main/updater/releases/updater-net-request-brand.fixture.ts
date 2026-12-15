@@ -1,6 +1,6 @@
 // Why a brand copy: upstream deleted its src/main/updater/testing/updater-net-request.fixture.ts
 // in v1.4.272 along with the tests that used it, but updater-prerelease-feed-brand-tags.test.ts
-// still drives the real feed through Electron's net.request. Same adapter, unchanged.
+// still drives the asset HEAD probes through Electron's net.request. Same adapter, unchanged.
 
 import { EventEmitter } from 'node:events'
 import { vi, type Mock } from 'vitest'

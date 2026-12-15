@@ -45,6 +45,11 @@ vi.mock('electron', () => ({
   net: { fetch: netFetchMock, request: netRequestMock }
 }))
 
+// Feed and manifest reads go through the main HTTP client; asset HEAD probes still use net.request.
+vi.mock('../../network/http-client', () => ({
+  getMainHttpClient: () => ({ fetch: netFetchMock, proxySession: () => null })
+}))
+
 function buildAtomFeed(tags: string[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?><feed>${tags
     .map(

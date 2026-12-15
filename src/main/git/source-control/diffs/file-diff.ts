@@ -1,6 +1,7 @@
 import * as path from 'node:path'
 import type { GitDiffResult } from '../../../../shared/git/diff/git-diff-compare-types'
 import { gitDiffEncodingKey } from '../../../../shared/git/diff/git-diff-encoding'
+import { joinWslUncGitPath } from '../../../../shared/file-access/wsl-paths'
 import { resolveWorktreeHostPath } from '../../../../shared/git/metadata/git-metadata-path'
 import { stableInFlightKey } from '../../../../shared/concurrency/in-flight-promise-dedupe'
 import { gitReportedPath } from '../git-pathspec'
@@ -177,11 +178,11 @@ async function loadDiff(
   // Gitlinks are not blobs: route root paths to pointer diffs and inner paths to submodule reads.
   const submodulePaths = await listSubmodulePaths(worktreePath, options)
   if (submodulePaths.length > 0) {
-    const matchedSubmodule = findContainingSubmodule(submodulePaths, filePath)
+    const normalizedFilePath = gitReportedPath(filePath, worktreePath, options).replace(/\/+$/, '')
+    const matchedSubmodule = findContainingSubmodule(submodulePaths, normalizedFilePath)
     if (matchedSubmodule) {
       // Validate .gitmodules paths so crafted entries cannot escape the worktree.
       const submoduleWorktreePath = resolveSubmoduleWorktreePath(worktreePath, matchedSubmodule)
-      const normalizedFilePath = filePath.replace(/\\/g, '/').replace(/\/+$/, '')
       if (normalizedFilePath === matchedSubmodule) {
         return notReusable(
           await buildSubmodulePointerDiff(
@@ -275,7 +276,13 @@ async function loadDiff(
           ? readGitBlobAtOidPath(worktreePath, 'HEAD', filePath, options, conversion)
           : readGitBlobAtIndexPath(worktreePath, filePath, options, conversion),
         hostWorktreePath
-          ? readWorkingTreeFile(path.join(hostWorktreePath, filePath), options)
+          ? readWorkingTreeFile(
+              joinWslUncGitPath(
+                hostWorktreePath,
+                gitReportedPath(filePath, worktreePath, options)
+              ) ?? path.join(hostWorktreePath, filePath),
+              options
+            )
           : Promise.resolve(UNSPELLABLE_WORKING_TREE_READ)
       ])
       originalContent = leftBlob.content
