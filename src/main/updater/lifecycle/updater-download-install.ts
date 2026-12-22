@@ -7,6 +7,7 @@ import {
 } from '../mac-install/updater-mac-install'
 import { recordUpdaterLifecycle } from '../updater-lifecycle-diagnostics'
 import { isExternallyManagedLinuxInstall } from '../linux-package/linux-update-package-type'
+import { isManualMacUpdateBuild } from '../mac-install/mac-manual-update-build'
 import type {
   QuitAndInstallAdmission,
   UpdateStatus
@@ -18,6 +19,7 @@ import {
   QUIT_AND_INSTALL_DELAY_MS
 } from './updater-state'
 import { UpdaterInstallAdmission } from './updater-install-admission'
+import { prepareElectronUpdaterProxySession } from './electron-updater-proxy-session'
 import { prepareThisProcessShipItStaging } from '../mac-install/shipit-leftover-recovery'
 import type { UpdateInstallTrigger } from './updater-state'
 
@@ -178,6 +180,7 @@ export abstract class UpdaterDownloadInstall extends UpdaterInstallAdmission {
   private canDownloadAutomatically(version: string): boolean {
     return (
       app.isPackaged &&
+      !isManualMacUpdateBuild() &&
       this.isAutomaticDownloadAndInstallEnabled() &&
       this.implicitInstallOnQuit &&
       this.automaticDownloadOfferVersion === version &&
@@ -208,6 +211,10 @@ export abstract class UpdaterDownloadInstall extends UpdaterInstallAdmission {
     const version =
       this.currentStatus.state === 'available' ? this.currentStatus.version : this.availableVersion
     if (!version || this.holdUpdateForTeamPolicy(version)) {
+      return
+    }
+    // The card offers the disk image instead; a download here could never be installed.
+    if (isManualMacUpdateBuild()) {
       return
     }
     // Enforce host installability in main for older renderers and direct IPC callers.
@@ -242,25 +249,26 @@ export abstract class UpdaterDownloadInstall extends UpdaterInstallAdmission {
       version,
       ...(required ? this.requiredUpdateStatusFields() : {})
     })
-    const startDownload = (): void => {
+    const startDownload = async (): Promise<void> => {
       if (this.holdUpdateForTeamPolicy(version)) {
         this.downloadInFlight = false
         return
       }
-      this.getAutoUpdater()
-        .downloadUpdate()
-        .catch((err) => {
-          this.downloadInFlight = false
-          const message = String(err?.message ?? err)
-          if (localBuildDownload) {
-            this.sendLocalBuildErrorAndRestore(message)
-          } else {
-            this.sendErrorStatus(message)
-            if (this.isRequiredTeamUpdate(version)) {
-              this.scheduleAutomaticUpdateCheck(AUTO_UPDATE_RETRY_INTERVAL_MS)
-            }
+      try {
+        prepareElectronUpdaterProxySession()
+        await this.getAutoUpdater().downloadUpdate()
+      } catch (err) {
+        this.downloadInFlight = false
+        const message = err instanceof Error ? err.message : String(err)
+        if (localBuildDownload) {
+          this.sendLocalBuildErrorAndRestore(message)
+        } else {
+          this.sendErrorStatus(message)
+          if (this.isRequiredTeamUpdate(version)) {
+            this.scheduleAutomaticUpdateCheck(AUTO_UPDATE_RETRY_INTERVAL_MS)
           }
-        })
+        }
+      }
     }
     // Prepare before download because Squirrel stages on completion unless staging is deferred to install.
     const preparingStaging = this.isMacStagingDeferredToInstall()
@@ -269,7 +277,7 @@ export abstract class UpdaterDownloadInstall extends UpdaterInstallAdmission {
     if (preparingStaging) {
       void preparingStaging.then(startDownload)
     } else {
-      startDownload()
+      void startDownload()
     }
   }
 

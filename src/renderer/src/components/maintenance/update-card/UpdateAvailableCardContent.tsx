@@ -1,9 +1,11 @@
 import type { ChangelogData } from '../../../../../shared/updater/update-status-types'
 import { Button } from '../../ui/button'
 import { NoticeCloseButton } from '../../ui/notice-close-button'
-import { useAppStore } from '../../../store/index'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
+import { isMacUserAgent } from '@/app-shell/platform/user-agent-platform'
+import { MacManualUpdateNote } from './MacManualUpdateNote'
 
 function isAnimatedGif(url: string | undefined): boolean {
   return typeof url === 'string' && url.toLowerCase().endsWith('.gif')
@@ -12,6 +14,10 @@ function isAnimatedGif(url: string | undefined): boolean {
 /** A package manager owns this install: the release is real but Orca can never apply it here. */
 function ExternallyManagedNote(): React.JSX.Element {
   const t = useTranslate()
+  // On a Mac no package manager is involved: the build itself cannot install updates.
+  if (isMacUserAgent()) {
+    return <MacManualUpdateNote />
+  }
   return (
     <p className="text-xs leading-relaxed text-muted-foreground">
       {t(
@@ -127,7 +133,7 @@ export function UpdateAvailableSimpleContent({
 }): React.JSX.Element {
   const t = useTranslate()
   // The one-time tip carries the continuity note until seen; don't repeat it here.
-  const reassuranceSeen = useAppStore((state) => state.updateReassuranceSeen)
+  const reassuranceSeen = useAppStoreKey('updateReassuranceSeen')
   return (
     <div className="flex flex-col gap-2.5 p-3.5">
       <NoticeCloseButton

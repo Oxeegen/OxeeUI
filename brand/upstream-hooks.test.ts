@@ -15,7 +15,7 @@ import { describe, expect, it } from 'vitest'
  * table in brand/README.md.
  */
 const HOOKS: [file: string, markers: string[]][] = [
-  ['electron.vite.config.ts', ["'@brand': resolve('brand')"]],
+  ['electron.vite.config.ts', ['withBrand(']],
   ['config/vite.web.config.ts', ["'@brand': resolve('brand')"]],
   [
     'config/vitest.config.ts',
@@ -94,9 +94,13 @@ const HOOKS: [file: string, markers: string[]][] = [
     'config/scripts/desktop-distribution/appimage/static-appimage-package-contract.cjs',
     ['brand.artifactSlug']
   ],
+  // The app that owns the terminals on a Mac; macOS names it in permission prompts.
+  [
+    'config/scripts/macos/terminal-host-bundle/macos-terminal-host-bundle.cjs',
+    ['`${brand.productName} Agents`', 'CFBundleDisplayName: MAC_TERMINAL_HOST_DISPLAY_NAME']
+  ],
   // The window title, which is what the OS taskbar and window switcher show.
   // It never passes through i18next, so the render-time swap cannot reach it.
-  ['electron.vite.config.ts', ['brandHtmlTitle']],
   ['config/vite.web.config.ts', ['brandHtmlTitle']],
   ['src/main/window/createMainWindow.ts', ['BRAND.productName']],
   ['src/main/window/dashboard-popout-window.ts', ['BRAND.productName']],
@@ -129,6 +133,42 @@ const HOOKS: [file: string, markers: string[]][] = [
   [
     'src/renderer/src/components/settings/appearance/appearance-search.ts',
     ['IS_APP_ICON_CHOICE_OFFERED']
+  ],
+  // Mac builds without a Developer ID signature announce updates but cannot install
+  // them. Losing either main hook starts a download that always fails at the end.
+  ['src/main/updater/updater-events.ts', ['...announceOnlyFields(']],
+  [
+    'src/main/updater/lifecycle/updater-download-install.ts',
+    ['!isManualMacUpdateBuild()', 'if (isManualMacUpdateBuild())']
+  ],
+  [
+    'src/renderer/src/components/maintenance/update-card/UpdateAvailableCardContent.tsx',
+    ['<MacManualUpdateNote />']
+  ],
+  [
+    'src/renderer/src/components/settings/updates/update-status-details-text.ts',
+    ['macManualUpdateNote']
+  ],
+  // macOS keys these by bundle id. With upstream's id the app reads another app's
+  // notification settings, and held keys stop repeating in the terminal.
+  ['src/main/notifications/macos-notification-bundle-id.ts', ['BRAND.appId']],
+  ['src/main/window/desktop-integration/macos-press-and-hold-default.ts', ['BRAND.appId']],
+  ['src/main/macos-permissions/macos-tcc-prompt-watch.ts', ['BRAND.appId']],
+  // The App rail has its own buttons for pages Settings hides, on by default for new
+  // profiles, and a sign-in row for upstream's cloud account.
+  [
+    'src/renderer/src/components/app-rail/app-rail-destinations.ts',
+    ['if (isBrandSettingsSectionHidden(id))']
+  ],
+  ['src/renderer/src/components/app-rail/AppRail.tsx', ['OFFERED_RAIL_DESTINATION_IDS.filter(']],
+  [
+    'src/renderer/src/components/app-rail/AppRailAccountMenuContent.tsx',
+    ["!isBrandSettingsSectionHidden('orca-account')"]
+  ],
+  // The helper only answers apps on this list; Swift cannot read brand.config.json.
+  [
+    'native/computer-use-macos/Sources/OrcaComputerUseMacOSCore/TrustedOrcaApplication.swift',
+    ['com.oxeegen.oxeeui']
   ]
 ]
 

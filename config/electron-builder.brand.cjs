@@ -5,9 +5,9 @@
  * Spreading upstream rather than forking it means new upstream targets, hooks,
  * and extraResources arrive automatically — only the identity keys are ours.
  *
- * Icons point at the brand PNG rather than upstream's .icns: electron-builder
- * derives both .icns and .ico from a 1024px PNG, which avoids committing two
- * container formats that no tool on a Linux dev box can author.
+ * Windows and Linux icons point at the brand PNG, from which electron-builder
+ * derives its own formats. macOS reads resources/build/icon.icns, which
+ * brand/scripts/rasterize-marks.mjs draws on Apple's icon grid.
  *
  * Linux is intentionally AppImage-only. deb/rpm carry an `orca-ide` package name,
  * a PATH symlink, and after-install hooks wired to that name; rebranding those
@@ -19,7 +19,18 @@
  */
 
 const base = require('./electron-builder.config.cjs')
+const { join } = require('node:path')
 const brand = require('../brand/config/brand.config.json')
+const {
+  MACOS_FOLDER_USAGE_DESCRIPTIONS
+} = require('./scripts/desktop-distribution/macos/macos-folder-usage-descriptions.cjs')
+const {
+  applyMacPackageIdentity,
+  rebrandUsageDescriptions
+} = require('../brand/scripts/mac-package-identity.cjs')
+
+// The nested Electron helpers get their folder texts from this shared object.
+rebrandUsageDescriptions(MACOS_FOLDER_USAGE_DESCRIPTIONS)
 
 const brandVersion = process.env.BRAND_VERSION
 const BRAND_ICON = 'resources/build/icon.png'
@@ -30,7 +41,28 @@ module.exports = {
   productName: brand.productName,
   mac: {
     ...base.mac,
-    icon: BRAND_ICON
+    // macOS shows these texts in its permission prompts.
+    extendInfo: rebrandUsageDescriptions(base.mac.extendInfo),
+    // Ad-hoc signed: Apple silicon refuses to run an app with no signature at all,
+    // and there is no Developer ID certificate yet. Gatekeeper still asks the user
+    // to allow the first launch, and updates are installed by hand (see
+    // brand/updates/mac-manual-update.ts).
+    identity: '-',
+    hardenedRuntime: false,
+    notarize: false,
+    // Apple silicon only: the runner builds and boots the slice it ships.
+    target: [
+      { target: 'dmg', arch: ['arm64'] },
+      { target: 'zip', arch: ['arm64'] }
+    ]
+  },
+  afterPack: async (context) => {
+    if (context.electronPlatformName === 'darwin') {
+      applyMacPackageIdentity(
+        join(context.appOutDir, `${context.packager.appInfo.productFilename}.app`)
+      )
+    }
+    await base.afterPack(context)
   },
   // Why extraMetadata rather than editing package.json: electron-builder reads
   // description, author, homepage, and license from the packaged manifest, and

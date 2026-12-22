@@ -28,13 +28,15 @@ const ASSET_MAP = [
   // Why the mono file: .titlebar-logo inverts the mark in light mode, so the
   // source has to be flat white — a colored logo would invert to its negative.
   ['assets/icon-mono.svg', 'resources/logo.svg', true],
-  // electron-builder derives .icns and .ico from this PNG at package time, so
-  // neither container format has to be produced or committed here.
+  // electron-builder derives .ico and the Linux sizes from this PNG at package time.
   ['assets/generated/icon.png', 'resources/build/icon.png', false],
   ['assets/generated/icon.png', 'resources/icon.png', false],
   // Why this one matters in practice: app-icon.ts resolves the `classic` icon to
   // icon-dev.png whenever is.dev, so `pnpm dev` shows this file, never icon.png.
-  ['assets/generated/icon-dev.png', 'resources/icon-dev.png', false]
+  ['assets/generated/icon-dev.png', 'resources/icon-dev.png', false],
+  ['assets/generated/icon-dev-mac.png', 'resources/icon-dev-mac.png', false],
+  // The Mac app and its nested helpers all read this path.
+  ['assets/generated/icon.icns', 'resources/build/icon.icns', false]
 ]
 
 const checkOnly = process.argv.includes('--check')

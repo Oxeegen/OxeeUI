@@ -37,6 +37,16 @@ describe('upstream workflow guard', () => {
     }
   )
 
+  // Why: wrapping `if: &anchor …` or `if: *alias` in the guard turns the YAML marker
+  // into expression text. The file still parses here, but GitHub rejects it and
+  // reports a failed run on every push.
+  it.each(upstream)('%s keeps YAML anchors out of its conditions', (file) => {
+    const swallowed = jobsOf(file)
+      .filter(([, job]) => /(^|\()\s*[&*][A-Za-z_]/.test(String(job?.if ?? '')))
+      .map(([name]) => name)
+    expect(swallowed).toEqual([])
+  })
+
   it('leaves fork-owned workflows unguarded so they actually run', () => {
     for (const file of FORK_OWNED_WORKFLOWS) {
       expect(workflowFiles()).toContain(file)

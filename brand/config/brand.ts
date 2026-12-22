@@ -45,6 +45,8 @@ export type BrandConfig = {
   copyright: string
   /** SPDX identifier for Linux package metadata. */
   license: string
+  /** Whether Mac releases carry Oxeegen's Developer ID signature. In-app updates need it. */
+  macDeveloperIdSigned: boolean
   /** Upstream identity this fork rebrands away from. */
   upstream: {
     productName: string

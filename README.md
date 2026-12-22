@@ -15,7 +15,7 @@ Run any CLI coding agent in its own git worktree — terminal, editor and diff r
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Oxeegen/OxeeUI?color=5E4AF5" alt="License: MIT" /></a>
   <a href="https://github.com/Oxeegen/OxeeUI/releases/latest"><img src="https://img.shields.io/github/v/release/Oxeegen/OxeeUI?color=5E4AF5" alt="Latest release" /></a>
   <a href="https://github.com/Oxeegen/OxeeUI/releases"><img src="https://img.shields.io/github/downloads/Oxeegen/OxeeUI/total?color=5E4AF5" alt="Downloads" /></a>
-  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-5E4AF5" alt="Platform: Windows and Linux" />
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-5E4AF5" alt="Platform: Windows, Linux and macOS" />
 </p>
 
 <p align="center">
@@ -256,15 +256,29 @@ agents your team already uses, on your own machine or in an Oxeegen cloud comput
 
 ## Download
 
-| Platform           | Requirements        | Download                                                                                                                  |
-| ------------------ | ------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| **Windows** (x64)  | Windows 10 or later | [`oxeeui-windows-setup.exe`](https://github.com/Oxeegen/OxeeUI/releases/latest/download/oxeeui-windows-setup.exe)         |
-| **Linux** (x86_64) | FUSE 2 runtime      | [`oxeeui-linux-x86_64.AppImage`](https://github.com/Oxeegen/OxeeUI/releases/latest/download/oxeeui-linux-x86_64.AppImage) |
+| Platform                  | Requirements        | Download                                                                                                                  |
+| ------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **Windows** (x64)         | Windows 10 or later | [`oxeeui-windows-setup.exe`](https://github.com/Oxeegen/OxeeUI/releases/latest/download/oxeeui-windows-setup.exe)         |
+| **Linux** (x86_64)        | FUSE 2 runtime      | [`oxeeui-linux-x86_64.AppImage`](https://github.com/Oxeegen/OxeeUI/releases/latest/download/oxeeui-linux-x86_64.AppImage) |
+| **macOS** (Apple silicon) | macOS 13.4 or later | [`oxeeui-macos-arm64.dmg`](https://github.com/Oxeegen/OxeeUI/releases/latest/download/oxeeui-macos-arm64.dmg)             |
 
 Every version and its notes are on the [Releases](https://github.com/Oxeegen/OxeeUI/releases)
 page. The installers are **unsigned**: on first run, Windows SmartScreen warns — choose
-**More info → Run anyway**. There is no macOS build yet, because without an Apple
-Developer certificate Gatekeeper refuses the app.
+**More info → Run anyway**.
+
+<details>
+<summary><b>Opening OxeeUI on a Mac</b></summary>
+
+Open the disk image and drag OxeeUI to Applications. The app is not signed with an Apple
+Developer certificate yet, so macOS blocks the first launch. Try to open it once, then go
+to **System Settings → Privacy & Security** and choose **Open Anyway**. macOS asks only
+the first time.
+
+Updates are installed by hand on a Mac: OxeeUI tells you when a new version is out and
+offers the download. Drag the new copy over the old one, and allow it once more. Your
+settings are kept.
+
+</details>
 
 <details>
 <summary><b>Running the AppImage on Linux</b></summary>
@@ -339,8 +353,9 @@ and reconnect automatically when the connection drops.
 <details>
 <summary><b>Is there a macOS version?</b></summary>
 
-Not yet. A macOS build needs an Apple Developer certificate; without one, Gatekeeper
-refuses the app.
+Yes, for Apple silicon Macs with macOS 13.4 or later. It is not signed with an Apple
+Developer certificate yet, so the first launch has to be allowed in System Settings; see
+[Download](#download). There is no Intel build.
 
 </details>
 

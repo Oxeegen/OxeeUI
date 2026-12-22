@@ -15,6 +15,7 @@ import { MAIN_RELEASE_REPO } from '../../../shared/updater/release-channel'
  */
 const LATEST_URL = `https://github.com/${MAIN_RELEASE_REPO}/releases/latest`
 const ORIGINAL_PLATFORM = process.platform
+const ORIGINAL_ARCH = process.arch
 
 const { netFetchMock, netRequestMock } = vi.hoisted(() => ({
   netFetchMock: vi.fn(),
@@ -73,10 +74,13 @@ describe('latest stable release lookup under the brand', () => {
     netRequestMock.mockReset()
     // Pinned so asset readiness follows redirects (the non-Windows path) on every host.
     Object.defineProperty(process, 'platform', { value: 'linux' })
+    // Linux on arm64 reads a different manifest, so an Apple silicon runner needs this too.
+    Object.defineProperty(process, 'arch', { value: 'x64' })
   })
 
   afterEach(() => {
     Object.defineProperty(process, 'platform', { value: ORIGINAL_PLATFORM })
+    Object.defineProperty(process, 'arch', { value: ORIGINAL_ARCH })
   })
 
   it("asks this product's own Latest page and returns its tag", async () => {

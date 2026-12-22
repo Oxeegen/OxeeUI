@@ -15,7 +15,7 @@ Lancez n'importe quel agent de code dans son propre worktree git — terminal, �
   <a href="../../LICENSE"><img src="https://img.shields.io/github/license/Oxeegen/OxeeUI?color=5E4AF5&label=licence" alt="Licence : MIT" /></a>
   <a href="https://github.com/Oxeegen/OxeeUI/releases/latest"><img src="https://img.shields.io/github/v/release/Oxeegen/OxeeUI?color=5E4AF5&label=version" alt="Dernière version" /></a>
   <a href="https://github.com/Oxeegen/OxeeUI/releases"><img src="https://img.shields.io/github/downloads/Oxeegen/OxeeUI/total?color=5E4AF5&label=t%C3%A9l%C3%A9chargements" alt="Téléchargements" /></a>
-  <img src="https://img.shields.io/badge/plateforme-Windows%20%7C%20Linux-5E4AF5" alt="Plateformes : Windows et Linux" />
+  <img src="https://img.shields.io/badge/plateforme-Windows%20%7C%20Linux%20%7C%20macOS-5E4AF5" alt="Plateformes : Windows, Linux et macOS" />
 </p>
 
 <p align="center">
@@ -266,16 +266,30 @@ ordinateur cloud Oxeegen — voir [Moteurs d'IA](#moteurs-dia).
 
 ## Téléchargement
 
-| Plateforme         | Configuration requise     | Téléchargement                                                                                                            |
-| ------------------ | ------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| **Windows** (x64)  | Windows 10 ou plus récent | [`oxeeui-windows-setup.exe`](https://github.com/Oxeegen/OxeeUI/releases/latest/download/oxeeui-windows-setup.exe)         |
-| **Linux** (x86_64) | Environnement FUSE 2      | [`oxeeui-linux-x86_64.AppImage`](https://github.com/Oxeegen/OxeeUI/releases/latest/download/oxeeui-linux-x86_64.AppImage) |
+| Plateforme             | Configuration requise     | Téléchargement                                                                                                            |
+| ---------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **Windows** (x64)      | Windows 10 ou plus récent | [`oxeeui-windows-setup.exe`](https://github.com/Oxeegen/OxeeUI/releases/latest/download/oxeeui-windows-setup.exe)         |
+| **Linux** (x86_64)     | Environnement FUSE 2      | [`oxeeui-linux-x86_64.AppImage`](https://github.com/Oxeegen/OxeeUI/releases/latest/download/oxeeui-linux-x86_64.AppImage) |
+| **macOS** (puce Apple) | macOS 13.4 ou plus récent | [`oxeeui-macos-arm64.dmg`](https://github.com/Oxeegen/OxeeUI/releases/latest/download/oxeeui-macos-arm64.dmg)             |
 
 Toutes les versions et leurs notes sont sur la page [Releases](https://github.com/Oxeegen/OxeeUI/releases).
 Les installateurs **ne sont pas signés** : au premier lancement, Windows SmartScreen
 affiche un avertissement — choisissez **Informations complémentaires → Exécuter quand
-même**. Il n'existe pas encore de build macOS : sans certificat Apple Developer,
-Gatekeeper refuse l'application.
+même**.
+
+<details>
+<summary><b>Ouvrir OxeeUI sur un Mac</b></summary>
+
+Ouvrez l'image disque et glissez OxeeUI dans Applications. L'application n'est pas encore
+signée avec un certificat Apple Developer : macOS bloque donc le premier lancement.
+Essayez de l'ouvrir une fois, puis allez dans **Réglages Système → Confidentialité et
+sécurité** et choisissez **Ouvrir quand même**. macOS ne le demande que la première fois.
+
+Sur Mac, les mises à jour s'installent à la main : OxeeUI vous prévient quand une nouvelle
+version est disponible et propose le téléchargement. Glissez la nouvelle copie à la place
+de l'ancienne, puis autorisez-la une fois. Vos réglages sont conservés.
+
+</details>
 
 <details>
 <summary><b>Lancer l'AppImage sous Linux</b></summary>
@@ -353,8 +367,10 @@ et terminaux, et se reconnectent automatiquement en cas de coupure.
 <details>
 <summary><b>Existe-t-il une version macOS ?</b></summary>
 
-Pas encore. Un build macOS nécessite un certificat Apple Developer ; sans lui,
-Gatekeeper refuse l'application.
+Oui, pour les Mac à puce Apple sous macOS 13.4 ou plus récent. L'application n'est pas
+encore signée avec un certificat Apple Developer : le premier lancement doit être autorisé
+dans Réglages Système ; voir [Téléchargement](#téléchargement). Il n'y a pas de version
+Intel.
 
 </details>
 

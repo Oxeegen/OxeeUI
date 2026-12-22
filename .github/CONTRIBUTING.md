@@ -5,7 +5,7 @@ Thanks for contributing to OxeeUI.
 ## Before You Start
 
 - Keep changes scoped to a clear user-facing improvement, bug fix, or refactor.
-- OxeeUI releases ship for Windows and Linux, but the codebase targets macOS, Linux, and Windows. Every change must stay compatible with all three platforms unless the code is explicitly guarded by a runtime platform check.
+- OxeeUI releases ship for Windows, Linux, and macOS on Apple silicon. Every change must stay compatible with all three platforms unless the code is explicitly guarded by a runtime platform check.
 - For keyboard shortcuts, use runtime platform checks in renderer code and `CmdOrCtrl` in Electron menu accelerators.
 - For shortcut labels, show `⌘` and `⇧` on macOS, and `Ctrl+` and `Shift+` on Linux and Windows.
 - For file paths, use Node or Electron path utilities such as `path.join`.
@@ -76,9 +76,10 @@ Each pull request should follow [`.github/pull_request_template.md`](./pull_requ
 ```bash
 pnpm run build:win:brand     # Windows installer
 pnpm run build:linux:brand   # Linux AppImage
+pnpm run build:mac:brand     # macOS disk image (needs an Apple silicon Mac)
 ```
 
-Both run `brand:assets` first and never publish. Builds are unsigned: Windows SmartScreen warns on install, and macOS is not built until an Apple Developer certificate exists.
+All three run `brand:assets` first and never publish. Builds carry no developer certificate: Windows SmartScreen warns on install, and macOS asks to allow the first launch.
 
 ## Release Process
 

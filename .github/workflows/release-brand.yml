@@ -1,16 +1,17 @@
 name: Release (OxeeUI)
 
-# Builds the branded, unsigned installers and publishes them as a single GitHub
-# Release on this fork. Triggered by an `oxeeui-vX.Y.Z` tag — the tag name is the
-# source of truth and sets the packaged version — or manually with an explicit
-# version.
+# Builds the branded installers and publishes them as a single GitHub Release on
+# this fork. Triggered by an `oxeeui-vX.Y.Z` tag — the tag name is the source of
+# truth and sets the packaged version. A manual run builds and checks everything
+# from any branch, and publishes only when asked to.
 #
 # Why no repository guard here, unlike every upstream workflow: this one belongs
 # to the fork and must run here. See brand/ci/upstream-workflow-guard.ts.
 #
-# macOS is absent on purpose. Without an Apple Developer certificate the DMG is
-# refused by Gatekeeper until the user works around it, so shipping one would be
-# worse than shipping none. Add a mac job once signing exists.
+# Windows and Linux packages are unsigned. The Mac app is Apple silicon only and
+# ad-hoc signed, because there is no Developer ID certificate yet: macOS asks the
+# user to allow the first launch, and updates are installed by hand (see
+# brand/updates/mac-manual-update.ts).
 
 on:
   push:
@@ -22,6 +23,11 @@ on:
         description: "Version to release, e.g. 0.1.0 (no 'oxeeui-v' prefix)"
         required: true
         type: string
+      publish:
+        description: 'Publish the GitHub Release (leave off for a test build)'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -79,8 +85,19 @@ jobs:
             artifacts: |
               dist/*.AppImage
               dist/latest-linux.yml
+          # An Apple silicon image: packaging builds native code for the slice it
+          # ships and then boots it. macos-26 because macos-15 machines were not
+          # available for hours; verify-mac-package.mjs checks that nothing in the
+          # package needs a newer macOS than we promise.
+          - os: macos-26
+            platform: mac
+            script: build:mac:brand
+            artifacts: |
+              dist/*.dmg
+              dist/*-mac.zip
+              dist/latest-mac.yml
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v6
 
@@ -138,7 +155,15 @@ jobs:
           # version rather than upstream's package.json version.
           BRAND_VERSION: ${{ needs.version.outputs.version }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The web build outgrows Node's default heap on the Mac runner.
+          NODE_OPTIONS: ${{ runner.os == 'macOS' && '--max-old-space-size=4096' || '' }}
         run: pnpm run ${{ matrix.script }}
+
+      # Why here: no one on the project has a Mac, so this is the only place a
+      # broken Mac package can be noticed before a user installs it.
+      - name: Check the Mac package and start the app
+        if: runner.os == 'macOS'
+        run: node brand/scripts/verify-mac-package.mjs "${{ needs.version.outputs.version }}"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -146,8 +171,13 @@ jobs:
           path: ${{ matrix.artifacts }}
           if-no-files-found: error
 
+  # Why it runs after a failed leg: GitHub's Apple silicon runners are sometimes unavailable, and that
+  # must not hold back Windows and Linux, whose manifests stay mandatory below.
+  # Re-running the failed Mac job later re-runs this one, which adds the Mac files
+  # to the release that already exists.
   release:
     needs: [version, build]
+    if: ${{ !cancelled() && needs.version.result == 'success' && (github.ref_type == 'tag' || inputs.publish) }}
     runs-on: ubuntu-latest
     steps:
       # Why full history: the annotated tag's message becomes the release notes.
@@ -181,6 +211,9 @@ jobs:
               exit 1
             fi
           done
+          if ! printf '%s\n' "${assets[@]}" | grep -q "/latest-mac.yml$"; then
+            echo "::warning::No Mac package in this run. Re-run the failed mac job to add it to the release."
+          fi
           NOTES="$(git tag -l --format='%(contents)' "$TAG")"
           [ -z "$NOTES" ] && NOTES="OxeeUI $VERSION"
           if gh release view "$TAG" >/dev/null 2>&1; then
