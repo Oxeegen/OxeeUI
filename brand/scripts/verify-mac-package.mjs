@@ -57,9 +57,14 @@ function checkIdentity() {
   for (const name of readdirSync(frameworks).filter((entry) => entry.endsWith('.app'))) {
     helpers.push(path.join(frameworks, name))
   }
+  // The MIT licence requires this notice, which names the original product.
+  check(info.NSHumanReadableCopyright === brand.copyright, 'copyright notice is the brand one')
   // CFBundleURLTypes names the shared link scheme and is never shown.
-  const { CFBundleURLTypes: _urlTypes, ...visible } = info
-  check(!upstreamName.test(JSON.stringify(visible)), 'app Info.plist carries only the brand name')
+  const allowed = new Set(['CFBundleURLTypes', 'NSHumanReadableCopyright'])
+  const named = Object.keys(info).filter(
+    (key) => !allowed.has(key) && upstreamName.test(JSON.stringify(info[key]))
+  )
+  check(named.length === 0, `app Info.plist carries only the brand name ${named.join(', ')}`.trim())
   for (const helper of helpers) {
     const values = plist(path.join(helper, 'Contents', 'Info.plist'))
     check(
