@@ -86,8 +86,10 @@ jobs:
               dist/*.AppImage
               dist/latest-linux.yml
           # An Apple silicon image: packaging builds native code for the slice it
-          # ships and then boots it.
-          - os: macos-15
+          # ships and then boots it. macos-26 because macos-15 machines were not
+          # available for hours; verify-mac-package.mjs checks that nothing in the
+          # package needs a newer macOS than we promise.
+          - os: macos-26
             platform: mac
             script: build:mac:brand
             artifacts: |

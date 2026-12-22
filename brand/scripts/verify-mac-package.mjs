@@ -92,6 +92,44 @@ function checkSignature() {
   check(details.includes(`Identifier=${brand.appId}\n`), 'notification helper uses the app id')
 }
 
+/**
+ * Every compiled file must run on the oldest macOS the package promises.
+ *
+ * Why: a compiler without a deployment target silently aims at the build machine's
+ * own macOS, and the app would then fail only on the older Macs we never see.
+ */
+function checkOldestSystem() {
+  const promised = plist(path.join(contents, 'Info.plist')).LSMinimumSystemVersion
+  const newer = (a, b) => a.localeCompare(b, 'en', { numeric: true }) > 0
+  const files = run('/bin/sh', [
+    '-c',
+    `find "$1" -type f \\( -perm +111 -o -name '*.node' -o -name '*.dylib' \\) -print`,
+    'sh',
+    app
+  ])
+  const tooNew = []
+  let compiled = 0
+  for (const file of files.split('\n').filter(Boolean)) {
+    let load = ''
+    try {
+      load = run('/usr/bin/otool', ['-l', file], { stdio: 'pipe', maxBuffer: 64 * 1024 * 1024 })
+    } catch {
+      continue
+    }
+    const targets = [
+      ...load.matchAll(/^\s+minos (\S+)$/gm),
+      ...load.matchAll(/LC_VERSION_MIN_MACOSX\n\s+cmdsize \d+\n\s+version (\S+)$/gm)
+    ].map((match) => match[1])
+    compiled += targets.length > 0 ? 1 : 0
+    if (targets.some((target) => newer(target, promised))) {
+      tooNew.push(`${path.relative(contents, file)} (${targets.join(', ')})`)
+    }
+  }
+  // Positive control: the app itself, its helpers and its native modules.
+  check(compiled > 10, `${compiled} compiled files read`)
+  check(tooNew.length === 0, `all run on macOS ${promised} ${tooNew.join(', ')}`.trim())
+}
+
 function checkCommand() {
   const command = path.join(contents, 'Resources', 'bin', 'orca')
   let output = ''
@@ -163,6 +201,7 @@ async function checkStartup() {
 
 checkIdentity()
 checkSignature()
+checkOldestSystem()
 checkCommand()
 checkDiskImage()
 await checkStartup()
