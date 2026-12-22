@@ -65,7 +65,7 @@ permissions:
 
 jobs:
   native-smoke:
-    if: github.event_name == 'pull_request' && github.event.pull_request.draft != true
+    if: github.repository == 'stablyai/orca' && (github.event_name == 'pull_request' && github.event.pull_request.draft != true)
     permissions:
       contents: read
     strategy:
@@ -158,7 +158,7 @@ jobs:
       - wait: [renderer, preload]
 
   linux:
-    if: github.event_name != 'pull_request'
+    if: github.repository == 'stablyai/orca' && (github.event_name != 'pull_request')
     runs-on: ubuntu-22.04
     timeout-minutes: 180
     env:
@@ -182,7 +182,7 @@ jobs:
       - run: xvfb-run --auto-servernum dbus-run-session -- pnpm test:e2e:computer --reporter=verbose tests/e2e/desktop/computer-use/computer-linux.e2e.ts
 
   windows:
-    if: github.event_name != 'pull_request'
+    if: github.repository == 'stablyai/orca' && (github.event_name != 'pull_request')
     runs-on: windows-2022
     timeout-minutes: 180
     env:

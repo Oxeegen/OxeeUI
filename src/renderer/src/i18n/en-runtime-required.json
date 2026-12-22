@@ -3514,10 +3514,24 @@
     "unhide": "Show All",
     "zoom": "Zoom"
   },
+  "native": {
+    "dialog": {
+      "dashboardTitle": "Orca Agent Dashboard"
+    }
+  },
   "newWorkspace": {
     "memberBaseBranches": {
       "selected_one": "{{count}} of {{total}}",
       "selected_other": "{{count}} of {{total}}"
+    }
+  },
+  "notifications": {
+    "permissionProbe": {
+      "body": "Orca will alert you when agents finish or terminals need attention."
+    },
+    "test": {
+      "body": "This is a test notification from Orca.",
+      "title": "Orca notifications are on"
     }
   },
   "perfNotices": {

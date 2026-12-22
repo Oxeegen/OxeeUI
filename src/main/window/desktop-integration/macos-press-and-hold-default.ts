@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { BRAND } from '@brand/config/brand'
 import { runProcessSync } from '@orca/process-host'
 import type { ProcessResult } from '@orca/process-host/process-spec'
 import { writeFileAtomically } from '../../filesystem/atomic-file-publication'
@@ -51,7 +52,7 @@ export type PressAndHoldHost = {
 
 // Unpackaged Electron apps share com.github.Electron; do not change that domain.
 export function isOrcaPreferencesDomain(domain: string): boolean {
-  return domain === ORCA_BUNDLE_ID || domain.startsWith(`${ORCA_BUNDLE_ID}.`)
+  return [ORCA_BUNDLE_ID, BRAND.appId].some((id) => domain === id || domain.startsWith(`${id}.`))
 }
 
 export function readBundleIdentifierFromExecutablePath(execPath: string): string | null {

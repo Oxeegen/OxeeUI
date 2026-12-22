@@ -45,7 +45,7 @@ concurrency:
 jobs:
   warm:
     name: Warm unit transforms
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
+    if: github.repository == 'stablyai/orca' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true)
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
     env:

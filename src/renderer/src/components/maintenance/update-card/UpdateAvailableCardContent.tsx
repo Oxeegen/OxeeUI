@@ -4,6 +4,8 @@ import { NoticeCloseButton } from '../../ui/notice-close-button'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
+import { isMacUserAgent } from '@/app-shell/platform/user-agent-platform'
+import { MacManualUpdateNote } from './MacManualUpdateNote'
 
 function isAnimatedGif(url: string | undefined): boolean {
   return typeof url === 'string' && url.toLowerCase().endsWith('.gif')
@@ -12,6 +14,10 @@ function isAnimatedGif(url: string | undefined): boolean {
 /** A package manager owns this install: the release is real but Orca can never apply it here. */
 function ExternallyManagedNote(): React.JSX.Element {
   const t = useTranslate()
+  // On a Mac no package manager is involved: the build itself cannot install updates.
+  if (isMacUserAgent()) {
+    return <MacManualUpdateNote />
+  }
   return (
     <p className="text-xs leading-relaxed text-muted-foreground">
       {t(

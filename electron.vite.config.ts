@@ -5,6 +5,7 @@ import { defineConfig, type UserConfig } from 'electron-vite'
 import { Features } from 'lightningcss'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { withBrand } from './brand/vite/with-brand'
 import { createInheritedOrcaIdentityFirstGuardPlugin } from './config/build-plugins/inherited-orca-identity-banner'
 import { createMainCjsEntryShimPlugin } from './config/build-plugins/main-cjs-entry-shim'
 import { createMainChunkBudgetGuardPlugin } from './config/build-plugins/main-chunk-budget-guard'
@@ -322,5 +323,5 @@ export const electronViteConfig: UserConfig = {
 }
 
 export default defineConfig(({ command }) =>
-  command === 'serve' ? createDevServeConfig(electronViteConfig) : electronViteConfig
+  withBrand(command === 'serve' ? createDevServeConfig(electronViteConfig) : electronViteConfig)
 )
