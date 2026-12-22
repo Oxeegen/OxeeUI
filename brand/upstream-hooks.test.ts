@@ -94,6 +94,11 @@ const HOOKS: [file: string, markers: string[]][] = [
     'config/scripts/desktop-distribution/appimage/static-appimage-package-contract.cjs',
     ['brand.artifactSlug']
   ],
+  // The app that owns the terminals on a Mac; macOS names it in permission prompts.
+  [
+    'config/scripts/macos/terminal-host-bundle/macos-terminal-host-bundle.cjs',
+    ['`${brand.productName} Agents`', 'CFBundleDisplayName: MAC_TERMINAL_HOST_DISPLAY_NAME']
+  ],
   // The window title, which is what the OS taskbar and window switcher show.
   // It never passes through i18next, so the render-time swap cannot reach it.
   ['config/vite.web.config.ts', ['brandHtmlTitle']],

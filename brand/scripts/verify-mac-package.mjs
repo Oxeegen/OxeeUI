@@ -19,6 +19,7 @@ const brand = JSON.parse(readFileSync(path.join(ROOT, 'brand/config/brand.config
 const version = process.argv[2]
 const app = path.join(ROOT, 'dist', 'mac-arm64', `${brand.productName}.app`)
 const contents = path.join(app, 'Contents')
+const terminalHost = path.join(contents, 'Helpers', 'Orca Agents.app')
 const upstreamName = new RegExp(`\\b${brand.upstream.productName}\\b`)
 const STARTUP_MS = 30_000
 const problems = []
@@ -65,8 +66,12 @@ function checkIdentity() {
     (key) => !allowed.has(key) && upstreamName.test(JSON.stringify(info[key]))
   )
   check(named.length === 0, `app Info.plist carries only the brand name ${named.join(', ')}`.trim())
+  // The app that owns the terminals. Its file name is looked up at run time and stays.
+  helpers.push(terminalHost)
   for (const helper of helpers) {
-    const values = plist(path.join(helper, 'Contents', 'Info.plist'))
+    const { CFBundleExecutable: _file, ...values } = plist(
+      path.join(helper, 'Contents', 'Info.plist')
+    )
     check(
       !upstreamName.test(JSON.stringify(values)) &&
         values.CFBundleIdentifier.startsWith(brand.appId),
@@ -99,7 +104,13 @@ function checkSignature() {
  * own macOS, and the app would then fail only on the older Macs we never see.
  */
 function checkOldestSystem() {
-  const promised = plist(path.join(contents, 'Info.plist')).LSMinimumSystemVersion
+  const minimumOf = (bundle) =>
+    plist(path.join(bundle, 'Contents', 'Info.plist')).LSMinimumSystemVersion
+  const promised = minimumOf(app)
+  // On an older macOS the app runs terminals itself instead of starting this helper.
+  const hostMinimum = minimumOf(terminalHost)
+  // Drives Xcode's iOS simulator, a feature this product hides; prebuilt by its vendor.
+  const simulatorTool = path.join(contents, 'Resources', 'node_modules', 'serve-sim') + path.sep
   const newer = (a, b) => a.localeCompare(b, 'en', { numeric: true }) > 0
   const files = run('/bin/sh', [
     '-c',
@@ -110,6 +121,10 @@ function checkOldestSystem() {
   const tooNew = []
   let compiled = 0
   for (const file of files.split('\n').filter(Boolean)) {
+    if (file.startsWith(simulatorTool)) {
+      continue
+    }
+    const allowed = file.startsWith(terminalHost + path.sep) ? hostMinimum : promised
     let load = ''
     try {
       load = run('/usr/bin/otool', ['-l', file], { stdio: 'pipe', maxBuffer: 64 * 1024 * 1024 })
@@ -121,7 +136,7 @@ function checkOldestSystem() {
       ...load.matchAll(/LC_VERSION_MIN_MACOSX\n\s+cmdsize \d+\n\s+version (\S+)$/gm)
     ].map((match) => match[1])
     compiled += targets.length > 0 ? 1 : 0
-    if (targets.some((target) => newer(target, promised))) {
+    if (targets.some((target) => newer(target, allowed))) {
       tooNew.push(`${path.relative(contents, file)} (${targets.join(', ')})`)
     }
   }
