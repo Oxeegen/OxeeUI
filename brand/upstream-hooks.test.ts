@@ -131,7 +131,7 @@ const HOOKS: [file: string, markers: string[]][] = [
   ],
   // Mac builds without a Developer ID signature announce updates but cannot install
   // them. Losing either main hook starts a download that always fails at the end.
-  ['src/main/updater/updater-events.ts', ['announcesUpdatesOnly()']],
+  ['src/main/updater/updater-events.ts', ['...announceOnlyFields(']],
   [
     'src/main/updater/lifecycle/updater-download-install.ts',
     ['!isManualMacUpdateBuild()', 'if (isManualMacUpdateBuild())']

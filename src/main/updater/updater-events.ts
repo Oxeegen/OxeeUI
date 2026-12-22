@@ -15,7 +15,8 @@ import {
   resolveLinuxPackageDownloadedStatus,
   shouldIgnoreDownloadedUpdateEvent
 } from './linux-package/linux-package-downloaded-status'
-import { announcesUpdatesOnly } from './mac-install/mac-manual-update-build'
+import { announceOnlyFields } from './mac-install/mac-manual-update-build'
+import { isExternallyManagedLinuxInstall } from './linux-package/linux-update-package-type'
 import * as linuxPackageRecovery from './linux-package/linux-package-update-recovery'
 import { preExtractDownloadedAppImageUpdate } from '../cli/appimage/appimage-copy-pre-extraction'
 import { prestageBunAotRuntimeForUpdate } from '../runtime/bun-aot-runtime-lifecycle'
@@ -181,7 +182,7 @@ export function registerAutoUpdaterHandlers({
             version: info.version,
             changelog,
             // Tell clients this host cannot self-update before offering a download.
-            ...(announcesUpdatesOnly() ? { externallyManaged: true } : {})
+            ...announceOnlyFields(isExternallyManagedLinuxInstall())
           },
           {
             eligible:

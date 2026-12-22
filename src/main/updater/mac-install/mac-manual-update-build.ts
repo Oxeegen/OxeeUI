@@ -1,6 +1,5 @@
 import { app } from 'electron'
 import { needsManualMacUpdate } from '@brand/updates/mac-manual-update'
-import { isExternallyManagedLinuxInstall } from '../linux-package/linux-update-package-type'
 
 /**
  * Whether this app can only announce updates, not install them (see
@@ -13,7 +12,7 @@ export function isManualMacUpdateBuild(): boolean {
   return !process.env.VITEST && needsManualMacUpdate(process.platform, app.isPackaged)
 }
 
-/** Any packaged app the user updates by hand: this one, or a Linux package manager's. */
-export function announcesUpdatesOnly(): boolean {
-  return isExternallyManagedLinuxInstall() || isManualMacUpdateBuild()
+/** Marks an update the app can announce but not install: here, or under a Linux package manager. */
+export function announceOnlyFields(externallyManaged: boolean): { externallyManaged?: true } {
+  return externallyManaged || isManualMacUpdateBuild() ? { externallyManaged: true } : {}
 }
