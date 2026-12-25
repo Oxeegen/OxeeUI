@@ -45,7 +45,7 @@ import { partitionAppRail } from './app-rail-overflow'
 import { railItemOwningFocus } from './app-rail-focus-ownership'
 import { useWorkspaceListRegionPresent } from './workspace-list-region-presence'
 import {
-  APP_RAIL_DESTINATION_IDS,
+  OFFERED_RAIL_DESTINATION_IDS,
   activateRailDestination,
   selectCurrentRailDestination,
   selectShownRailDestinationsKey,
@@ -276,7 +276,7 @@ export function AppRail({
     }
   }
   const shownDestinationSet = new Set<AppRailDestinationId>(shownDestinations)
-  const customizeRows: AppRailCustomizeRow[] = APP_RAIL_DESTINATION_IDS.filter(
+  const customizeRows: AppRailCustomizeRow[] = OFFERED_RAIL_DESTINATION_IDS.filter(
     (id) => (id !== 'plugins' || !isWebClientLocation()) && (id !== 'skills' || skillsPageAvailable)
   ).map((id) => ({
     id,

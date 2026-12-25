@@ -10,6 +10,7 @@ import {
   type OptInOnlyExperimentVisibility
 } from './experimental-search'
 import { HiddenExperimentalGroup } from './HiddenExperimentalGroup'
+import { isBrandExperimentHidden } from '@brand/settings/experiments'
 import { useTranslate } from '@/i18n/use-translate'
 import { AgentDashboardExperimentalSetting } from '../../dashboard/settings/AgentDashboardExperimentalSetting'
 import { EphemeralVmsExperimentalSetting } from '../virtual-machines/recipes/EphemeralVmsExperimentalSetting'
@@ -66,9 +67,9 @@ export function ExperimentalPane({
   const showMacTerminalHostIdentity =
     macTerminalHostIdentitySettingAvailable() &&
     matchesSettingsSearch(searchQuery, [getExperimentalSearchEntry().macTerminalHostIdentity])
-  const showSlackQuestionCards = matchesSettingsSearch(searchQuery, [
-    getExperimentalSearchEntry().slackQuestionCards
-  ])
+  const showSlackQuestionCards =
+    !isBrandExperimentHidden('slackQuestionCards') &&
+    matchesSettingsSearch(searchQuery, [getExperimentalSearchEntry().slackQuestionCards])
   const hostLabel = useSettingsHostLabel(hostScope.target)
   const slackQuestionCards = useHostSetting({
     owner: hostScope.target,
@@ -110,7 +111,7 @@ export function ExperimentalPane({
 
         <EphemeralVmsExperimentalSetting settings={settings} updateSettings={updateSettings} />
 
-        {bunAotRuntimeSettingAvailable() ? (
+        {!isBrandExperimentHidden('bunAotRuntime') && bunAotRuntimeSettingAvailable() ? (
           <BunAotRuntimeExperimentalSetting settings={settings} updateSettings={updateSettings} />
         ) : null}
 

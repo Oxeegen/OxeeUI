@@ -1,3 +1,4 @@
+import { offeredSidebarSections } from '@brand/settings/sidebar-sections'
 import { Badge } from '@/components/ui/badge'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
@@ -26,7 +27,7 @@ export function SidebarSectionsSetting({
         control={null}
       />
       <SettingsGroupNestedRows>
-        {Object.entries(controls).map(([id, { icon: Icon, label, badge, ...control }]) => (
+        {offeredSidebarSections(controls).map(([id, { icon: Icon, label, badge, ...control }]) => (
           <SettingsSwitchRow
             key={id}
             {...control}

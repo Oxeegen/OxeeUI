@@ -84,7 +84,7 @@ jobs:
   # Reuse a qualified template when main's commit was already qualified (e.g. force dispatch or prior release/adhoc).
   orcad-template:
     needs: preflight
-    if: needs.preflight.outputs.should_build == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.preflight.outputs.should_build == 'true')
     permissions:
       contents: read
       actions: read
@@ -96,7 +96,7 @@ jobs:
 
   release-javascript:
     needs: preflight
-    if: needs.preflight.outputs.should_build == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.preflight.outputs.should_build == 'true')
     uses: ./.github/workflows/release-javascript.yml
     with:
       ref: ${{ needs.preflight.outputs.head_sha }}
@@ -104,7 +104,7 @@ jobs:
 
   prepare-hourly-mac-release:
     needs: preflight
-    if: needs.preflight.outputs.should_build == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.preflight.outputs.should_build == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
@@ -217,7 +217,7 @@ jobs:
       - preflight
       - release-javascript
       - prepare-hourly-mac-release
-    if: needs.preflight.outputs.should_build == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.preflight.outputs.should_build == 'true')
     permissions:
       contents: read
       actions: read
@@ -563,7 +563,7 @@ jobs:
       - preflight
       - prepare-hourly-mac-release
       - build-hourly-mac-arch
-    if: always() && needs.prepare-hourly-mac-release.result == 'success'
+    if: github.repository == 'stablyai/orca' && (always() && needs.prepare-hourly-mac-release.result == 'success')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -713,11 +713,13 @@ jobs:
       - orcad-template
       - release-javascript
     if: >-
+      github.repository == 'stablyai/orca' && (
       !cancelled() &&
       needs.preflight.outputs.should_build == 'true' &&
       needs.prepare-hourly-mac-release.result == 'success' &&
       needs.orcad-template.result == 'success' &&
       needs.release-javascript.result == 'success'
+      )
     permissions:
       contents: read
       actions: read
@@ -738,9 +740,11 @@ jobs:
       - build-hourly-win
       - build-hourly-mac
     if: >-
+      github.repository == 'stablyai/orca' && (
       !cancelled() &&
       needs.build-hourly-win.result == 'success' &&
       needs.build-hourly-mac.outputs.published == 'true'
+      )
     permissions:
       contents: read
       actions: read
@@ -757,11 +761,13 @@ jobs:
       - orcad-template
       - release-javascript
     if: >-
+      github.repository == 'stablyai/orca' && (
       !cancelled() &&
       needs.preflight.outputs.should_build == 'true' &&
       needs.prepare-hourly-mac-release.result == 'success' &&
       needs.orcad-template.result == 'success' &&
       needs.release-javascript.result == 'success'
+      )
     permissions:
       contents: read
       actions: read
@@ -779,9 +785,11 @@ jobs:
   publish-hourly-linux:
     needs: [prepare-hourly-mac-release, build-hourly-linux, build-hourly-mac-arch]
     if: >-
+      github.repository == 'stablyai/orca' && (
       !cancelled() && github.run_attempt == 1 &&
       needs.build-hourly-linux.result == 'success' &&
       needs.build-hourly-mac-arch.result == 'success'
+      )
     permissions:
       contents: read
       actions: read
@@ -800,10 +808,12 @@ jobs:
       - build-hourly-mac
       - publish-hourly-linux
     if: >-
+      github.repository == 'stablyai/orca' && (
       !cancelled() &&
       needs.publish-hourly-linux.result != 'success' &&
       needs.build-hourly-linux.result == 'success' &&
       needs.build-hourly-mac.outputs.published == 'true'
+      )
     permissions:
       contents: read
       actions: read

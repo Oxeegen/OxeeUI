@@ -8,6 +8,7 @@ import {
 import { recordUpdaterLifecycle } from '../updater-lifecycle-diagnostics'
 import { prestageBunAotRuntimeForUpdate } from '../../runtime/bun-aot-runtime-lifecycle'
 import { isExternallyManagedLinuxInstall } from '../linux-package/linux-update-package-type'
+import { isManualMacUpdateBuild } from '../mac-install/mac-manual-update-build'
 import type {
   QuitAndInstallAdmission,
   UpdateStatus
@@ -181,6 +182,7 @@ export abstract class UpdaterDownloadInstall extends UpdaterInstallAdmission {
   private canDownloadAutomatically(version: string): boolean {
     return (
       app.isPackaged &&
+      !isManualMacUpdateBuild() &&
       this.isAutomaticDownloadAndInstallEnabled() &&
       this.implicitInstallOnQuit &&
       this.automaticDownloadOfferVersion === version &&
@@ -211,6 +213,10 @@ export abstract class UpdaterDownloadInstall extends UpdaterInstallAdmission {
     const version =
       this.currentStatus.state === 'available' ? this.currentStatus.version : this.availableVersion
     if (!version || this.holdUpdateForTeamPolicy(version)) {
+      return
+    }
+    // The card offers the disk image instead; a download here could never be installed.
+    if (isManualMacUpdateBuild()) {
       return
     }
     // Enforce host installability in main for older renderers and direct IPC callers.

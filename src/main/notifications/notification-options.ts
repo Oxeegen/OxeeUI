@@ -11,6 +11,7 @@ import {
   buildAgentFailureNotificationText,
   type NotificationTranslator
 } from './agent-failure-notification-body'
+import { brandTestNotification } from './brand-test-notification'
 
 const englishNotificationCopy: NotificationTranslator = (_key, fallback) => fallback
 
@@ -52,10 +53,7 @@ export function buildNotificationOptions(
   }
 
   if (args.source === 'test') {
-    return {
-      title: translate('notifications.test.title', 'Orca notifications are on'),
-      body: translate('notifications.test.body', 'This is a test notification from Orca.')
-    }
+    return brandTestNotification(translate)
   }
 
   const richOptions = buildAgentTaskCompleteNotificationOptions(args, translate)

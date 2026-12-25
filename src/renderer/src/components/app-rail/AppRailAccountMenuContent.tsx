@@ -1,4 +1,5 @@
 import React from 'react'
+import { isBrandSettingsSectionHidden } from '@brand/settings/hidden-sections'
 import { Globe, Loader2, LogIn, LogOut, MessageSquareText, Settings } from 'lucide-react'
 import { appStoreActions } from '@/store/actions'
 import { useAppStore } from '@/store/index'
@@ -52,7 +53,8 @@ export function AppRailAccountMenuContent({
   const t = useTranslate()
   const canSignIn = useAppStoreKey(
     'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) => orcaProfileAuthStatus?.configured === true
+    (orcaProfileAuthStatus) =>
+      orcaProfileAuthStatus?.configured === true && !isBrandSettingsSectionHidden('orca-account')
   )
   const reconnect = useAppStoreKey(
     'orcaProfileAuthStatus',

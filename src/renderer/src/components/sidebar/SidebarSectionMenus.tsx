@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react'
 import { EyeOff, Settings, SlidersHorizontal } from 'lucide-react'
+import { offeredSidebarSections } from '@brand/settings/sidebar-sections'
 import { useTranslate } from '@/i18n/use-translate'
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -68,7 +69,7 @@ function SidebarSectionItems() {
       <DropdownMenuLabel>
         {t('settings.sidebarSections.title', 'Sidebar sections')}
       </DropdownMenuLabel>
-      {Object.entries(controls).map(([id, control]) => (
+      {offeredSidebarSections(controls).map(([id, control]) => (
         <DropdownMenuCheckboxItem
           key={id}
           checked={control.checked}

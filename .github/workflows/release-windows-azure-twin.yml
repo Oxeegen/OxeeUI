@@ -263,7 +263,7 @@ jobs:
 
   orcad-template:
     needs: preflight
-    if: needs.preflight.result == 'success' && needs.preflight.outputs.already_published != 'true' && needs.preflight.outputs.ships_orcad_template == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.preflight.result == 'success' && needs.preflight.outputs.already_published != 'true' && needs.preflight.outputs.ships_orcad_template == 'true')
     permissions:
       contents: read
       actions: read
@@ -274,7 +274,7 @@ jobs:
 
   release-javascript:
     needs: preflight
-    if: needs.preflight.result == 'success' && needs.preflight.outputs.already_published != 'true'
+    if: github.repository == 'stablyai/orca' && (needs.preflight.result == 'success' && needs.preflight.outputs.already_published != 'true')
     permissions:
       contents: read
     uses: ./.github/workflows/release-javascript.yml
@@ -288,9 +288,11 @@ jobs:
   build-unsigned:
     needs: preflight
     if: >-
+      github.repository == 'stablyai/orca' && (
       !cancelled() &&
       needs.preflight.result == 'success' &&
       needs.preflight.outputs.already_published != 'true'
+      )
     runs-on: windows-2022
     timeout-minutes: 90
     outputs:
@@ -681,6 +683,7 @@ jobs:
       - release-javascript
       - build-unsigned
     if: >-
+      github.repository == 'stablyai/orca' && (
       !cancelled() &&
       needs.preflight.result == 'success' &&
       needs.preflight.outputs.already_published != 'true' &&
@@ -688,6 +691,7 @@ jobs:
       (needs.orcad-template.result == 'success' ||
         (needs.orcad-template.result == 'skipped' && needs.preflight.outputs.ships_orcad_template == 'false')) &&
       needs.build-unsigned.result == 'success'
+      )
     runs-on: ubuntu-slim
     timeout-minutes: 15
     permissions:
@@ -892,11 +896,13 @@ jobs:
       - build-unsigned
       - stage-for-approval
     if: >-
+      github.repository == 'stablyai/orca' && (
       !cancelled() &&
       needs.preflight.result == 'success' &&
       needs.preflight.outputs.already_published != 'true' &&
       needs.build-unsigned.result == 'success' &&
       needs.stage-for-approval.result == 'success'
+      )
     runs-on: windows-2022
     environment: windows-signing
     timeout-minutes: 60
@@ -1474,10 +1480,12 @@ jobs:
       - stage-for-approval
       - sign-verify
     if: >-
+      github.repository == 'stablyai/orca' && (
       !cancelled() &&
       needs.preflight.result == 'success' &&
       needs.preflight.outputs.already_published != 'true' &&
       needs.sign-verify.result == 'success'
+      )
     concurrency:
       group: release-windows-azure-twin-publish-r2-${{ inputs.mode }}
       cancel-in-progress: false

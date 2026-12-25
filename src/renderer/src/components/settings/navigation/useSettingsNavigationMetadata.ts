@@ -61,6 +61,7 @@ import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/h
 import { useTranslate } from '@/i18n/use-translate'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
 import { buildSettingsNavigationMetadata } from './build-settings-navigation-metadata'
+import { isBrandSettingsSectionHidden } from '@brand/settings/hidden-sections'
 
 export { buildSettingsNavigationMetadata }
 
@@ -241,7 +242,7 @@ export function useSettingsNavigationMetadata(
               }
             },
             t
-          )
+          ).filter((section) => !isBrandSettingsSectionHidden(section.id))
         : NO_SETTINGS_NAV_SECTIONS,
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- translate() inside buildSettingsNavigationMetadata reads the UI language and catalogs implicitly.
     [

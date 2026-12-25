@@ -1,4 +1,5 @@
 import { sidebarPreviewActive } from '../../../../../shared/settings/sidebar-sections-intro'
+import { IS_BOTS_SECTION_OFFERED } from '@brand/settings/sidebar-sections'
 import { Suspense, useState } from 'react'
 import { toast } from 'sonner'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
@@ -81,7 +82,9 @@ export function SidebarSectionsIntroHost(): React.JSX.Element | null {
   const controls = useSidebarSectionControls(settings, (patch) => {
     save({ ...patch, sidebarSectionsIntro: 'preview' })
   })
+  // The announcement's text presents Bots.
   const offered =
+    IS_BOTS_SECTION_OFFERED &&
     settings?.sidebarSectionsIntro === 'ready' &&
     settings.showProjectsSection === undefined &&
     settings.showBotsSection === undefined &&

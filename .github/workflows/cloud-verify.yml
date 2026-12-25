@@ -41,7 +41,7 @@ defaults:
 
 jobs:
   security:
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
+    if: github.repository == 'stablyai/orca' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true)
     name: Secret scan
     runs-on: ubuntu-22.04
     timeout-minutes: 180
@@ -106,7 +106,7 @@ jobs:
 
   # Compile without Postgres: no database access occurs here, avoiding ~13s service startup.
   build:
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
+    if: github.repository == 'stablyai/orca' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true)
     runs-on: ubuntu-22.04
     timeout-minutes: 180
     steps:
@@ -145,7 +145,7 @@ jobs:
           retention-days: 30
 
   containers:
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
+    if: github.repository == 'stablyai/orca' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true)
     name: Container security (${{ matrix.app }})
     runs-on: ubuntu-22.04
     timeout-minutes: 180
@@ -218,7 +218,7 @@ jobs:
 
   # Run tests beside build; pretest hooks compile their own workspace dependencies.
   test:
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
+    if: github.repository == 'stablyai/orca' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true)
     runs-on: ubuntu-22.04
     timeout-minutes: 180
     services:

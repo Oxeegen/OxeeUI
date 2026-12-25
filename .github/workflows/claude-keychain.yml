@@ -10,6 +10,7 @@ permissions:
   contents: read
 jobs:
   round-trip:
+    if: github.repository == 'stablyai/orca'
     runs-on: macos-15
     timeout-minutes: 10
     env:
