@@ -76,6 +76,33 @@ const HOOKS: [file: string, markers: string[]][] = [
     'src/renderer/src/components/settings/navigation/useSettingsNavigationMetadata.ts',
     ['isBrandSettingsSectionHidden']
   ],
+  // The Experimental page is offered, minus the rows that cannot work here.
+  [
+    'src/renderer/src/components/settings/advanced/experimental-search.ts',
+    ['!isBrandExperimentHidden(key)']
+  ],
+  [
+    'src/renderer/src/components/settings/advanced/ExperimentalPane.tsx',
+    ["!isBrandExperimentHidden('slackQuestionCards')", "!isBrandExperimentHidden('bunAotRuntime')"]
+  ],
+  // Bots are off: the sidebar switches and their announcement must not offer them.
+  [
+    'src/renderer/src/components/settings/appearance/SidebarSectionsSetting.tsx',
+    ['offeredSidebarSections(controls)']
+  ],
+  [
+    'src/renderer/src/components/sidebar/SidebarSectionMenus.tsx',
+    ['offeredSidebarSections(controls)']
+  ],
+  [
+    'src/renderer/src/components/sidebar/sections-intro/SidebarSectionsIntroHost.tsx',
+    ['IS_BOTS_SECTION_OFFERED &&']
+  ],
+  // Recognizes this app's own install folder, so an update follows a moved install.
+  [
+    'src/main/updater/lifecycle/windows-update-install-directory.ts',
+    ['BRAND.productName', 'BRAND.executableName']
+  ],
   // Keeps the packaged and dev profiles out of upstream's %APPDATA%/orca, so an
   // installed Orca and an installed OxeeUI do not share one settings store and
   // one daemon endpoint. Losing this hook is silent: the app still boots, just
@@ -97,7 +124,11 @@ const HOOKS: [file: string, markers: string[]][] = [
   // The app that owns the terminals on a Mac; macOS names it in permission prompts.
   [
     'config/scripts/macos/terminal-host-bundle/macos-terminal-host-bundle.cjs',
-    ['`${brand.productName} Agents`', 'CFBundleDisplayName: MAC_TERMINAL_HOST_DISPLAY_NAME']
+    [
+      '`${brand.productName} Agents`',
+      'CFBundleDisplayName: MAC_TERMINAL_HOST_DISPLAY_NAME',
+      '...rebrandPlistValue(usageDescriptions)'
+    ]
   ],
   // The window title, which is what the OS taskbar and window switcher show.
   // It never passes through i18next, so the render-time swap cannot reach it.
@@ -107,7 +138,7 @@ const HOOKS: [file: string, markers: string[]][] = [
   ['src/main/window/main-window/main-window-close-lifecycle.ts', ['BRAND.productName']],
   // OS notifications built from literals: the i18n rebrand never sees them, so
   // the Settings test button announced upstream's name.
-  ['src/main/ipc/notifications/notification-options.ts', ['brandTestNotification']],
+  ['src/main/notifications/notification-options.ts', ['brandTestNotification']],
   ['src/main/ipc/notifications/notification-permission-probe.ts', ['BRAND.productName']],
   // The appearance layer a fresh profile starts with. Relative import, not the
   // @brand alias: shared code is compiled by plain tsc for the packaged CLI.

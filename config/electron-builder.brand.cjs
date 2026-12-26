@@ -32,6 +32,13 @@ const {
 // The nested Electron helpers get their folder texts from this shared object.
 rebrandUsageDescriptions(MACOS_FOLDER_USAGE_DESCRIPTIONS)
 
+// Upstream's compiled icon catalog, which macOS 26 prefers over icon.icns: left in, the
+// app would show upstream's icon. Without the pair macOS uses resources/build/icon.icns.
+const { CFBundleIconName: _upstreamIconName, ...macInfo } = rebrandUsageDescriptions(
+  base.mac.extendInfo
+)
+const macExtraResources = base.mac.extraResources.filter((entry) => entry.to !== 'Assets.car')
+
 const brandVersion = process.env.BRAND_VERSION
 const BRAND_ICON = 'resources/build/icon.png'
 
@@ -42,7 +49,8 @@ module.exports = {
   mac: {
     ...base.mac,
     // macOS shows these texts in its permission prompts.
-    extendInfo: rebrandUsageDescriptions(base.mac.extendInfo),
+    extendInfo: macInfo,
+    extraResources: macExtraResources,
     // Ad-hoc signed: Apple silicon refuses to run an app with no signature at all,
     // and there is no Developer ID certificate yet. Gatekeeper still asks the user
     // to allow the first launch, and updates are installed by hand (see

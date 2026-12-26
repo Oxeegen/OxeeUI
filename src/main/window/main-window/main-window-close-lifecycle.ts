@@ -224,9 +224,18 @@ export function installMainWindowCloseLifecycle(args: {
     opts?.onQuitAborted?.()
     quitAttemptCoordinator.abortAttempt()
   }
+  const notifyUnloadPrevented = (): void => {
+    if (!mainWindow.isDestroyed() && !rendererWebContents.isDestroyed()) {
+      rendererWebContents.send('window:unload-prevented')
+    }
+  }
   const unregisterQuitParticipant = quitAttemptCoordinator.registerParticipant({
-    onQuitAttemptAborted: () => {
+    onQuitAttemptAborted: (attemptId) => {
       quitAckWatchdog.clearIfQuitAttempt()
+      // Another window kept the app open; this one may still be asking about its own files.
+      if (pendingQuitAttemptId === attemptId) {
+        notifyUnloadPrevented()
+      }
       if (pendingQuitAttemptId !== null && getWindowCloseInFlight(rendererWebContents)?.quitting) {
         setWindowCloseInFlight(rendererWebContents, null)
       }
@@ -236,7 +245,7 @@ export function installMainWindowCloseLifecycle(args: {
   })
   mainWindow.webContents.on('will-prevent-unload', () => {
     abortQuit()
-    mainWindow.webContents.send('window:unload-prevented')
+    notifyUnloadPrevented()
   })
   // Renderer prompts never reach will-prevent-unload. IPC is ordered, so a cancel before the newest ack is stale.
   const onCloseCancelled = (event: Electron.IpcMainEvent): void => {
@@ -266,9 +275,7 @@ export function installMainWindowCloseLifecycle(args: {
       confirmQuitAttemptId !== null &&
       !quitAttemptCoordinator.isAttemptActive(confirmQuitAttemptId)
     ) {
-      if (!mainWindow.isDestroyed() && !rendererWebContents.isDestroyed()) {
-        rendererWebContents.send('window:unload-prevented')
-      }
+      notifyUnloadPrevented()
       return
     }
     windowCloseConfirmed = true

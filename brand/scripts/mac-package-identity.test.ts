@@ -27,6 +27,17 @@ const config: {
   }
   dmg: { artifactName: string }
 } = require(resolve('config/electron-builder.brand.cjs'))
+const terminalHost: {
+  buildMacTerminalHostInfo: (input: {
+    appInfo: Record<string, string>
+    usageDescriptions: Record<string, unknown>
+    minimumOs: string
+  }) => Record<string, unknown>
+  findMacTerminalHostInfoProblems: (
+    info: Record<string, unknown>,
+    expected: { appId: string; usageDescriptions: Record<string, unknown>; minimumOs: string }
+  ) => string[]
+} = require(resolve('config/scripts/macos/terminal-host-bundle/macos-terminal-host-bundle.cjs'))
 const { scripts }: { scripts: Record<string, string> } = JSON.parse(
   readFileSync(resolve('package.json'), 'utf8')
 )
@@ -57,6 +68,28 @@ describe('Mac package identity', () => {
     // Positive control: upstream still ships these texts.
     expect(texts.some((text) => text.includes(brand.productName))).toBe(true)
     expect(texts.filter((text) => /\bOrca\b/.test(text))).toEqual([])
+  })
+
+  // Why: macOS asks in the name of the app that owns the terminals, and the packager
+  // hands that app upstream's own texts, not the ones the main app was given.
+  it('names the product in the terminal helper it is given upstream texts for', () => {
+    const usageDescriptions = {
+      NSCalendarsUsageDescription: 'Orca allows terminal tools to access your calendars.',
+      NSBonjourServices: ['_http._tcp']
+    }
+    const minimumOs = '13.5'
+    const info = terminalHost.buildMacTerminalHostInfo({
+      appInfo: { CFBundleIdentifier: brand.appId, CFBundleShortVersionString: '0.4.0' },
+      usageDescriptions,
+      minimumOs
+    })
+    expect(info.NSCalendarsUsageDescription).toBe(
+      `${brand.productName} allows terminal tools to access your calendars.`
+    )
+    expect(info.NSBonjourServices).toEqual(['_http._tcp'])
+    // The packager checks the finished helper against the same upstream texts.
+    const expected = { appId: brand.appId, usageDescriptions, minimumOs }
+    expect(terminalHost.findMacTerminalHostInfoProblems(info, expected)).toEqual([])
   })
 
   it('rebrands the helper apps and the command in the staged app', () => {

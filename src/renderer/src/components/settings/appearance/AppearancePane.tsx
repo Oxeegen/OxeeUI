@@ -16,6 +16,7 @@ import {
 } from '@/store/appearance/worktree-card-style'
 import { getWorktreeCardStyleEntry } from './appearance-worktree-card-style-search'
 import { USAGE_PERCENTAGE_DISPLAY_SETTING_ID } from './appearance-usage-percentage-search'
+import { getAppRailSearchEntry } from '../../app-rail/app-rail-search-entry'
 import { getAppIconEntries } from './appearance-app-icon-search'
 import {
   getCodeEditorThemeEntries,
@@ -65,6 +66,7 @@ type AppearancePaneProps = {
   terminalFontSuggestions: string[]
   onRequestFontSuggestions?: () => void
   systemPrefersDark: boolean
+  sidebarAppearanceInSettings: boolean
   terminalConfigImport: UseTerminalConfigImportReturn
   warpThemes: UseWarpThemeImportReturn
   hostScope?: SettingsHostScope
@@ -78,6 +80,7 @@ export function AppearancePane({
   terminalFontSuggestions,
   onRequestFontSuggestions,
   systemPrefersDark,
+  sidebarAppearanceInSettings,
   terminalConfigImport,
   warpThemes,
   hostScope = LOCAL_SETTINGS_HOST_SCOPE
@@ -97,6 +100,9 @@ export function AppearancePane({
   const workspaceCardLayoutEntry = drawsNewWorktreeCards ? undefined : getWorkspaceCardLayoutEntry()
   const worktreeCardStyleEntry = isWorktreeCardStyleInSettings(settings)
     ? getWorktreeCardStyleEntry()
+    : undefined
+  const leftSidebarAppearanceEntry = sidebarAppearanceInSettings
+    ? getLeftSidebarAppearanceEntry()
     : undefined
   const hasPluginIconThemes = usePluginIconThemeStore((state) => state.entries.length > 0)
 
@@ -154,7 +160,8 @@ export function AppearancePane({
     ...getSidebarEntries(),
     ...getLayoutEntries(),
     ...(tilingWindowModeEntry ? [tilingWindowModeEntry] : []),
-    getLeftSidebarAppearanceEntry(),
+    ...(leftSidebarAppearanceEntry ? [leftSidebarAppearanceEntry] : []),
+    getAppRailSearchEntry(),
     ...(worktreeCardStyleEntry ? [worktreeCardStyleEntry] : []),
     ...(workspaceCardLayoutEntry ? [workspaceCardLayoutEntry] : [])
   ]
@@ -209,6 +216,7 @@ export function AppearancePane({
             settings={settings}
             updateSettings={updateSettings}
             tilingWindowModeEntry={tilingWindowModeEntry}
+            leftSidebarAppearanceEntry={leftSidebarAppearanceEntry}
             worktreeCardStyleEntry={worktreeCardStyleEntry}
             workspaceCardLayoutEntry={workspaceCardLayoutEntry}
             forceVisiblePrimary={windowLabelMatches}

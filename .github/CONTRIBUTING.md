@@ -23,7 +23,6 @@ pnpm dev
 
 Ordinary installs include native optional dependencies for the current OS and CPU only.
 Before a cross-architecture build, run `pnpm install:release` to add the other CPU's variants.
-See [the install policy](../docs/reference/pnpm-install-policy.md).
 
 ## Branch Naming
 

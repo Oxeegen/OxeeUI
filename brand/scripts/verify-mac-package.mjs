@@ -46,6 +46,7 @@ const plist = (file) => JSON.parse(run('/usr/bin/plutil', ['-convert', 'json', '
 function checkIdentity() {
   const info = plist(path.join(contents, 'Info.plist'))
   check(info.CFBundleIdentifier === brand.appId, `bundle id is ${info.CFBundleIdentifier}`)
+  check(info.CFBundleIconName === undefined, 'no icon catalog is named')
   check(info.CFBundleDisplayName === brand.productName, `name is ${info.CFBundleDisplayName}`)
   check(
     info.CFBundleShortVersionString === version,

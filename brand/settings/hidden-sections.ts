@@ -2,7 +2,7 @@
  * Settings sections OxeeUI removes.
  *
  * The registry backs both the Settings sidebar and the Cmd+J palette. Upstream
- * declares its sections across `src/renderer/src/hooks/settings-navigation-*.ts`
+ * declares its sections across `settings/navigation/settings-navigation-*.ts`
  * and assembles them in `useSettingsNavigationMetadata.ts`; the filter is applied
  * in the hook the UI consumes rather than in any builder — so upstream's own
  * tests keep asserting upstream's full registry and never need touching.
@@ -31,8 +31,11 @@ const UPSTREAM_SERVICES = [
   'bots'
 ]
 
-/** Development and first-run scaffolding a shipped product has no use for. */
-const NOT_SHIPPED = ['setup-guide', 'experimental', 'dev']
+/**
+ * Development and first-run scaffolding a shipped product has no use for.
+ * The Experimental page is offered; `experiments.ts` lists the rows it leaves out.
+ */
+const NOT_SHIPPED = ['setup-guide', 'dev']
 
 /** Capabilities outside what OxeeUI ships: agents, git, and the terminal. */
 const OUT_OF_SCOPE = [

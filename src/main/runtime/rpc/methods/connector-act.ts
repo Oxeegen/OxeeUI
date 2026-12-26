@@ -10,7 +10,11 @@ import {
 } from '../../../../shared/connector-cloud-features'
 import { isChatAppSource } from '../../../../shared/connectors/chat-app-registry'
 import { CONNECTOR_SOURCE_NAMES } from '../../../../shared/connectors/external-conversation-link'
-import { enforceScopedSource, scopeCloudResponse } from './connector-act-scope'
+import {
+  dispatchLocalConnectorAction,
+  enforceScopedSource,
+  scopeCloudResponse
+} from './connector-act-scope'
 import { ConnectorAct } from '../../../../shared/rpc-contract/connectors/connector-params'
 import { botOfSession } from '../../../bots/bot-session-tabs'
 import {
@@ -24,7 +28,7 @@ import { chatPaneKey } from '../../../external-conversations/external-conversati
 import type { ReplyTarget } from '../../../external-conversations/external-conversation-types'
 import { defineMethod, type RpcContext } from '../core'
 import type { z } from 'zod'
-import type { BotActingTurn } from '../../../bots/bot-request-asker'
+import type { BotActingTurn } from '../../../bots/access/bot-request-asker'
 import { botTurnFor } from '../../../bots/bot-turn-for'
 import { sessionCallerOf } from '../../orchestration/addressing/orchestration-caller-identity'
 import { noteBotRequestPost } from './orchestration/messaging/bot-request-outcome'
@@ -33,7 +37,7 @@ import {
   observeSlackAction,
   slackActionAcknowledgement
 } from '../../../external-conversations/connector-acknowledgement'
-import { orcaSignInServer } from '../../../bots/orca-sign-in-server'
+import { orcaSignInServer } from '../../../bots/hosts/orca-sign-in-server'
 import {
   actFailure,
   ConnectorActError,
@@ -78,10 +82,16 @@ export async function actAsBot(
   if (textOnly) {
     throw textOnly
   }
-  if (runtime.lookAround.botOfTidyUp(sessionId)) {
+  const verifiedSessionId = sessionCallerOf(context.orchestrationCaller)?.sessionId
+  // The verified caller too: a look-around run may name another chat's session.
+  const callerSessions = [sessionId, verifiedSessionId].filter((id) => id !== undefined)
+  if (callerSessions.some((id) => runtime.lookAround.botOfTidyUp(id))) {
     throw new ConnectorActError('look_around_reads_only', REPLY_ONLY_REFUSAL)
   }
-  if (runtime.lookAround.botOfLook(sessionId) && !lookAroundConnectorVerbAllowed(verb, args)) {
+  if (
+    callerSessions.some((id) => runtime.lookAround.botOfLook(id)) &&
+    !lookAroundConnectorVerbAllowed(verb, args)
+  ) {
     throw new ConnectorActError('look_around_reads_only', LOOK_AROUND_REFUSAL)
   }
   const proactiveCard = verb === 'post' && args.card !== undefined
@@ -89,6 +99,13 @@ export async function actAsBot(
     throw new ConnectorActError('connector_invalid_request', 'Cards cannot be scheduled with --at.')
   }
   enforceScopedSource(source, ref, args.workspace)
+  const localAnswer = await dispatchLocalConnectorAction(
+    { bot, sessionId, source, verb, ref, args },
+    context
+  )
+  if (localAnswer !== null) {
+    return localAnswer
+  }
   const cloud = runtime.getConnectorCloud()
   const features = cloud?.cloudFeatures()
   const cloudStatus = cloud?.status()
@@ -186,12 +203,7 @@ export async function actAsBot(
   const scheduled = verb === 'post' && args.postAt !== undefined
   const acknowledge = slackActionAcknowledgement(sessionId, target, verb, ref, args)
   const place = verb === 'find' && args.search && !ref ? searchedWorkspace(target) : ref
-  const actsFor = await botTurnFor(
-    runtime,
-    sessionId,
-    { verifiedSessionId: sessionCallerOf(context.orchestrationCaller)?.sessionId },
-    turn
-  )
+  const actsFor = await botTurnFor(runtime, sessionId, { verifiedSessionId }, turn)
   // A post (its words, or a file and its comment) shows another Orca bot whom its turn acts for.
   // Any other verb says only owner: the cloud believes a host's other answer over its own record.
   const turnFor =

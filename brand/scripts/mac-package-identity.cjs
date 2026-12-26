@@ -39,8 +39,9 @@ function rebrandPlistValue(value) {
 /**
  * Rewrites upstream's permission texts in place.
  *
- * Why in place and not a copy: upstream passes the same object to the terminal
- * helper it assembles later, and macOS shows whichever app owns the terminal.
+ * Why in place and not a copy: upstream gives the nested Electron helpers their
+ * texts from the same shared object. The terminal helper does not depend on this:
+ * macos-terminal-host-bundle.cjs renames its own texts.
  */
 function rebrandUsageDescriptions(usageDescriptions) {
   Object.assign(usageDescriptions, rebrandPlistValue(usageDescriptions))

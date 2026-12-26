@@ -10,7 +10,8 @@ type BuilderConfig = {
   appId: string
   productName: string
   extraMetadata: { name?: string }
-  nsis?: { oneClick?: boolean; perMachine?: boolean }
+  nsis?: { perMachine?: boolean }
+  mac: { extendInfo: Record<string, unknown>; extraResources: { to?: string }[] }
 }
 
 const config = require(resolve('config/electron-builder.brand.cjs')) as BuilderConfig
@@ -31,13 +32,22 @@ describe('packaging identity', () => {
     expect(config.extraMetadata.name).not.toBe(sourceName)
   })
 
-  // Why: the folder follows the manifest name only for the per-user one-click
-  // installer. The assisted or per-machine installer uses productName instead,
-  // so switching installer type is a reason to re-check coexistence, not a
-  // silent change.
-  it('uses the per-user one-click installer the folder name depends on', () => {
-    expect(config.nsis?.oneClick).not.toBe(false)
+  // Why: the one-click installer names the folder after the manifest name, the
+  // assisted one (since v1.4.323) after productName. Windows ignores case, so both
+  // give the same folder as long as the two names differ only in case. A
+  // per-machine installer would move the app to Program Files.
+  it('installs per user into the same folder whichever installer built it', () => {
     expect(config.nsis?.perMachine).not.toBe(true)
+    expect(config.productName.toLowerCase()).toBe(brand.artifactSlug)
+    expect(config.productName.toLowerCase()).not.toBe(brand.upstream.productName.toLowerCase())
+  })
+
+  // Why: macOS 26 prefers this compiled catalog over icon.icns, and it holds
+  // upstream's artwork.
+  it('leaves upstream artwork out of the Mac app', () => {
+    expect(config.mac.extendInfo).not.toHaveProperty('CFBundleIconName')
+    expect(config.mac.extraResources.map((entry) => entry.to)).not.toContain('Assets.car')
+    expect(config.mac.extraResources.length).toBeGreaterThan(0)
   })
 
   // Why: the installer reuses the install location stored under a GUID derived

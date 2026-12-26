@@ -121,10 +121,11 @@ describe('release feed tags', () => {
 
   it('offers the newest own release and ignores inherited tags', async () => {
     const probed = respondWithFeed(LIVE_FEED_TAGS, ['oxeeui-v0.4.205'])
-    const { fetchNewerReleaseTag } = await import('./updater-prerelease-feed')
-    expect(await fetchNewerReleaseTag('0.4.204', { includePrerelease: false })).toBe(
-      'oxeeui-v0.4.205'
-    )
+    const { fetchNewerReleaseTagsWithReadiness } = await import('./updater-prerelease-feed')
+    const { tags } = await fetchNewerReleaseTagsWithReadiness('0.4.204', 1, {
+      includePrerelease: false
+    })
+    expect(tags).toEqual(['oxeeui-v0.4.205'])
     // The regression itself: an inherited 1.4.x tag must never be probed, let
     // alone pinned — its version outranks every version this product will ship.
     expect(probed.filter((tag) => !tag.startsWith(MAIN_RELEASE_TAG_PREFIX))).toEqual([])
@@ -145,7 +146,10 @@ describe('release feed tags', () => {
     // Negative control: without this fallback the change would quietly disable
     // tag discovery for every feed upstream's suites mock.
     respondWithFeed(['v1.4.183', 'v1.4.182'], ['v1.4.183'])
-    const { fetchNewerReleaseTag } = await import('./updater-prerelease-feed')
-    expect(await fetchNewerReleaseTag('1.4.182', { includePrerelease: false })).toBe('v1.4.183')
+    const { fetchNewerReleaseTagsWithReadiness } = await import('./updater-prerelease-feed')
+    const { tags } = await fetchNewerReleaseTagsWithReadiness('1.4.182', 1, {
+      includePrerelease: false
+    })
+    expect(tags).toEqual(['v1.4.183'])
   })
 })

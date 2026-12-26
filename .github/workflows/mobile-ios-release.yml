@@ -57,6 +57,7 @@ jobs:
           sparse-checkout: |
             config
             mobile
+            resources/icon-source
             src/packages
             src/shared
 
