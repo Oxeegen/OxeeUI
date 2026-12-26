@@ -22,6 +22,7 @@ const {
 } = require('../../desktop-distribution/macos/macos-executable-uuid.cjs')
 
 const brand = require('../../../../brand/config/brand.config.json')
+const { rebrandPlistValue } = require('../../../../brand/scripts/mac-package-identity.cjs')
 
 const MAC_TERMINAL_HOST_NAME = 'Orca Agents'
 // Shown in macOS permission prompts. The path keeps its name: the app looks the helper up by it.
@@ -228,7 +229,7 @@ function spawnChecked(program, args) {
 
 function buildMacTerminalHostInfo({ appInfo, usageDescriptions, minimumOs }) {
   return {
-    ...usageDescriptions,
+    ...rebrandPlistValue(usageDescriptions),
     CFBundleIdentifier: appInfo.CFBundleIdentifier,
     CFBundleName: MAC_TERMINAL_HOST_DISPLAY_NAME,
     CFBundleDisplayName: MAC_TERMINAL_HOST_DISPLAY_NAME,
@@ -263,7 +264,7 @@ function findMacTerminalHostInfoProblems(info, { appId, usageDescriptions, minim
       problems.push(`declares ${key}`)
     }
   }
-  for (const [key, value] of Object.entries(usageDescriptions)) {
+  for (const [key, value] of Object.entries(rebrandPlistValue(usageDescriptions))) {
     if (JSON.stringify(info[key]) !== JSON.stringify(value)) {
       problems.push(`${key} differs from the app's`)
     }
