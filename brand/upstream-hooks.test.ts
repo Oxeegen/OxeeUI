@@ -83,20 +83,17 @@ const HOOKS: [file: string, markers: string[]][] = [
   ],
   [
     'src/renderer/src/components/settings/advanced/ExperimentalPane.tsx',
-    ["!isBrandExperimentHidden('slackQuestionCards')", "!isBrandExperimentHidden('bunAotRuntime')"]
+    ["!isBrandExperimentHidden('bunAotRuntime')"]
   ],
-  // Bots are off: the sidebar switches and their announcement must not offer them.
+  // Bots are off: the sidebar switches, in Settings and in the menus, must not offer them.
   [
-    'src/renderer/src/components/settings/appearance/SidebarSectionsSetting.tsx',
-    ['offeredSidebarSections(controls)']
+    'src/renderer/src/components/sidebar/sidebar-section-visibility.ts',
+    ['? IS_BOTS_SECTION_OFFERED']
   ],
+  // First-run setup links to the plugin marketplace, whose Settings page is hidden.
   [
-    'src/renderer/src/components/sidebar/SidebarSectionMenus.tsx',
-    ['offeredSidebarSections(controls)']
-  ],
-  [
-    'src/renderer/src/components/sidebar/sections-intro/SidebarSectionsIntroHost.tsx',
-    ['IS_BOTS_SECTION_OFFERED &&']
+    'src/renderer/src/components/onboarding/ThemeStep.tsx',
+    ["isBrandSettingsSectionHidden('plugins')"]
   ],
   // Recognizes this app's own install folder, so an update follows a moved install.
   [
@@ -169,8 +166,8 @@ const HOOKS: [file: string, markers: string[]][] = [
   // them. Losing either main hook starts a download that always fails at the end.
   ['src/main/updater/updater-events.ts', ['...announceOnlyFields(']],
   [
-    'src/main/updater/lifecycle/updater-download-install.ts',
-    ['!isManualMacUpdateBuild()', 'if (isManualMacUpdateBuild())']
+    'src/main/updater/lifecycle/update-downloads.ts',
+    ['!isManualMacUpdateBuild()', '|| isManualMacUpdateBuild()']
   ],
   [
     'src/renderer/src/components/maintenance/update-card/UpdateAvailableCardContent.tsx',

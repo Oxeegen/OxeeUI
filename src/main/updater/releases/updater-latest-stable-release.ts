@@ -3,7 +3,7 @@ import {
   MAIN_RELEASE_LATEST_TAG_PATH_RE,
   MAIN_RELEASE_REPO,
   normalizeTagToVersion
-} from '../../../shared/updater/release-channel'
+} from '#shared/updater/release-channel'
 import { compareVersions, isPrereleaseVersion, isValidVersion } from './updater-fallback'
 import {
   getPlatformManifestStatus,

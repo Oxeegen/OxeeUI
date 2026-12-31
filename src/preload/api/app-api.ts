@@ -1,5 +1,6 @@
 import type { UiLanguageDetection } from '../../shared/i18n/ui-locale'
 import type { WindowMaterial } from '../../shared/app-lifecycle/windows/window-material'
+import type { HourCycle } from '#shared/i18n/system-hour-cycle'
 import type { AppIdentity } from '../../shared/app-lifecycle/identity/app-identity'
 import type { MacosUpgradeSupport } from '../../shared/updater/requirements/macos-upgrade-support'
 import type { E2EConfig } from '../../shared/app-lifecycle/launch/e2e-config'
@@ -32,7 +33,6 @@ export type AppApi = {
   /** Restarts the installed Windows desktop with administrator approval and replaces its local terminal host. */
   restartAsAdministrator: () => Promise<void>
   /** Append filenames to this base: Vite /@fs in dev, file:// resources when packaged. */
-  getFeatureWallAssetBaseUrl: () => Promise<string>
   /** Read per call: the OS may rename this machine while Orca runs. Empty in the web client. */
   getLocalHostname: () => Promise<string>
   /** Drops macOS vibrancy while an opaque theme image covers it; no-op otherwise. */
@@ -70,6 +70,8 @@ export type AppApi = {
   }) => void
   /** Waits for durable persistence; rejection lets reload/restart abort without losing state. */
   awaitBeforeUnloadCheckpoint: () => Promise<void>
+  /** Awaited before an automatic reload or update install; resolving false stops it. */
+  onAutomaticUnload: (save: () => Promise<boolean>) => () => void
   /** Waits for daemon PTY and hook startup to succeed or fail open. */
   awaitFirstWindowStartupServices: () => Promise<void>
   /** Waits for shell PATH and managed WSL CLI registration, independently of PTY startup. */
@@ -117,6 +119,8 @@ export type PlatformApi = {
     displayServer: 'wayland' | 'x11' | null
     /** Material this window was created with; secondary windows and the web client are 'off'. */
     windowMaterial: WindowMaterial
+    /** The desktop's own clock choice; unset on Linux, in the web client, and when none was made. */
+    hourCycle?: HourCycle
   }
 }
 

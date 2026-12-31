@@ -9,15 +9,16 @@ import { useTranslate } from '@/i18n/use-translate'
 import { ThemeSlotControl, useThemeLooks } from './ThemeLookGallery'
 import { ThemeLookCarousel, openThemePluginDirectory } from './ThemeLookCarousel'
 import { ThemeModeControl } from './ThemeModeControl'
+import { isBrandSettingsSectionHidden } from '@brand/settings/hidden-sections'
 import { themeLookSettingsUpdate } from './onboarding-theme-look-settings'
-import { terminalConfigImportSettingsUpdate } from '../../../../shared/terminal/appearance/terminal-config-import-preview'
-import type { TerminalConfigImportPreview } from '../../../../shared/terminal/appearance/terminal-config-import-preview'
+import { terminalConfigImportSettingsUpdate } from '#shared/terminal/appearance/terminal-config-import-preview'
+import type { TerminalConfigImportPreview } from '#shared/terminal/appearance/terminal-config-import-preview'
 import { getSystemPrefersDark } from '@/lib/terminal/appearance/terminal-theme'
 import { readIpcErrorDetail } from '@/runtime/errors/ipc-error'
 import { appStoreActions } from '@/store/actions'
 import { useSystemPrefersDark } from '@/hooks/theme/use-system-prefers-dark'
-import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
-import type { DiscoveryStatusEmitted } from '../../../../shared/onboarding/onboarding-state-types'
+import type { GlobalSettings } from '#shared/settings/global-settings-types'
+import type { DiscoveryStatusEmitted } from '#shared/onboarding/onboarding-state-types'
 import type { ThemeLook, ThemeLookBase } from './onboarding-theme-looks'
 
 type ThemeStepProps = {
@@ -30,7 +31,7 @@ type ThemeStepProps = {
   onLookBaselineChange: (settings: GlobalSettings) => void
 }
 
-export function applyOnboardingThemeSelection(
+function applyOnboardingThemeSelection(
   id: GlobalSettings['theme'],
   onThemeChange: (theme: GlobalSettings['theme']) => void,
   updateSettings: (updates: Partial<GlobalSettings>) => Promise<void>
@@ -231,16 +232,18 @@ export function ThemeStep({
           }
         />
 
-        <div className="px-0.5">
-          <button
-            type="button"
-            className="inline-flex items-center gap-1 rounded-sm text-xs text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
-            onClick={openThemePluginDirectory}
-          >
-            {t('components.onboarding.theme.looks.browseThemePlugins', 'Browse theme plugins')}
-            <ExternalLink className="size-3" />
-          </button>
-        </div>
+        {isBrandSettingsSectionHidden('plugins') ? null : (
+          <div className="px-0.5">
+            <button
+              type="button"
+              className="inline-flex items-center gap-1 rounded-sm text-xs text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
+              onClick={openThemePluginDirectory}
+            >
+              {t('components.onboarding.theme.looks.browseThemePlugins', 'Browse theme plugins')}
+              <ExternalLink className="size-3" />
+            </button>
+          </div>
+        )}
       </div>
 
       <GhosttyDiscoveryRow

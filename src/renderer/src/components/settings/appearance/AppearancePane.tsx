@@ -1,7 +1,7 @@
 import type React from 'react'
 import { useLayoutEffect } from 'react'
 
-import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
+import type { GlobalSettings } from '#shared/settings/global-settings-types'
 
 import { AppearanceInterfaceSection } from './AppearanceInterfaceSection'
 import { AppearanceWindowSidebarSection } from './AppearanceWindowSidebarSection'
@@ -45,7 +45,7 @@ import { TerminalAppearanceSection } from '../terminal/appearance/TerminalAppear
 import type { UseTerminalConfigImportReturn } from '../terminal/configuration/useTerminalConfigImport'
 import type { UseWarpThemeImportReturn } from '../terminal/themes/useWarpThemeImport'
 import { AppIconSelector } from './AppIconSelector'
-import { normalizeAppIconId } from '../../../../../shared/app-lifecycle/identity/app-icon'
+import { normalizeAppIconId } from '#shared/app-lifecycle/identity/app-icon'
 import { IS_APP_ICON_CHOICE_OFFERED } from '@brand/settings/app-icons'
 import { getRendererAppPlatform } from '@/app-shell/platform/renderer-app-platform'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
@@ -54,7 +54,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import {
   LOCAL_SETTINGS_HOST_SCOPE,
   type SettingsHostScope
-} from '../host-scope/settings-host-scope'
+} from '@/runtime/hosts/selection/settings-host-scope'
 import { appStoreActions } from '@/store/actions'
 import { usePluginIconThemeStore } from '@/store/plugins/appearance/plugin-icon-themes'
 

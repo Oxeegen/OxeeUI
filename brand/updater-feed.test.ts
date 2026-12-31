@@ -46,7 +46,7 @@ describe('update feed', () => {
   it('scans the shipped main, shared and preload sources', () => {
     // Positive control: an empty or mis-rooted scan would pass everything below.
     expect(files.length).toBeGreaterThan(500)
-    expect(files.some((file) => file.endsWith('updater-release-feed.ts'))).toBe(true)
+    expect(files.some((file) => file.endsWith('updater-release-feed-fetch.ts'))).toBe(true)
   })
 
   it("matches upstream's release URL when it is present", () => {

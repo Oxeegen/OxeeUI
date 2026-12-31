@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { HIDDEN_EXPERIMENTS } from './experiments'
 import { HIDDEN_SETTINGS_SECTIONS } from './hidden-sections'
-import { offeredSidebarSections } from './sidebar-sections'
+import { IS_BOTS_SECTION_OFFERED } from './sidebar-sections'
 
 describe('Experimental settings page', () => {
   const search = readFileSync(
@@ -23,10 +23,14 @@ describe('Experimental settings page', () => {
 
 describe('sidebar section switches', () => {
   it('offers every section but Bots', () => {
-    const offered = offeredSidebarSections({ projects: 1, bots: 2, threads: 3 })
-    expect(offered).toEqual([
-      ['projects', 1],
-      ['threads', 3]
-    ])
+    expect(IS_BOTS_SECTION_OFFERED).toBe(false)
+    // Both lists of switches still ask the one function that carries the hook.
+    for (const list of [
+      'settings/appearance/SidebarSectionsSetting',
+      'sidebar/SidebarSectionMenus'
+    ]) {
+      const source = readFileSync(resolve(`src/renderer/src/components/${list}.tsx`), 'utf8')
+      expect(source).toContain('.filter(([id]) => isSidebarSectionOffered(settings, id))')
+    }
   })
 })

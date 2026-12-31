@@ -37,7 +37,23 @@ jobs:
 
   unit_plan:
     if: github.repository == 'stablyai/orca'
-    uses: ./.github/workflows/unit-plan.yml
+    name: plan unit shards
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: /config/scripts/ci/unit-selection/ci-unit-matrix.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Emit unit shard matrix
+        id: plan
+        env:
+          ORCA_UNIT_FULL_SHARD_COUNT: ${{ vars.ORCA_UNIT_FULL_SHARD_COUNT || '32' }}
+        run: node config/scripts/ci/unit-selection/ci-unit-matrix.mjs
 
   test:
     if: github.repository == 'stablyai/orca'

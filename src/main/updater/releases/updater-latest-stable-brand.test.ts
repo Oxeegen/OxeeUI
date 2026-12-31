@@ -10,7 +10,7 @@ import { MAIN_RELEASE_REPO } from '../../../shared/updater/release-channel'
  * written into both the URL and the redirect pattern. In this product that
  * resolves another product's tag, which this repo never publishes, so every
  * up-to-date check would end in "unable to resolve a ready stable release".
- * Lives in src/main (it drives Electron's net); "brand" in the name keeps it in
+ * Lives in src/main (it drives the main process's HTTP client); "brand" in the name keeps it in
  * `pnpm run brand:verify`.
  */
 const LATEST_URL = `https://github.com/${MAIN_RELEASE_REPO}/releases/latest`
@@ -22,7 +22,13 @@ const { netFetchMock, netRequestMock } = vi.hoisted(() => ({
   netRequestMock: vi.fn()
 }))
 
-vi.mock('electron', () => ({ net: { fetch: netFetchMock, request: netRequestMock } }))
+vi.mock('../../network/http-client', () => ({
+  getMainHttpClient: () => ({
+    fetch: netFetchMock,
+    request: netRequestMock,
+    proxySession: () => null
+  })
+}))
 
 /**
  * GitHub answers the Latest page with a redirect to the release's tag page, and

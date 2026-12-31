@@ -4,7 +4,7 @@ import { getUiLanguageTag } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { updaterMessageText } from '@/app-shell/updates/updater-message-copy'
 import { getUpdateInstallBlockGuidance } from '../../maintenance/update-card/update-install-block-guidance'
-import type { UpdateStatus } from '../../../../../shared/updater/update-status-types'
+import type { UpdateStatus } from '#shared/updater/update-status-types'
 import type { UpdateStatusRowModel } from './update-status-row-model'
 
 /** The text kept behind the About status row's "Show details", or null when there is none. */
