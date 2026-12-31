@@ -13,6 +13,7 @@ concurrency:
 
 jobs:
   performance:
+    if: github.repository == 'stablyai/orca'
     name: Required sections
     runs-on: ubuntu-slim
     timeout-minutes: 2

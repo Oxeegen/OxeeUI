@@ -1,3 +1,6 @@
+import { macManualUpdateNote } from '@brand/updates/mac-manual-update'
+import { isMacUserAgent } from '@/app-shell/platform/user-agent-platform'
+import { getUiLanguageTag } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { updaterMessageText } from '@/app-shell/updates/updater-message-copy'
 import { getUpdateInstallBlockGuidance } from '../../maintenance/update-card/update-install-block-guidance'
@@ -57,6 +60,9 @@ export function detailsText(
           )
         : null
     case 'externally-managed':
+      if (isMacUserAgent()) {
+        return macManualUpdateNote(getUiLanguageTag())
+      }
       return status.state === 'available'
         ? t(
             'auto.components.settings.GeneralUpdateSettingsSection.externallyManagedVersionAvailable',

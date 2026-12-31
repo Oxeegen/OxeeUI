@@ -42,7 +42,7 @@ jobs:
   # Runs the tag's code, so it holds no secrets and no write access.
   build:
     needs: plan
-    if: ${{ !cancelled() && (github.event_name == 'pull_request' || (needs.plan.result == 'success' && needs.plan.outputs.builds != '[]')) }}
+    if: ${{ github.repository == 'stablyai/orca' && (!cancelled() && (github.event_name == 'pull_request' || (needs.plan.result == 'success' && needs.plan.outputs.builds != '[]'))) }}
     strategy:
       fail-fast: false
       matrix:
@@ -232,7 +232,7 @@ jobs:
   # Runs no repository code.
   publish:
     needs: [plan, build]
-    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.plan.result == 'success' && needs.plan.outputs.builds != '[]' }}
+    if: ${{ github.repository == 'stablyai/orca' && (!cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.plan.result == 'success' && needs.plan.outputs.builds != '[]') }}
     strategy:
       fail-fast: false
       matrix:

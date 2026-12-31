@@ -13,6 +13,11 @@ import {
   type DatedReleaseTag,
   type ReleaseDelayResult
 } from './updater-release-delay'
+import { normalizeTagToVersion } from '../../../shared/updater/release-channel'
+
+// Why re-exported: callers and tests import it from this module; the brand-aware
+// version (it reads this product's `oxeeui-v` tags) lives with the release helpers.
+export { normalizeTagToVersion }
 
 const MAX_MANIFEST_PROBE_CANDIDATES = 6
 // Well above a release cut's build and publish time. Atom <updated> follows release activity,
@@ -20,10 +25,6 @@ const MAX_MANIFEST_PROBE_CANDIDATES = 6
 const ABANDONED_RELEASE_AGE_MS = 24 * 60 * 60 * 1000
 // Remote-server checks answer a phone's relayed call, which times out at 30 s.
 export const REMOTE_SERVER_FEED_WAIT_MS = 15_000
-
-export function normalizeTagToVersion(tag: string): string {
-  return tag.replace(/^v/i, '')
-}
 
 type ReleaseFeedTag = DatedReleaseTag
 

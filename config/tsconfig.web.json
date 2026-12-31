@@ -11,13 +11,15 @@
     "../src/shared/**/*",
     "../cloud/packages/connector-contract/src/connect-messages.ts",
     "../cloud/packages/connector-contract/src/connect-start-fields.ts",
-    "../cloud/packages/connector-contract/src/teams-messages.ts"
+    "../cloud/packages/connector-contract/src/teams-messages.ts",
+    "../brand/**/*"
   ],
   "compilerOptions": {
     "noImplicitAny": true,
     "composite": true,
     "jsx": "react-jsx",
     "paths": {
+      "@brand/*": ["../brand/*"],
       "@renderer/*": ["../src/renderer/src/*"],
       "@/*": ["../src/renderer/src/*"]
     }

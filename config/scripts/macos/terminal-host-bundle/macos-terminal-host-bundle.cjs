@@ -21,7 +21,12 @@ const {
   giveMacExecutableUniqueUuid
 } = require('../../desktop-distribution/macos/macos-executable-uuid.cjs')
 
+const brand = require('../../../../brand/config/brand.config.json')
+const { rebrandPlistValue } = require('../../../../brand/scripts/mac-package-identity.cjs')
+
 const MAC_TERMINAL_HOST_NAME = 'Orca Agents'
+// Shown in macOS permission prompts. The path keeps its name: the app looks the helper up by it.
+const MAC_TERMINAL_HOST_DISPLAY_NAME = `${brand.productName} Agents`
 const MAC_TERMINAL_HOST_EXECUTABLE = 'Orca Agents'
 const macTerminalHostSignIgnore = [`/Contents/Helpers/${MAC_TERMINAL_HOST_NAME}\\.app(/|$)`]
 const NODE_PTY_FILES = [
@@ -224,10 +229,10 @@ function spawnChecked(program, args) {
 
 function buildMacTerminalHostInfo({ appInfo, usageDescriptions, minimumOs }) {
   return {
-    ...usageDescriptions,
+    ...rebrandPlistValue(usageDescriptions),
     CFBundleIdentifier: appInfo.CFBundleIdentifier,
-    CFBundleName: MAC_TERMINAL_HOST_NAME,
-    CFBundleDisplayName: MAC_TERMINAL_HOST_NAME,
+    CFBundleName: MAC_TERMINAL_HOST_DISPLAY_NAME,
+    CFBundleDisplayName: MAC_TERMINAL_HOST_DISPLAY_NAME,
     CFBundleExecutable: MAC_TERMINAL_HOST_EXECUTABLE,
     CFBundlePackageType: 'APPL',
     CFBundleInfoDictionaryVersion: '6.0',
@@ -243,8 +248,8 @@ function buildMacTerminalHostInfo({ appInfo, usageDescriptions, minimumOs }) {
 function findMacTerminalHostInfoProblems(info, { appId, usageDescriptions, minimumOs }) {
   const problems = []
   for (const [key, expected] of Object.entries({
-    CFBundleName: MAC_TERMINAL_HOST_NAME,
-    CFBundleDisplayName: MAC_TERMINAL_HOST_NAME,
+    CFBundleName: MAC_TERMINAL_HOST_DISPLAY_NAME,
+    CFBundleDisplayName: MAC_TERMINAL_HOST_DISPLAY_NAME,
     CFBundleExecutable: MAC_TERMINAL_HOST_EXECUTABLE
   })) {
     if (info[key] !== expected) {
@@ -259,7 +264,7 @@ function findMacTerminalHostInfoProblems(info, { appId, usageDescriptions, minim
       problems.push(`declares ${key}`)
     }
   }
-  for (const [key, value] of Object.entries(usageDescriptions)) {
+  for (const [key, value] of Object.entries(rebrandPlistValue(usageDescriptions))) {
     if (JSON.stringify(info[key]) !== JSON.stringify(value)) {
       problems.push(`${key} differs from the app's`)
     }

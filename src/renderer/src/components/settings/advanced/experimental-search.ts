@@ -6,6 +6,7 @@ import { searchKeywords } from '../search/settings-search-keywords'
 import { getActivityCenterSearchEntry } from '../../activity/settings/activity-center-search-entry'
 import { getEphemeralVmsSearchEntry } from '../virtual-machines/recipes/ephemeral-vms-search'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
+import { isBrandExperimentHidden } from '@brand/settings/experiments'
 
 /** Only a desktop's own chats read the switch: a web client's chats run on a host the switch
  *  never reaches. */
@@ -191,6 +192,7 @@ const getAvailableExperimentalSearchEntries = createLocalizedCatalog(
   (): [string, SettingsSearchEntry][] =>
     Object.entries(getExperimentalSearchEntry()).filter(
       ([key]) =>
+        !isBrandExperimentHidden(key) &&
         (key !== 'sharedCodexServers' || sharedCodexServersSettingAvailable()) &&
         (key !== 'bunAotRuntime' || bunAotRuntimeSettingAvailable())
     )

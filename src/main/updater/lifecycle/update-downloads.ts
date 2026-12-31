@@ -16,6 +16,7 @@ import type { QuitTimeInstall } from '../install/quit-time-install'
 import type { RequiredTeamRestart } from '../install/required-team-restart'
 import { isExternallyManagedLinuxInstall } from '../linux-package/linux-update-package-type'
 import { prepareThisProcessShipItStaging } from '../mac-install/shipit-leftover-recovery'
+import { isManualMacUpdateBuild } from '../mac-install/mac-manual-update-build'
 import { beginMacUpdateDownload } from '../mac-install/updater-mac-install'
 import type { UpdateFeed } from '../releases/update-feed'
 import { isPerfPrereleaseTag } from '../releases/updater-prerelease-feed'
@@ -252,6 +253,7 @@ export class UpdateDownloads {
     const { settings, feed, available, quitTimeInstall } = this.updater
     return (
       app.isPackaged &&
+      !isManualMacUpdateBuild() &&
       settings.isAutomaticDownloadAndInstallEnabled() &&
       quitTimeInstall.isSupported &&
       available.isAutomaticOffer(version) &&
@@ -376,7 +378,8 @@ export class UpdateDownloads {
     // Retain the available version after errors so Retry Download still works.
     const version = this.getDownloadableVersion()
     const exhausted = automatic && Boolean(version && this.hasExhaustedAutomaticDownloads(version))
-    if (!version || teamRules.hold(version) || exhausted) {
+    // A manual Mac build's card offers the disk image; a download here could never be installed.
+    if (!version || teamRules.hold(version) || exhausted || isManualMacUpdateBuild()) {
       return
     }
     if (process.platform !== 'linux') {

@@ -1,4 +1,5 @@
 import React from 'react'
+import { isBrandSettingsSectionHidden } from '@brand/settings/hidden-sections'
 import {
   CircleHelp,
   Globe,
@@ -63,7 +64,8 @@ export function AppRailAccountMenuContent({
   const t = useTranslate()
   const canSignIn = useAppStoreKey(
     'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) => orcaProfileAuthStatus?.configured === true
+    (orcaProfileAuthStatus) =>
+      orcaProfileAuthStatus?.configured === true && !isBrandSettingsSectionHidden('orca-account')
   )
   const reconnect = useAppStoreKey(
     'orcaProfileAuthStatus',

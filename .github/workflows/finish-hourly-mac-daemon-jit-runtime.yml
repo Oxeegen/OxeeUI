@@ -24,6 +24,7 @@ permissions: {}
 
 jobs:
   wait:
+    if: github.repository == 'stablyai/orca'
     runs-on: ubuntu-latest
     timeout-minutes: 95
     permissions:
@@ -71,7 +72,7 @@ jobs:
   # First run of the signed helper, on a machine that never held the signing secrets.
   check:
     needs: wait
-    if: needs.wait.outputs.found == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.wait.outputs.found == 'true')
     runs-on: ${{ inputs.arch == 'arm64' && 'macos-15' || 'macos-15-intel' }}
     timeout-minutes: 15
     permissions:
@@ -124,6 +125,7 @@ jobs:
 
   # Runs no repository code.
   publish:
+    if: github.repository == 'stablyai/orca'
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 10

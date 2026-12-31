@@ -34,7 +34,14 @@ const nodeRuntimeGlobs = nodeRuntimePaths.filter((file) => file.includes('*'))
 const isNodeRuntimeFile = (file: string) =>
   nodeRuntimeFiles.has(file) || nodeRuntimeGlobs.some((glob) => posix.matchesGlob(file, glob))
 const scopedRuntimeFiles = scopedFiles?.filter((file) => !isNodeRuntimeFile(file))
-const runtimeInclude = scopedRuntimeFiles ? workerFilePatterns(scopedRuntimeFiles) : UNIT_INCLUDE
+// Why added here and not to UNIT_INCLUDE: that list lives in ci-unit-files.mjs, which
+// upstream's CI sharding also reads. A filtered run's file scan does not walk brand/
+// either, so the pattern is always present; Vitest still applies the run's own filter.
+const BRAND_TESTS = 'brand/**/*.test.ts'
+const runtimeInclude = [
+  BRAND_TESTS,
+  ...(scopedRuntimeFiles ? workerFilePatterns(scopedRuntimeFiles) : UNIT_INCLUDE)
+]
 const balancedShards = process.env.ORCA_BALANCE_UNIT_SHARDS === '1'
 // An Orca terminal publishes its WSL hosts gate to children; empty reads as unset, so tests resolve their own.
 // Direct vitest runs must not reveal or focus windows, as `pnpm test` already ensures.
@@ -182,6 +189,7 @@ const transforms = {
       ...createWorkspaceSourceResolver().aliases,
       // For tests that load mobile code: mobile's own package.json hides the root `#shared/*`.
       { find: '#shared', replacement: resolve('src/shared') },
+      { find: '@brand', replacement: resolve('brand') },
       { find: '@renderer', replacement: resolve('src/renderer/src') },
       { find: '@', replacement: resolve('src/renderer/src') },
       { find: 'fs/promises', replacement: 'node:fs/promises' },
@@ -210,7 +218,7 @@ const testOptions = {
     resolve('config/scripts/test-runtime/node-worker/vitest-worker-parent-exit.cjs')
   ],
   setupFiles: UNIT_SETUP_FILES.map((file) => resolve(file)),
-  include: UNIT_INCLUDE,
+  include: [BRAND_TESTS, ...UNIT_INCLUDE],
   exclude: balancedShards ? UNIT_EXCLUDE : [...defaultExclude, VENDORED_XTERM_TESTS],
   hookTimeout: 60_000,
   testTimeout: 30_000,
@@ -312,6 +320,7 @@ export default defineConfig(() => {
               .filter((file) => !nodeRuntimeFiles.has(file)),
           [
             { find: '#shared', replacement: resolve('src/shared') },
+            { find: '@brand', replacement: resolve('brand') },
             { find: '@renderer', replacement: resolve('src/renderer/src') },
             { find: '@', replacement: resolve('src/renderer/src') }
           ]

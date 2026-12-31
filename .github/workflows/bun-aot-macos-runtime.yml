@@ -32,7 +32,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   smoke:
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
+    if: github.repository == 'stablyai/orca' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true)
     timeout-minutes: ${{ contains(fromJSON('["performance","privacy-repeat"]'), inputs.phase) && 180 || 100 }}
     strategy:
       fail-fast: false

@@ -25,6 +25,7 @@ concurrency:
 
 jobs:
   sweep:
+    if: github.repository == 'stablyai/orca'
     runs-on: ubuntu-slim
     timeout-minutes: 10
     steps:

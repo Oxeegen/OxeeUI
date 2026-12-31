@@ -20,6 +20,7 @@ concurrency:
 
 jobs:
   remind:
+    if: github.repository == 'stablyai/orca'
     name: Remind about linked issues
     runs-on: ubuntu-slim
     timeout-minutes: 8

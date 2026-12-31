@@ -22,6 +22,7 @@ import {
 import { reactPluginOptions } from './build-plugins/react-compiler.ts'
 import { createDarkBuildMarkerPlugin } from './build-plugins/dark-build-marker.ts'
 import { resolveBuildSourceCommit } from './scripts/build-identity/build-source-commit.mjs'
+import { brandHtmlTitle } from '../brand/vite/html-title.ts'
 
 const { darkBuildDefines }: { darkBuildDefines: () => Record<string, string> } = createRequire(
   import.meta.url
@@ -48,7 +49,8 @@ export default defineConfig({
     createPierreDiffsShikiStubPlugin(),
     createWebClientDevEntryPlugin(),
     createXtermDevRebuildPlugin(),
-    createViteCacheRetentionPlugin()
+    createViteCacheRetentionPlugin(),
+    brandHtmlTitle()
   ],
   define: {
     ORCA_BUILD_COMMIT: JSON.stringify(resolveBuildSourceCommit()),
@@ -56,6 +58,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
+      '@brand': resolve('brand'),
       ...markdownParserAliases,
       '@renderer': resolve('src/renderer/src'),
       '@': resolve('src/renderer/src')

@@ -24,6 +24,7 @@ import { withTimeout } from '../../../shared/concurrency/promise-timeout-fallbac
 import { supportedIntlLocale } from './intl-locale-support'
 import { createOrcaI18n } from '../../../shared/i18n/orca-i18n-instance'
 import { createListenerSet } from '../../../shared/collections/listener-set'
+import { BRAND_POST_PROCESS, brandNamePostProcessor } from '@brand/i18n/rebrand'
 
 // Fetch catalogs as data: Chromium caches rejected module imports for the document's lifetime.
 const NON_DEFAULT_LOCALE_URLS: Record<Exclude<SupportedUiLocale, 'en'>, string> = {
@@ -73,8 +74,9 @@ const orcaI18n = createOrcaI18n({
   loadCatalog: loadLocaleCatalog,
   // Inline defaults cover most English; sync:localization-runtime-catalog retains plural/dynamic/edited entries. en.json remains the translator source for lazy catalogs.
   englishResources: enRuntimeRequired,
-  modules: [initReactI18next],
-  initOptions: { react: { useSuspense: false } }
+  // Why the brand post-processor: every rendered string carries the brand name.
+  modules: [initReactI18next, brandNamePostProcessor],
+  initOptions: { react: { useSuspense: false }, postProcess: BRAND_POST_PROCESS }
 })
 
 export const i18n = orcaI18n.i18n

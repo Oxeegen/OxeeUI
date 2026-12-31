@@ -40,6 +40,7 @@ concurrency:
 
 jobs:
   ios-build:
+    if: github.repository == 'stablyai/orca'
     # Xcode 27.1's iOS SDK enables iPhone Duo resizing; Expo SDK 55 requires Swift 6 syntax.
     runs-on: xcode-27
     # Archive + upload is ~30–40m when healthy; 90m leaves margin for setup.
@@ -208,6 +209,7 @@ jobs:
 
   # iOS ships through TestFlight and the App Store, so this pre-release holds only what symbolication needs.
   ios-symbols-release:
+    if: github.repository == 'stablyai/orca'
     name: Publish source maps and symbols
     needs: ios-build
     runs-on: ubuntu-latest
@@ -249,6 +251,7 @@ jobs:
           gh release upload "$TAG" "$RUNNER_TEMP"/sourcemaps/*.zip --clobber --repo "$GITHUB_REPOSITORY"
 
   ios-distribute:
+    if: github.repository == 'stablyai/orca'
     name: Distribute to TestFlight (${{ inputs.audience || 'peeps' }})
     needs: ios-build
     runs-on: ubuntu-latest

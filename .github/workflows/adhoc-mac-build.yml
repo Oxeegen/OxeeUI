@@ -110,6 +110,7 @@ jobs:
 
   # Resolve shared build identity while detecting whether this ref ships a template.
   orcad-template-support:
+    if: github.repository == 'stablyai/orca'
     needs: resolve-ref
     runs-on: ubuntu-slim
     timeout-minutes: 5
@@ -191,7 +192,7 @@ jobs:
   # Ship managed-SSH orcad template from qualified per-target lanes at the vetted ref, as release-cut does.
   orcad-template:
     needs: [resolve-ref, orcad-template-support]
-    if: needs.orcad-template-support.outputs.ships == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.orcad-template-support.outputs.ships == 'true')
     permissions:
       contents: read
       actions: read
@@ -202,6 +203,7 @@ jobs:
       standalone_bun: ${{ vars.ORCA_ORCAD_STANDALONE_BUN == 'true' }}
 
   release-javascript:
+    if: github.repository == 'stablyai/orca'
     needs: [resolve-ref, orcad-template-support]
     uses: ./.github/workflows/release-javascript.yml
     with:
@@ -628,7 +630,7 @@ jobs:
 
   build-adhoc-mac:
     needs: [resolve-ref, orcad-template-support, prepare-adhoc-mac-release, build-adhoc-mac-arch]
-    if: always() && needs.prepare-adhoc-mac-release.result == 'success'
+    if: github.repository == 'stablyai/orca' && (always() && needs.prepare-adhoc-mac-release.result == 'success')
     environment: adhoc-mac-build
     runs-on: ubuntu-24.04
     # Waiting out GitHub's hourly API limit must end before this, or the draft is lost.
@@ -816,8 +818,10 @@ jobs:
   publish-adhoc-win:
     needs: [orcad-template-support, build-adhoc-win, build-adhoc-mac-arch]
     if: >-
+      github.repository == 'stablyai/orca' && (
       !cancelled() && needs.orcad-template-support.result == 'success' &&
       needs.build-adhoc-win.result == 'success' && needs.build-adhoc-mac-arch.result == 'success'
+      )
     permissions:
       contents: read
       actions: read
@@ -853,8 +857,10 @@ jobs:
   publish-adhoc-linux:
     needs: [orcad-template-support, build-adhoc-linux, build-adhoc-mac-arch]
     if: >-
+      github.repository == 'stablyai/orca' && (
       !cancelled() && needs.orcad-template-support.result == 'success' &&
       needs.build-adhoc-linux.result == 'success' && needs.build-adhoc-mac-arch.result == 'success'
+      )
     permissions:
       contents: read
       actions: read

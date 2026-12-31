@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   warm:
-    if: github.ref == 'refs/heads/main'
+    if: github.repository == 'stablyai/orca' && (github.ref == 'refs/heads/main')
     concurrency: ci-typecheck-cache-main
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 10

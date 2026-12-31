@@ -1,5 +1,6 @@
 import { parse } from 'yaml'
 import {
+  MAIN_RELEASE_REPO,
   getUpdateManifestNamesForPlatform,
   WINDOWS_ARM64_UPDATE_CHANNEL,
   WINDOWS_X64_UPDATE_CHANNEL
@@ -21,7 +22,9 @@ import { raceWithAbort } from './updater-release-delay'
 
 const inFlightAssetHeads = new Map<string, Promise<ReleaseReadiness>>()
 
-const RELEASES_DOWNLOAD_BASE = 'https://github.com/stablyai/orca/releases/download'
+// Why derived rather than literal: updates must download from this product's own
+// releases; upstream's literal would fetch another product's installers.
+const RELEASES_DOWNLOAD_BASE = `https://github.com/${MAIN_RELEASE_REPO}/releases/download`
 export const FETCH_TIMEOUT_MS = 5000
 
 export function getReleaseDownloadUrl(tag: string): string {
@@ -200,7 +203,9 @@ async function getReleaseAssetReadiness(
   const isGitHubReleaseAsset =
     forceManualRedirect ||
     isRelativeAsset ||
-    /^https:\/\/github\.com\/stablyai\/orca\/releases\/download\//i.test(assetName)
+    // Why derived: a literal here named upstream's repo, so an absolute asset URL
+    // on this product's own releases took the slower non-GitHub probe instead.
+    assetName.toLowerCase().startsWith(`${RELEASES_DOWNLOAD_BASE}/`.toLowerCase())
   const pathname = isRelativeAsset ? manifestAssetPathname(assetName) : assetName
   const assetUrl = isRelativeAsset
     ? getReleaseAssetUrl(tag, pathname.split('/').findLast(Boolean) ?? pathname)

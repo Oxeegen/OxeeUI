@@ -9,6 +9,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { ThemeSlotControl, useThemeLooks } from './ThemeLookGallery'
 import { ThemeLookCarousel, openThemePluginDirectory } from './ThemeLookCarousel'
 import { ThemeModeControl } from './ThemeModeControl'
+import { isBrandSettingsSectionHidden } from '@brand/settings/hidden-sections'
 import { themeLookSettingsUpdate } from './onboarding-theme-look-settings'
 import { terminalConfigImportSettingsUpdate } from '#shared/terminal/appearance/terminal-config-import-preview'
 import type { TerminalConfigImportPreview } from '#shared/terminal/appearance/terminal-config-import-preview'
@@ -231,16 +232,18 @@ export function ThemeStep({
           }
         />
 
-        <div className="px-0.5">
-          <button
-            type="button"
-            className="inline-flex items-center gap-1 rounded-sm text-xs text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
-            onClick={openThemePluginDirectory}
-          >
-            {t('components.onboarding.theme.looks.browseThemePlugins', 'Browse theme plugins')}
-            <ExternalLink className="size-3" />
-          </button>
-        </div>
+        {isBrandSettingsSectionHidden('plugins') ? null : (
+          <div className="px-0.5">
+            <button
+              type="button"
+              className="inline-flex items-center gap-1 rounded-sm text-xs text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
+              onClick={openThemePluginDirectory}
+            >
+              {t('components.onboarding.theme.looks.browseThemePlugins', 'Browse theme plugins')}
+              <ExternalLink className="size-3" />
+            </button>
+          </div>
+        )}
       </div>
 
       <GhosttyDiscoveryRow

@@ -107,7 +107,7 @@ jobs:
   # No secrets, no write access. An hourly takes the file only if its commit, version and digest are its own.
   compile:
     needs: plan
-    if: needs.plan.outputs.tag != ''
+    if: github.repository == 'stablyai/orca' && (needs.plan.outputs.tag != '')
     strategy:
       fail-fast: false
       matrix:
@@ -156,7 +156,7 @@ jobs:
 
   finish:
     needs: [plan, compile]
-    if: ${{ !cancelled() && needs.plan.outputs.tag != '' }}
+    if: ${{ github.repository == 'stablyai/orca' && (!cancelled() && needs.plan.outputs.tag != '') }}
     strategy:
       fail-fast: false
       matrix:

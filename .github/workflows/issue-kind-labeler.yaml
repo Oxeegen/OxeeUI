@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   apply-kind:
+    if: github.repository == 'stablyai/orca'
     runs-on: ubuntu-slim
     timeout-minutes: 5
     steps:

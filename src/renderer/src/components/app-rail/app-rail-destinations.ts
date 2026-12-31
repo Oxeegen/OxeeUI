@@ -1,3 +1,4 @@
+import { isBrandSettingsSectionHidden } from '@brand/settings/hidden-sections'
 import { appStoreActions } from '@/store/actions'
 import type { AppState } from '@/store/types'
 import { useAppStore } from '@/store/index'
@@ -12,6 +13,11 @@ import { shouldShowPluginsRailPage } from './plugins-rail-page-visibility'
 import { APP_RAIL_DESTINATION_IDS, type AppRailDestinationId } from './app-rail-layout'
 
 export { APP_RAIL_DESTINATION_IDS, type AppRailDestinationId } from './app-rail-layout'
+
+/** Rail pages the Customize menu lists: pages Settings hides stay off it. */
+export const OFFERED_RAIL_DESTINATION_IDS = APP_RAIL_DESTINATION_IDS.filter(
+  (id) => !isBrandSettingsSectionHidden(id)
+)
 
 // The same visibility preferences the list rows read.
 const DESTINATION_VISIBLE: Record<
@@ -66,6 +72,9 @@ export function isRailDestinationShown(
   s: Pick<AppState, 'settings'> & Partial<Pick<AppState, 'appRailPreview'>>,
   id: AppRailDestinationId
 ): boolean {
+  if (isBrandSettingsSectionHidden(id)) {
+    return false
+  }
   if (id === 'skills' && !s.settings?.skillsPageAvailable) {
     return false
   }

@@ -16,6 +16,7 @@ permissions:
 jobs:
   # Prime each Node ABI before its shards restore native modules.
   test_native_cache:
+    if: github.repository == 'stablyai/orca'
     name: prepare test native cache node ${{ matrix.node }}
     strategy:
       fail-fast: false
@@ -35,6 +36,7 @@ jobs:
           node-version: ${{ matrix.node }}
 
   unit_plan:
+    if: github.repository == 'stablyai/orca'
     name: plan unit shards
     runs-on: ubuntu-slim
     timeout-minutes: 5
@@ -54,6 +56,7 @@ jobs:
         run: node config/scripts/ci/unit-selection/ci-unit-matrix.mjs
 
   test:
+    if: github.repository == 'stablyai/orca'
     needs: [test_native_cache, unit_plan]
     uses: ./.github/workflows/unit-tests.yml
     with:

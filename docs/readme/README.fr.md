@@ -1,31 +1,59 @@
-<h1 align="center">
-  <a href="https://orca.dev"><img src="../../resources/build/icon.png" alt="Orca" width="64" valign="middle" /></a> Orca
-</h1>
+<p align="center">
+  <img src="../../brand/assets/generated/icon.png" alt="OxeeUI" width="120" />
+</p>
+
+<h1 align="center">OxeeUI</h1>
 
 <p align="center">
-  <a href="https://github.com/stablyai/orca"><img src="https://img.shields.io/github/stars/stablyai/orca?style=flat&amp;label=%E2%98%85&amp;color=08C" alt="Étoiles GitHub" /></a>
-  <a href="https://github.com/stablyai/orca/releases"><img src="../assets/readme-downloads.svg" alt="Téléchargements totaux sur toutes les versions" /></a>
-  <img src="https://img.shields.io/badge/license-MIT-08C?style=flat" alt="Licence" />
-  <a href="https://discord.gg/fzjDKHxv8Q"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="Rejoindre le Discord Orca" /></a>
-  <a href="https://x.com/orca_build"><img src="https://img.shields.io/badge/X-000000?logo=x&logoColor=white" alt="Suivre Orca sur X" /></a>
-  <img src="https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-4493F8?style=flat-square" alt="Plateformes prises en charge : macOS, Windows et Linux" />
+  <sub><a href="../../README.md">English</a> · <strong>Français</strong></sub>
+</p>
+
+<p align="center"><b>L'environnement de développement agentique d'Oxeegen.</b><br/>
+Lancez n'importe quel agent de code dans son propre worktree git — terminal, éditeur et revue de diff dans une seule fenêtre.</p>
+
+<p align="center">
+  <a href="../../LICENSE"><img src="https://img.shields.io/github/license/Oxeegen/OxeeUI?color=5E4AF5&label=licence" alt="Licence : MIT" /></a>
+  <a href="https://github.com/Oxeegen/OxeeUI/releases/latest"><img src="https://img.shields.io/github/v/release/Oxeegen/OxeeUI?color=5E4AF5&label=version" alt="Dernière version" /></a>
+  <a href="https://github.com/Oxeegen/OxeeUI/releases"><img src="https://img.shields.io/github/downloads/Oxeegen/OxeeUI/total?color=5E4AF5&label=t%C3%A9l%C3%A9chargements" alt="Téléchargements" /></a>
+  <img src="https://img.shields.io/badge/plateforme-Windows%20%7C%20Linux%20%7C%20macOS-5E4AF5" alt="Plateformes : Windows, Linux et macOS" />
 </p>
 
 <p align="center">
-  <sub><a href="../../README.md">English</a> · <a href="README.zh-CN.md">中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.pt.md">Português</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a></sub>
+  <a href="#téléchargement"><b>Téléchargement</b></a> ·
+  <a href="#fonctionnalités"><b>Fonctionnalités</b></a> ·
+  <a href="#agents-compatibles"><b>Agents</b></a> ·
+  <a href="#moteurs-dia"><b>Moteurs d'IA</b></a> ·
+  <a href="#la-pile-oxeegen"><b>Pile Oxeegen</b></a> ·
+  <a href="#faq"><b>FAQ</b></a>
 </p>
-
-<h2 align="center">Des bots dans votre ADE</h2>
 
 <p align="center">
-  Open source. Apportez tout ce qui est à vous : votre Claude Code ou Codex, vos machines locales ou distantes, vos outils. Demandez depuis Slack ou votre téléphone. Quand il a besoin de vous, il n'est qu'à un onglet.
+  <img src="../../brand/assets/readme/feature-wall/split-screen.jpg" alt="OxeeUI exécutant un agent de code à côté de l'éditeur et de l'arborescence des fichiers" width="960" />
 </p>
 
-<h3 align="center"><a href="https://orca.dev/download"><ins>Télécharger Orca</ins></a> &nbsp;·&nbsp; <a href="https://orca.dev/bots"><ins>Découvrir les bots →</ins></a></h3>
+**OxeeUI** fait travailler les agents de code comme une équipe travaille vraiment :
+plusieurs en même temps, chacun isolé dans son propre worktree git, avec le terminal,
+l'arborescence des fichiers, l'éditeur et la revue de diff côte à côte. Confiez une
+tâche à un agent, continuez votre travail, et revenez à une branche prête à être relue.
 
-<p align="center">
-  <img src="../assets/readme-hero.jpg" alt="Application de bureau Orca avec des bots, le chat d'un agent, un diff et ses fichiers modifiés, et au premier plan l'app mobile Orca avec le même correctif dans le chat d'un bot" width="960" />
-</p>
+- **Plusieurs agents, une seule fenêtre.** Claude Code, Codex, Grok, Cursor, GitHub
+  Copilot, OpenCode, Qwen Code, Kimi et une vingtaine d'autres tournent côte à côte.
+  S'il tourne dans un terminal, il tourne ici.
+- **Un travail isolé.** Chaque tâche a son propre worktree git : les agents ne se
+  marchent jamais dessus — ni sur vos modifications.
+- **Relire avant de fusionner.** Lisez le diff, annotez n'importe quelle ligne, renvoyez
+  vos remarques à l'agent, puis committez, sans quitter l'application.
+- **En local ou à distance.** Travaillez sur cette machine, ou sur un hôte SSH avec
+  édition de fichiers, git et terminaux.
+- **Sans compte, sans mesure d'audience.** Vos dépôts restent où ils sont, et les builds
+  d'OxeeUI ne contiennent aucune clé d'analytics : aucune donnée d'utilisation n'est
+  envoyée.
+- **Au cœur de la pile Oxeegen.** Fait tourner Oxeegen Hermes sur les modèles d'Oxeegen,
+  sur votre machine ou en ordinateur cloud géré — voir [La pile Oxeegen](#la-pile-oxeegen).
+
+**L'obtenir :** [Windows](https://github.com/Oxeegen/OxeeUI/releases/latest/download/oxeeui-windows-setup.exe) (x64) ·
+[Linux](https://github.com/Oxeegen/OxeeUI/releases/latest/download/oxeeui-linux-x86_64.AppImage) (AppImage) —
+configuration requise dans [Téléchargement](#téléchargement).
 
 ## Fonctionnalités
 
@@ -33,313 +61,339 @@
 <tr>
 <td width="50%" valign="middle">
 
-### Orca Bots
+### Worktrees en parallèle
 
-Demandez à un bot dans Slack, Linear ou GitHub de corriger un bug, et revenez trouver une PR testée. Il tourne sur votre propre Claude Code ou Codex. Ouvrez son travail dans Orca pour le relire ou reprendre la main.
-
-[Présentation](https://orca.dev/bots) · [Sécurité](https://orca.dev/docs/bots/security) · [Docs →](https://orca.dev/docs/bots)
+Envoyez un même prompt à plusieurs agents, chacun dans son propre worktree git isolé —
+comparez les résultats et fusionnez le meilleur.
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/bots"><picture><source srcset="../assets/readme-features/bots.webp" type="image/webp"><img src="../assets/readme-features/bots.poster.jpg" alt="Un bot dans Orca qui a corrigé un bug de checkout avec deux workers, lié la PR, et attend votre réponse à une question" width="100%" /></picture></a>
+  <picture><source srcset="../../brand/assets/readme/feature-wall/parallel-worktrees.gif" type="image/gif"><img src="../../brand/assets/readme/feature-wall/parallel-worktrees.jpg" alt="Worktrees en parallèle" width="100%" /></picture>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="middle">
 
-### Chat ou terminal
+### Tous les agents CLI
 
-Lancez n'importe quel agent dans l'interface de chat ou directement en CLI dans le terminal, et passez une conversation de l'un à l'autre sans perdre le contexte.
-
-[Docs →](https://orca.dev/docs/agents/native-chat)
+Claude Code, Codex, Grok, Cursor, OpenCode, Qwen Code, Kimi, Goose, Cline et les autres —
+tous pilotés depuis une seule fenêtre, avec vos propres abonnements.
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/agents/native-chat"><picture><source srcset="../assets/readme-features/chat-or-terminal.webp" type="image/webp"><img src="../assets/readme-features/chat-or-terminal.poster.jpg" alt="La même conversation avec un agent dans l'interface de chat et dans le terminal, côte à côte" width="100%" /></picture></a>
+  <picture><source srcset="../../brand/assets/readme/feature-wall/cli-agents.gif" type="image/gif"><img src="../../brand/assets/readme/feature-wall/cli-agents.jpg" alt="Un agent de code en ligne de commande dans OxeeUI" width="100%" /></picture>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="middle">
 
-### Orchestrer des agents
+### Terminaux divisés
 
-Confiez une grosse tâche à un seul agent. Il répartit le travail, lance des agents workers dans leurs propres espaces de travail et vous rapporte leurs résultats.
-
-[Docs →](https://orca.dev/docs/cli/orchestration)
+Des terminaux rapides au rendu GPU, divisibles à volonté, dont l'historique survit aux
+redémarrages.
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/cli/orchestration"><picture><source srcset="../assets/readme-features/orchestration.webp" type="image/webp"><img src="../assets/readme-features/orchestration.poster.jpg" alt="Un agent coordinateur qui répartit une tâche entre deux agents workers et rapporte leurs résultats" width="100%" /></picture></a>
+  <picture><source srcset="../../brand/assets/readme/feature-wall/terminal-splits.gif" type="image/gif"><img src="../../brand/assets/readme/feature-wall/terminal-splits.jpg" alt="Division des terminaux" width="100%" /></picture>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="middle">
 
-### Exécuter partout
+### Annoter les diffs de l'IA
 
-Appairez un serveur Orca distant, travaillez sur n'importe quel hôte SSH ou donnez à un worktree sa propre VM cloud. Vos agents continuent de tourner quand votre portable est en veille.
-
-[Docs →](https://orca.dev/docs/ways-to-run)
+Commentez n'importe quelle ligne d'un diff et renvoyez vos remarques directement à
+l'agent — relisez, modifiez et committez sans quitter l'application.
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/ways-to-run"><picture><source srcset="../assets/readme-features/remote.webp" type="image/webp"><img src="../assets/readme-features/remote.poster.jpg" alt="Choix de la machine où s'exécute un nouveau worktree : cet ordinateur, un hôte SSH ou un environnement propre à l'espace de travail" width="100%" /></picture></a>
+  <picture><source srcset="../../brand/assets/readme/feature-wall/annotate-diff.gif" type="image/gif"><img src="../../brand/assets/readme/feature-wall/annotate-diff.jpg" alt="Annotation d'un diff généré par l'IA" width="100%" /></picture>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="middle">
 
-### Application mobile
+### Glisser des fichiers vers les agents
 
-Appairez Orca avec l'application mobile pour être prévenu quand un agent a besoin de vous, répondre dans le chat et faire avancer le travail sur n'importe laquelle de vos machines quand vous n'êtes pas à votre bureau.
-
-[App Store iOS](https://apps.apple.com/us/app/orca-ide/id6766130217) · [Google Play](https://play.google.com/store/apps/details?id=dev.orca.app) · [APK Android](https://orca.dev/download/android) · [Docs →](https://orca.dev/docs/mobile)
-
-</td>
-<td width="50%">
-  <a href="https://orca.dev/docs/mobile"><picture><source srcset="../assets/readme-features/mobile-companion.webp" type="image/webp"><img src="../assets/readme-features/mobile-companion.poster.jpg" alt="Sur l'application mobile Orca, une notification indique que Claude attend une réponse. L'utilisateur ouvre la session et répond, ce qui permet à l'agent d'ouvrir la PR." width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Relire le travail de l'IA
-
-Relisez les diffs, laissez des notes sur les lignes modifiées et renvoyez à un agent des retours ciblés.
-
-[Docs →](https://orca.dev/docs/review/annotate-ai-diff)
+Un éditeur complet avec sauvegarde automatique partout — glissez un fichier ou une
+image depuis l'arborescence directement dans le prompt d'un agent.
 
 </td>
 <td width="50%">
-  <a href="https://orca.dev/docs/review/annotate-ai-diff"><picture><source srcset="../assets/readme-features/annotate-ai-diffs.webp" type="image/webp"><img src="../assets/readme-features/annotate-ai-diffs.poster.jpg" alt="Une note sur une ligne modifiée d'un diff, renvoyée à l'agent" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Intégration Git
-
-À partir du diff, préparez un brouillon du message de commit et de la PR, puis transmettez à un agent les vérifications en échec ou les commentaires de revue de la PR pour qu'il corrige les problèmes signalés.
-
-[Docs →](https://orca.dev/docs/review/commit-push)
-
-</td>
-<td width="50%">
-  <a href="https://orca.dev/docs/review/commit-push"><picture><source srcset="../assets/readme-features/git-integration.webp" type="image/webp"><img src="../assets/readme-features/git-integration.poster.jpg" alt="Rédaction d'un brouillon de commit et de PR, puis envoi d'un commentaire de revue à l'agent" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Worktrees parallèles
-
-Répartissez rapidement les tâches dans des environnements isolés, pour que plusieurs agents travaillent côte à côte sans se gêner.
-
-[Docs →](https://orca.dev/docs/model/worktrees)
-
-</td>
-<td width="50%">
-  <a href="https://orca.dev/docs/model/worktrees"><picture><source srcset="../assets/readme-features/parallel-worktrees.webp" type="image/webp"><img src="../assets/readme-features/parallel-worktrees.poster.jpg" alt="Création d'un nouveau worktree avec son propre agent à côté d'autres worktrees déjà actifs" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Mode Design
-
-Cliquez sur n'importe quel élément dans le navigateur d'Orca pour copier son HTML, ses styles et son sélecteur, puis collez-les dans le chat de votre agent.
-
-[Docs →](https://orca.dev/docs/browser/design-mode)
-
-</td>
-<td width="50%">
-  <a href="https://orca.dev/docs/browser/design-mode"><picture><source srcset="../assets/readme-features/design-mode.webp" type="image/webp"><img src="../assets/readme-features/design-mode.poster.jpg" alt="Sélection d'un bouton dans le navigateur d'Orca, puis envoi de ses informations dans le chat de l'agent" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### GitHub, Linear et Jira, en natif
-
-Retrouvez vos tâches GitHub, Linear et Jira au même endroit et créez un espace de travail pour chacune quand vous êtes prêt à vous lancer.
-
-[Docs Linear →](https://orca.dev/docs/review/linear) · [Docs Jira →](https://orca.dev/docs/review/jira)
-
-</td>
-<td width="50%">
-  <a href="https://orca.dev/docs/review/linear"><picture><source srcset="../assets/readme-features/github-linear-tasks.webp" type="image/webp"><img src="../assets/readme-features/github-linear-tasks.poster.jpg" alt="Des issues GitHub et Linear dans Orca, avec un espace de travail créé à partir d'une issue Linear" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Orca CLI
-
-Tout ce que vous pouvez faire dans Orca, vos agents le peuvent aussi : créer des worktrees, lancer des workers, piloter le navigateur et des applications de bureau, planifier des automatisations, le tout en ligne de commande.
-
-[Docs →](https://orca.dev/docs/cli/overview)
-
-</td>
-<td width="50%">
-  <a href="https://orca.dev/docs/cli/overview"><picture><source srcset="../assets/readme-features/orca-cli.webp" type="image/webp"><img src="../assets/readme-features/orca-cli.poster.jpg" alt="Un agent qui exécute orca worktree create pour lancer un worker dans un nouveau worktree" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Plugins
-
-Des thèmes, éditeurs, langages et panneaux créés par la communauté, installés en un clic.
-
-[Parcourir les plugins →](https://orca.dev/plugins)
-
-</td>
-<td width="50%">
-  <a href="https://orca.dev/plugins"><picture><source srcset="../assets/readme-features/plugins.webp" type="image/webp"><img src="../assets/readme-features/plugins.poster.jpg" alt="Installation du thème Orca Midnight depuis le catalogue de plugins" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Tout diviser
-
-Placez agents, terminaux, navigateurs et diffs côte à côte dans des volets adaptés à la tâche.
-
-[Docs →](https://orca.dev/docs/model/tabs-panes-splits)
-
-</td>
-<td width="50%">
-  <a href="https://orca.dev/docs/model/tabs-panes-splits"><picture><source srcset="../assets/readme-features/split-anything.webp" type="image/webp"><img src="../assets/readme-features/split-anything.poster.jpg" alt="Glisser-déposer d'onglets dans des volets distincts affichant un agent, un navigateur, un terminal et un diff" width="100%" /></picture></a>
+  <picture><source srcset="../../brand/assets/readme/feature-wall/drag-files.gif" type="image/gif"><img src="../../brand/assets/readme/feature-wall/drag-files.jpg" alt="Glisser un fichier de l'arborescence vers le prompt d'un agent" width="100%" /></picture>
 </td>
 </tr>
 </table>
 
-**Aussi dans la boîte :**
+**Également inclus :**
 
-- **[Planification &amp; déclencheurs de bots](https://orca.dev/docs/bots#put-it-on-a-schedule)** : lancez un bot chaque jour de semaine à 9 h, ou quand une PR s'ouvre, qu'un check échoue ou qu'un webhook se déclenche.
-- **[Mémoire des bots en Markdown](https://orca.dev/docs/bots/security#what-you-can-review)** : l'âme et la mémoire d'un bot sont de simples fichiers Markdown (`SOUL.md`, `MEMORY.md`) que vous pouvez lire et modifier.
-- **[Glisser des fichiers vers les agents](https://orca.dev/docs/editing/file-explorer)** : glissez des fichiers depuis l'explorateur, ou des images depuis votre bureau, directement dans le prompt d'un agent.
-- **[Tout rechercher](https://orca.dev/docs/model/quick-open)** : un seul raccourci mène à n'importe quel espace de travail ou onglet, dans tous les dépôts et sur tous les hôtes.
-- **[Aperçus enrichis](https://orca.dev/docs/editing/viewers)** : ouvrez des images, des PDF et du Markdown directement dans l'espace de travail, à côté de l'agent qui les a créés.
-- **[Émulateur mobile](https://orca.dev/docs/cli/overview#mobile-emulator)** : lancez un simulateur iOS ou un émulateur Android à côté de votre agent, et laissez-le toucher l'écran, saisir du texte et vérifier son propre travail.
-- **[Dictée](https://orca.dev/docs/settings#voice)** : appuyez sur un raccourci et parlez. Orca saisit ce que vous dites dans le prompt de l'agent ou dans le terminal.
-- **[Utilisation &amp; comptes](https://orca.dev/docs/agents/usage-tracking)** : vérifiez où vous en êtes par rapport aux limites d'utilisation de vos agents et quand elles se réinitialisent, et changez de compte sans vous déconnecter.
-- **[Automatisations](https://orca.dev/docs/cli/automations)** : planifiez l'exécution de prompts sur n'importe quel dépôt : mises à jour nocturnes des dépendances, tri hebdomadaire, chasse aux tests instables.
-- **[Computer Use](https://orca.dev/docs/cli/computer-use)** : quand il n'y a ni CLI ni API, les agents peuvent voir et piloter des applications de bureau et des navigateurs externes.
-- **Et bien plus encore** : on ship tous les jours, donc cette liste est toujours en retard. Le [changelog](https://github.com/stablyai/orca/releases) est la vraie liste des features.
+- **Worktrees SSH** — faites tourner des agents sur une machine distante avec édition de
+  fichiers, git et terminaux, avec reconnexion automatique en cas de coupure.
+- **GitHub dans l'application** — parcourez les pull requests et les issues, et ouvrez un
+  worktree directement depuis une tâche.
+- **Ouverture rapide** — passez d'un worktree, d'un fichier, d'un agent ou d'une commande
+  à l'autre sans lâcher le clavier.
+- **Comptes et consommation** — utilisation et réinitialisation des quotas par
+  fournisseur, avec changement de compte sans nouvelle connexion.
+- **Markdown et aperçus** — éditez le Markdown dans un éditeur riche, et prévisualisez
+  images et PDF dans l'espace de travail.
+- **Notifications et état « non lu »** — sachez quand un agent a terminé ou attend une
+  action, et marquez les fils comme non lus pour y revenir plus tard.
+- **Des icônes familières** — Material Icon Theme, le même jeu que VS Code, dans
+  l'explorateur, les onglets, la recherche, le contrôle de source et les diffs.
+- **Prêt à l'emploi** — un nouveau profil s'ouvre avec l'apparence Oxeegen : thème
+  sombre, Cascadia Code et Monokai.
 
----
+## Pourquoi OxeeUI
 
-## Agents pris en charge
+- **Pensé pour de nombreux agents.** OxeeUI suit quel agent travaille où, ce qu'il a
+  modifié et quand il a besoin de vous.
+- **Du vrai git, relu sur place.** Chaque agent travaille sur une vraie branche, dans son
+  propre worktree de votre dépôt, et ses diffs, commentaires de ligne et commits sont dans
+  la même fenêtre.
+- **Une pile de bout en bout.** Oxeegen Hermes tourne sur les modèles d'Oxeegen — ceux-là
+  mêmes qui font tourner OxeeOffice — tandis que Claude Code, Codex et 27 autres agents
+  continuent de tourner à côté, avec leurs propres connexions.
+- **Prêt sans la mise en place.** Une pile d'agents est difficile à mettre en place.
+  Oxeegen fournit toute la plateforme en service géré mensuel, sur un ordinateur cloud
+  dédié.
+- **Ultra-Support 24/7.** Avec un contrat Oxeegen, l'équipe support d'Oxeegen prend en
+  charge l'assistance, les mises à jour, la maintenance et la supervision de la
+  plateforme.
+- **Là où tourne votre code.** Sur cette machine, dans WSL sous Windows, sur un hôte SSH,
+  ou dans un bureau virtuel dédié dans le centre de données d'Oxeegen.
+- **L'automatisation intégrée.** Des exécutions d'agents planifiées, chacune dans un
+  espace de travail neuf, et un agent coordinateur qui répartit le travail entre d'autres.
+- **Open source et confidentiel.** Sous licence MIT, gratuit, et sans aucune mesure
+  d'audience.
 
-Fonctionne avec **n'importe quel agent CLI** — s'il tourne dans un terminal, il tourne dans Orca.
+## Agents compatibles
 
-<p>
-  <a href="https://docs.anthropic.com/claude/docs/claude-code"><kbd><img src="../assets/claude-logo.svg" alt="Logo Claude Code" width="16" valign="middle" /> Claude Code</kbd></a> &nbsp;
-  <a href="https://github.com/openai/codex"><kbd><img src="https://www.google.com/s2/favicons?domain=openai.com&sz=64" alt="Logo Codex" width="16" valign="middle" /> Codex</kbd></a> &nbsp;
-  <a href="https://x.ai/cli"><kbd><img src="https://www.google.com/s2/favicons?domain=x.ai&sz=64" alt="Logo Grok" width="16" valign="middle" /> Grok</kbd></a> &nbsp;
-  <a href="https://cursor.com/cli"><kbd><img src="https://www.google.com/s2/favicons?domain=cursor.com&sz=64" alt="Logo Cursor" width="16" valign="middle" /> Cursor</kbd></a> &nbsp;
-  <a href="https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli"><kbd><img src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="Logo GitHub Copilot" width="16" valign="middle" /> GitHub Copilot</kbd></a> &nbsp;
-  <a href="https://dev.meta.ai/docs/muse-code"><kbd><img src="../../src/shared/agent-icons/muse.png" alt="Logo Muse" width="16" valign="middle" /> Muse</kbd></a> &nbsp;
-  <a href="https://deepseek-harness.github.io/deepseek-harness/"><kbd><img src="../../src/shared/agent-icons/dsh.png" alt="DeepSeek Harness logo" width="16" valign="middle" /> DeepSeek Harness</kbd></a> &nbsp;
-  <a href="https://zcode.z.ai/en/docs"><kbd><img src="../../src/shared/agent-icons/zcode.png" alt="Logo ZCode" width="16" valign="middle" /> ZCode</kbd></a> &nbsp;
-  <a href="https://opencode.ai/docs/cli/"><kbd><img src="https://www.google.com/s2/favicons?domain=opencode.ai&sz=64" alt="Logo OpenCode" width="16" valign="middle" /> OpenCode</kbd></a> &nbsp;
-  <a href="https://mimo.xiaomi.com/coder"><kbd><img src="https://www.google.com/s2/favicons?domain=mimo.xiaomi.com&sz=64" alt="Logo MiMo Code" width="16" valign="middle" /> MiMo Code</kbd></a> &nbsp;
-  <a href="https://agent.minimax.io/download"><kbd><img src="../../src/shared/agent-icons/minimax-code.png" alt="Logo MiniMax Code" width="16" valign="middle" /> MiniMax Code</kbd></a> &nbsp;
-  <a href="https://ampcode.com/manual#install"><kbd><img src="https://www.google.com/s2/favicons?domain=ampcode.com&sz=64" alt="Logo Amp" width="16" valign="middle" /> Amp</kbd></a> &nbsp;
-  <a href="https://openclaude.gitlawb.com/"><kbd><img src="../../resources/openclaude-logo.png" alt="Logo OpenClaude" width="16" valign="middle" /> OpenClaude</kbd></a> &nbsp;
-  <a href="https://antigravity.google/docs/getting-started?tab=cli"><kbd><img src="https://www.google.com/s2/favicons?domain=antigravity.google&sz=64" alt="Logo Antigravity" width="16" valign="middle" /> Antigravity</kbd></a> &nbsp;
-  <a href="https://pi.dev"><kbd><img src="https://pi.dev/favicon.svg" alt="Logo Pi" width="16" valign="middle" /> Pi</kbd></a> &nbsp;
-  <a href="https://omp.sh"><kbd><img src="https://omp.sh/favicon.svg" alt="Logo oh-my-pi" width="16" valign="middle" /> oh-my-pi</kbd></a> &nbsp;
-  <a href="https://hermes-agent.nousresearch.com/docs/"><kbd><img src="https://www.google.com/s2/favicons?domain=nousresearch.com&sz=64" alt="Logo Hermes Agent" width="16" valign="middle" /> Hermes Agent</kbd></a> &nbsp;
-  <a href="https://devin.ai/cli"><kbd><img src="https://www.google.com/s2/favicons?domain=devin.ai&sz=64" alt="Logo Devin" width="16" valign="middle" /> Devin</kbd></a> &nbsp;
-  <a href="https://goose-docs.ai/docs/quickstart/"><kbd><img src="https://www.google.com/s2/favicons?domain=goose-docs.ai&sz=64" alt="Logo Goose" width="16" valign="middle" /> Goose</kbd></a> &nbsp;
-  <a href="https://docs.augmentcode.com/cli/overview"><kbd><img src="https://www.google.com/s2/favicons?domain=augmentcode.com&sz=64" alt="Logo Auggie" width="16" valign="middle" /> Auggie</kbd></a> &nbsp;
-  <a href="https://github.com/autohandai/code-cli"><kbd><img src="https://www.google.com/s2/favicons?domain=autohand.ai&sz=64" alt="Logo Autohand Code" width="16" valign="middle" /> Autohand Code</kbd></a> &nbsp;
-  <a href="https://github.com/charmbracelet/crush"><kbd><img src="https://www.google.com/s2/favicons?domain=charm.sh&sz=64" alt="Logo Charm" width="16" valign="middle" /> Charm</kbd></a> &nbsp;
-  <a href="https://docs.cline.bot/cline-cli/overview"><kbd><img src="https://www.google.com/s2/favicons?domain=cline.bot&sz=64" alt="Logo Cline" width="16" valign="middle" /> Cline</kbd></a> &nbsp;
-  <a href="https://www.codebuddy.ai/cli"><kbd><img src="../../src/shared/agent-icons/codebuddy.png" alt="Logo CodeBuddy" width="16" valign="middle" /> CodeBuddy</kbd></a> &nbsp;
-  <a href="https://www.codebuff.com/docs/help/quick-start"><kbd><img src="https://www.google.com/s2/favicons?domain=codebuff.com&sz=64" alt="Logo Codebuff" width="16" valign="middle" /> Codebuff</kbd></a> &nbsp;
-  <a href="https://freebuff.com"><kbd><img src="../../src/shared/agent-icons/freebuff.png" alt="Logo Freebuff" width="16" valign="middle" /> Freebuff</kbd></a> &nbsp;
-  <a href="https://commandcode.ai/docs/quickstart"><kbd><img src="https://www.google.com/s2/favicons?domain=commandcode.ai&sz=64" alt="Logo Command Code" width="16" valign="middle" /> Command Code</kbd></a> &nbsp;
-  <a href="https://docs.continue.dev/cli/quickstart"><kbd><img src="https://www.google.com/s2/favicons?domain=continue.dev&sz=64" alt="Logo Continue" width="16" valign="middle" /> Continue</kbd></a> &nbsp;
-  <a href="https://docs.factory.ai/cli/getting-started/quickstart"><kbd><img src="../assets/droid-logo.svg" alt="Logo Droid" width="16" valign="middle" /> Droid</kbd></a> &nbsp;
-  <a href="https://kilo.ai/docs/cli"><kbd><img src="https://raw.githubusercontent.com/Kilo-Org/kilocode/main/packages/kilo-vscode/assets/icons/kilo-light.svg" alt="Logo Kilocode" width="16" valign="middle" /> Kilocode</kbd></a> &nbsp;
-  <a href="https://www.kimi.com/code/docs/en/kimi-code-cli/getting-started.html"><kbd><img src="https://www.google.com/s2/favicons?domain=moonshot.cn&sz=64" alt="Logo Kimi" width="16" valign="middle" /> Kimi</kbd></a> &nbsp;
-  <a href="https://kiro.dev/docs/cli/"><kbd><img src="https://www.google.com/s2/favicons?domain=kiro.dev&sz=64" alt="Logo Kiro" width="16" valign="middle" /> Kiro</kbd></a> &nbsp;
-  <a href="https://github.com/mistralai/mistral-vibe"><kbd><img src="https://www.google.com/s2/favicons?domain=mistral.ai&sz=64" alt="Logo Mistral Vibe" width="16" valign="middle" /> Mistral Vibe</kbd></a> &nbsp;
-  <a href="https://docs.qoder.com/cli/overview"><kbd><img src="../../src/shared/agent-icons/qoder.png" alt="Logo Qoder" width="16" valign="middle" /> Qoder</kbd></a> &nbsp;
-  <a href="https://github.com/QwenLM/qwen-code"><kbd><img src="https://www.google.com/s2/favicons?domain=qwenlm.github.io&sz=64" alt="Logo Qwen Code" width="16" valign="middle" /> Qwen Code</kbd></a> &nbsp;
-  <a href="https://support.atlassian.com/rovo/docs/install-and-run-rovo-dev-cli-on-your-device/"><kbd><img src="https://www.google.com/s2/favicons?domain=atlassian.com&sz=64" alt="Logo Rovo Dev" width="16" valign="middle" /> Rovo Dev</kbd></a> &nbsp;
-  <a href="https://github.com/PrimeIntellect-ai/prime-agent"><kbd><img src="../../src/shared/agent-icons/prime-agent.png" alt="Logo Prime Agent" width="16" valign="middle" /> Prime Agent</kbd></a> &nbsp;
-  <a href="https://github.com/AntigmaLabs/ante-preview"><kbd><img src="../../src/shared/agent-icons/ante.png" alt="Logo Ante" width="16" valign="middle" /> Ante</kbd></a> &nbsp;
-  <a href="https://aider.chat/docs/"><kbd><img src="https://www.google.com/s2/favicons?domain=aider.chat&sz=64" alt="Logo Aider" width="16" valign="middle" /> Aider</kbd></a> &nbsp;
-  <a href="https://github.com/esengine/DeepSeek-Reasonix"><kbd><img src="../../src/shared/agent-icons/reasonix.png" alt="Logo Reasonix" width="16" valign="middle" /> Reasonix</kbd></a> &nbsp;
-  <a href="https://github.com/openclaw/openclaw"><kbd><img src="../../src/shared/agent-icons/openclaw.png" alt="Logo OpenClaw" width="16" valign="middle" /> OpenClaw</kbd></a> &nbsp;
-  <a href="https://docs.trae.cn/cli_get-started-with-trae-cli"><kbd><img src="../../src/shared/agent-icons/trae.png" alt="Logo Trae" width="16" valign="middle" /> Trae</kbd></a> &nbsp;
-  <kbd>+ n'importe quel agent CLI</kbd>
-</p>
+Compatible avec **tous les agents en ligne de commande**. Ceux-ci sont reconnus
+d'emblée :
 
----
+<table>
+<tr>
+<td><a href="https://ampcode.com/manual#install"><img src="https://www.google.com/s2/favicons?domain=ampcode.com&sz=64" width="16" height="16" alt="" /> Amp</a></td>
+<td><a href="https://antigravity.google/docs/cli-overview"><img src="https://www.google.com/s2/favicons?domain=antigravity.google&sz=64" width="16" height="16" alt="" /> Antigravity</a></td>
+<td><a href="https://docs.augmentcode.com/cli/overview"><img src="https://www.google.com/s2/favicons?domain=augmentcode.com&sz=64" width="16" height="16" alt="" /> Auggie</a></td>
+<td><a href="https://github.com/autohandai/code-cli"><img src="https://www.google.com/s2/favicons?domain=autohand.ai&sz=64" width="16" height="16" alt="" /> Autohand Code</a></td>
+<td><a href="https://docs.anthropic.com/claude/docs/claude-code"><img src="../../brand/assets/readme/agents/claude.svg" width="16" height="16" alt="" /> Claude Code</a></td>
+</tr>
+<tr>
+<td><a href="https://docs.cline.bot/cline-cli/overview"><img src="https://www.google.com/s2/favicons?domain=cline.bot&sz=64" width="16" height="16" alt="" /> Cline</a></td>
+<td><a href="https://www.codebuff.com/docs/help/quick-start"><img src="https://www.google.com/s2/favicons?domain=codebuff.com&sz=64" width="16" height="16" alt="" /> Codebuff</a></td>
+<td><a href="https://github.com/openai/codex"><img src="https://www.google.com/s2/favicons?domain=openai.com&sz=64" width="16" height="16" alt="" /> Codex</a></td>
+<td><a href="https://commandcode.ai/docs/quickstart"><img src="https://www.google.com/s2/favicons?domain=commandcode.ai&sz=64" width="16" height="16" alt="" /> Command Code</a></td>
+<td><a href="https://docs.continue.dev/guides/cli"><img src="https://www.google.com/s2/favicons?domain=continue.dev&sz=64" width="16" height="16" alt="" /> Continue</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/charmbracelet/crush"><img src="https://www.google.com/s2/favicons?domain=charm.sh&sz=64" width="16" height="16" alt="" /> Crush</a></td>
+<td><a href="https://cursor.com/cli"><img src="https://www.google.com/s2/favicons?domain=cursor.com&sz=64" width="16" height="16" alt="" /> Cursor</a></td>
+<td><a href="https://devin.ai/cli"><img src="https://www.google.com/s2/favicons?domain=devin.ai&sz=64" width="16" height="16" alt="" /> Devin</a></td>
+<td><a href="https://docs.factory.ai/cli/getting-started/quickstart"><img src="../../brand/assets/readme/agents/droid.svg" width="16" height="16" alt="" /> Droid</a></td>
+<td><a href="https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli"><img src="https://www.google.com/s2/favicons?domain=github.com&sz=64" width="16" height="16" alt="" /> GitHub Copilot</a></td>
+</tr>
+<tr>
+<td><a href="https://block.github.io/goose/docs/quickstart/"><img src="https://www.google.com/s2/favicons?domain=goose-docs.ai&sz=64" width="16" height="16" alt="" /> Goose</a></td>
+<td><a href="https://x.ai/cli"><img src="https://www.google.com/s2/favicons?domain=x.ai&sz=64" width="16" height="16" alt="" /> Grok</a></td>
+<td><a href="https://hermes-agent.nousresearch.com/docs/"><img src="https://www.google.com/s2/favicons?domain=nousresearch.com&sz=64" width="16" height="16" alt="" /> Hermes Agent</a></td>
+<td><a href="https://kilo.ai/docs/cli"><img src="https://www.google.com/s2/favicons?domain=kilo.ai&sz=64" width="16" height="16" alt="" /> Kilo Code</a></td>
+<td><a href="https://www.kimi.com/code/docs/en/kimi-code-cli/getting-started.html"><img src="https://www.google.com/s2/favicons?domain=moonshot.cn&sz=64" width="16" height="16" alt="" /> Kimi</a></td>
+</tr>
+<tr>
+<td><a href="https://kiro.dev/docs/cli/"><img src="https://www.google.com/s2/favicons?domain=kiro.dev&sz=64" width="16" height="16" alt="" /> Kiro</a></td>
+<td><a href="https://mimo.xiaomi.com/coder"><img src="https://www.google.com/s2/favicons?domain=mimo.xiaomi.com&sz=64" width="16" height="16" alt="" /> MiMo Code</a></td>
+<td><a href="https://github.com/mistralai/mistral-vibe"><img src="https://www.google.com/s2/favicons?domain=mistral.ai&sz=64" width="16" height="16" alt="" /> Mistral Vibe</a></td>
+<td><a href="https://omp.sh"><img src="https://omp.sh/favicon.svg" width="16" height="16" alt="" /> oh-my-pi</a></td>
+<td><a href="https://openclaude.gitlawb.com/"><img src="../../brand/assets/readme/agents/openclaude.png" width="16" height="16" alt="" /> OpenClaude</a></td>
+</tr>
+<tr>
+<td><a href="https://opencode.ai/docs/cli/"><img src="https://www.google.com/s2/favicons?domain=opencode.ai&sz=64" width="16" height="16" alt="" /> OpenCode</a></td>
+<td><a href="https://pi.dev"><img src="https://pi.dev/favicon.svg" width="16" height="16" alt="" /> Pi</a></td>
+<td><a href="https://github.com/QwenLM/qwen-code"><img src="https://www.google.com/s2/favicons?domain=qwenlm.github.io&sz=64" width="16" height="16" alt="" /> Qwen Code</a></td>
+<td><a href="https://support.atlassian.com/rovo/docs/install-and-run-rovo-dev-cli-on-your-device/"><img src="https://www.google.com/s2/favicons?domain=atlassian.com&sz=64" width="16" height="16" alt="" /> Rovo Dev</a></td>
+<td><b>+ tout agent CLI</b></td>
+</tr>
+</table>
 
-## Installation
+## Moteurs d'IA
 
-### Desktop — macOS, Windows, Linux
+**Oxeegen Hermes.** Le moteur principal d'OxeeUI est Oxeegen Hermes, la version
+d'Oxeegen de l'agent Hermes. Il appelle les modèles d'Oxeegen — Max, Pro, Flash et
+Instant — par l'API Oxeegen : les mêmes modèles et la même API qu'OxeeOffice, servis
+depuis les serveurs d'Oxeegen dans une région US et une région UE, chacune avec ses
+propres clés.
 
-- **[Télécharger depuis orca.dev](https://orca.dev/download)**
-- Ou récupérez un build directement : [macOS Apple Silicon](https://github.com/stablyai/orca/releases/latest/download/orca-macos-arm64.dmg) · [macOS Intel](https://github.com/stablyai/orca/releases/latest/download/orca-macos-x64.dmg) · [Windows (.exe)](https://github.com/stablyai/orca/releases/latest/download/orca-windows-setup.exe) · [Linux AppImage](https://github.com/stablyai/orca/releases/latest/download/orca-linux.AppImage) · [Tous les builds](https://github.com/stablyai/orca/releases/latest)
+**Géré par Oxeegen.** Assembler un agent, l'accès aux modèles, les clés, les
+environnements d'exécution et les hôtes distants, c'est là que la plupart des équipes
+calent. Avec un contrat Oxeegen, toute la plateforme tourne dans un bureau virtuel (VDI)
+dédié dans le centre de données cloud d'Oxeegen, installée et configurée, en forfait
+mensuel géré par Oxeegen et couvert par l'**Ultra-Support 24/7** : assistance, mises à
+jour, maintenance et supervision. Voir les
+[ordinateurs cloud d'Oxeegen](https://www.oxeegen.com/computer).
 
-_Ou via un gestionnaire de paquets :_
+**Tout autre agent.** OxeeUI n'appelle jamais de modèle lui-même — c'est chaque agent qui
+le fait, avec ce qu'il est configuré pour utiliser : un forfait Claude ou ChatGPT, une
+clé d'API, ou un endpoint auto-hébergé. Les agents qui acceptent un fournisseur
+compatible OpenAI personnalisé, comme OpenCode, Qwen Code, Cline ou Kilo Code, peuvent
+aussi utiliser l'API Oxeegen : renseignez l'endpoint et la clé dans la configuration
+propre à l'agent, ou en variables d'environnement dans **Paramètres → Agents**.
+
+**Comptes et environnements.** **Paramètres → Comptes** passe d'une connexion Claude ou
+Codex à l'autre sans vous reconnecter, et affiche l'utilisation en direct et les
+réinitialisations de quotas. Les agents tournent sur cette machine, dans WSL ou sur un
+hôte SSH ; **Paramètres → Agents** définit l'agent par défaut et le mode d'autorisation
+par défaut, **Yolo** ou **Manuel**.
+
+## La pile Oxeegen
+
+Oxeegen construit une **pile d'IA souveraine** : ses propres modèles, servis depuis ses
+propres serveurs d'inférence, et les applications de bureau qui les mettent au travail.
+
+|                                                           |                                                                                                                                              |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Modèles Oxeegen**                                       | Max, Pro, Flash et Instant, qui tournent sur les serveurs d'Oxeegen et sont servis par une API compatible OpenAI, avec des régions US et UE. |
+| **Oxeegen Hermes**                                        | La version d'Oxeegen de l'agent Hermes, qui tourne sur les modèles d'Oxeegen — le moteur principal d'OxeeUI.                                 |
+| **[OxeeOffice](https://github.com/Oxeegen/OxeeOffice)**   | La suite bureautique IA : fichiers Word, Excel, PowerPoint et PDF, édités avec une IA qui tourne sur les modèles d'Oxeegen.                  |
+| **[VOxee](https://github.com/Oxeegen/VOxee)**             | La voix en texte : dictée, transcription de réunions et notes, sur les modèles auto-hébergés d'Oxeegen.                                      |
+| **OxeeUI**                                                | L'environnement de développement agentique — ce dépôt.                                                                                       |
+| **[Ordinateurs cloud](https://www.oxeegen.com/computer)** | Des bureaux virtuels gérés dans le centre de données d'Oxeegen, avec l'Ultra-Support 24/7, dont une plateforme OxeeUI dédiée.                |
+
+OxeeUI est le poste du développeur dans cette pile. Il fait tourner Oxeegen Hermes et les
+agents de code que votre équipe utilise déjà, sur votre propre machine ou dans un
+ordinateur cloud Oxeegen — voir [Moteurs d'IA](#moteurs-dia).
+
+## Téléchargement
+
+| Plateforme             | Configuration requise     | Téléchargement                                                                                                            |
+| ---------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **Windows** (x64)      | Windows 10 ou plus récent | [`oxeeui-windows-setup.exe`](https://github.com/Oxeegen/OxeeUI/releases/latest/download/oxeeui-windows-setup.exe)         |
+| **Linux** (x86_64)     | Environnement FUSE 2      | [`oxeeui-linux-x86_64.AppImage`](https://github.com/Oxeegen/OxeeUI/releases/latest/download/oxeeui-linux-x86_64.AppImage) |
+| **macOS** (puce Apple) | macOS 13.4 ou plus récent | [`oxeeui-macos-arm64.dmg`](https://github.com/Oxeegen/OxeeUI/releases/latest/download/oxeeui-macos-arm64.dmg)             |
+
+Toutes les versions et leurs notes sont sur la page [Releases](https://github.com/Oxeegen/OxeeUI/releases).
+Les installateurs **ne sont pas signés** : au premier lancement, Windows SmartScreen
+affiche un avertissement — choisissez **Informations complémentaires → Exécuter quand
+même**.
+
+<details>
+<summary><b>Ouvrir OxeeUI sur un Mac</b></summary>
+
+Ouvrez l'image disque et glissez OxeeUI dans Applications. L'application n'est pas encore
+signée avec un certificat Apple Developer : macOS bloque donc le premier lancement.
+Essayez de l'ouvrir une fois, puis allez dans **Réglages Système → Confidentialité et
+sécurité** et choisissez **Ouvrir quand même**. macOS ne le demande que la première fois.
+
+Sur Mac, les mises à jour s'installent à la main : OxeeUI vous prévient quand une nouvelle
+version est disponible et propose le téléchargement. Glissez la nouvelle copie à la place
+de l'ancienne, puis autorisez-la une fois. Vos réglages sont conservés.
+
+</details>
+
+<details>
+<summary><b>Lancer l'AppImage sous Linux</b></summary>
+
+L'AppImage s'exécute sur place. Installez l'environnement FUSE 2 s'il manque
+(`sudo apt install libfuse2` ; sous Ubuntu 24.04, le paquet s'appelle `libfuse2t64`),
+rendez le fichier exécutable, puis lancez-le :
 
 ```bash
-# macOS (Homebrew)
-# Utilisez toujours le nom complet ; `orca` seul est un cask Plotly sans rapport.
-brew install --cask stablyai/orca/orca
-# Mettre à jour une installation existante
-brew upgrade --cask stablyai/orca/orca
-# Versions candidates (en conflit avec le cask stable ; désinstallez-le d'abord)
-brew install --cask stablyai/orca/orca@rc
-
-# Arch Linux (AUR) — ou stably-orca-git pour compiler depuis les sources
-yay -S stably-orca-bin
+chmod +x oxeeui-linux-x86_64.AppImage
+./oxeeui-linux-x86_64.AppImage
 ```
 
-### Application mobile — iOS, Android
+</details>
 
-Associez-la à l'app de bureau pour surveiller et piloter vos agents depuis votre téléphone.
+## FAQ
 
-- **iOS :** [Télécharger sur l'App Store](https://apps.apple.com/us/app/orca-ide/id6766130217)
-- **Android :** [Google Play](https://play.google.com/store/apps/details?id=dev.orca.app) · [Télécharger l'APK](https://orca.dev/download/android) · [Guide d'installation](https://orca.dev/docs/android-apk)
+<details>
+<summary><b>OxeeUI est-il gratuit ?</b></summary>
 
----
+Oui. OxeeUI est un logiciel open source distribué sous licence MIT. Oxeegen Hermes
+utilise une clé d'API Oxeegen, les autres agents vos propres abonnements ou clés d'API,
+et la plateforme cloud gérée avec l'Ultra-Support 24/7 est un forfait mensuel proposé
+par Oxeegen.
 
-## Communauté &amp; support
+</details>
 
-- **Discord :** Rejoignez la communauté sur **[Discord](https://discord.gg/fzjDKHxv8Q)**.
-- **Twitter / X :** Suivez **[@orca_build](https://x.com/orca_build)** pour les news et annonces.
-- **WeChat :** [Rejoignez le groupe WeChat de la communauté Orca](https://orca.dev/wechat). Si le groupe est complet, revenez dans 24 heures.
-- **Feedback &amp; idées :** On ship vite. Il manque quelque chose ? [Demandez une feature](https://github.com/stablyai/orca/issues).
-- **Confidentialité :** Voir la [doc confidentialité &amp; télémétrie](https://orca.dev/docs/telemetry) pour ce qu'Orca collecte en anonyme et comment désactiver la télémétrie.
-- **Soutenez-nous :** [Mettez une star](https://github.com/stablyai/orca) sur ce repo pour suivre nos ships quotidiens.
+<details>
+<summary><b>Avec quels agents de code fonctionne-t-il ?</b></summary>
 
----
+Avec tout agent qui tourne dans un terminal. Ceux de la liste
+[Agents compatibles](#agents-compatibles) sont reconnus d'emblée ; tout autre agent en
+ligne de commande tourne dans un onglet de terminal classique.
+
+</details>
+
+<details>
+<summary><b>OxeeUI envoie-t-il mon code quelque part ?</b></summary>
+
+Non. Les dépôts et les worktrees restent sur votre machine, ou sur les hôtes SSH que vous
+connectez. Les builds d'OxeeUI ne contiennent aucune clé d'analytics : aucune donnée
+d'utilisation n'est envoyée. Les agents que vous lancez échangent avec leurs propres
+fournisseurs de modèles, exactement comme dans n'importe quel terminal.
+
+</details>
+
+<details>
+<summary><b>Puis-je utiliser les modèles d'Oxeegen ?</b></summary>
+
+Oui. Oxeegen Hermes tourne dessus, tout comme n'importe quel agent qui accepte un
+endpoint compatible OpenAI personnalisé, comme OpenCode, Qwen Code, Cline ou Kilo Code.
+Les clés sont délivrées par région (US ou UE) ; [Moteurs d'IA](#moteurs-dia) explique où
+renseigner l'endpoint et la clé.
+
+</details>
+
+<details>
+<summary><b>Oxeegen peut-il l'héberger et le gérer pour nous ?</b></summary>
+
+Oui. Avec un contrat Oxeegen, toute la plateforme tourne dans un bureau virtuel dédié
+dans le centre de données cloud d'Oxeegen, installée et configurée, en forfait mensuel
+géré avec l'Ultra-Support 24/7. Voir les
+[ordinateurs cloud d'Oxeegen](https://www.oxeegen.com/computer).
+
+</details>
+
+<details>
+<summary><b>Les agents peuvent-ils tourner sur une machine distante ?</b></summary>
+
+Oui. Les worktrees SSH donnent à un agent un hôte distant avec édition de fichiers, git
+et terminaux, et se reconnectent automatiquement en cas de coupure.
+
+</details>
+
+<details>
+<summary><b>Existe-t-il une version macOS ?</b></summary>
+
+Oui, pour les Mac à puce Apple sous macOS 13.4 ou plus récent. L'application n'est pas
+encore signée avec un certificat Apple Developer : le premier lancement doit être autorisé
+dans Réglages Système ; voir [Téléchargement](#téléchargement). Il n'y a pas de version
+Intel.
+
+</details>
+
+<details>
+<summary><b>Pourquoi Windows affiche-t-il un avertissement à l'installation ?</b></summary>
+
+L'installateur n'est pas encore signé, donc SmartScreen ne le reconnaît pas. Choisissez
+**Informations complémentaires → Exécuter quand même**.
+
+</details>
 
 ## Développement
 
-Envie de contribuer ou de lancer le projet en local ? Consultez notre guide [CONTRIBUTING.md](../../.github/CONTRIBUTING.md), et [ARCHITECTURE.md](../ARCHITECTURE.md) pour un plan du code.
+```bash
+pnpm install
+pnpm dev
+```
 
-<a href="https://github.com/stablyai/orca/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=stablyai/orca&max=500&columns=30" alt="Contributeurs Orca" />
-</a>
-
-<p align="center">
-  <img src="../assets/star-history.png" alt="Graphique d'historique des étoiles GitHub pour stablyai/orca" width="880" />
-</p>
-
-## Builds signés
-
-Signature de code Windows sponsorisée / fournie par [SignPath.io](https://signpath.io), certificat par [SignPath Foundation](https://signpath.org).
+Les vérifications, la création des installateurs et les releases sont décrites dans
+[CONTRIBUTING.md](../../.github/CONTRIBUTING.md) (en anglais).
 
 ## Licence
 
-Orca est libre et open source sous la [licence MIT](../../LICENSE).
+OxeeUI est un logiciel open source distribué sous [licence MIT](../../LICENSE).
+
+Maintenu par [Oxeegen](https://oxeegen.com).

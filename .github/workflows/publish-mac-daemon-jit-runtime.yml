@@ -33,7 +33,7 @@ jobs:
   # Compiles the runtime. No secrets, no write access.
   build:
     needs: plan
-    if: needs.plan.outputs.builds != '[]'
+    if: github.repository == 'stablyai/orca' && (needs.plan.outputs.builds != '[]')
     strategy:
       fail-fast: false
       matrix:
@@ -78,7 +78,7 @@ jobs:
   sign:
     needs: [plan, build]
     # Repeats the environment's main-only rule in case that is ever loosened.
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.plan.result == 'success' && needs.plan.outputs.builds != '[]' }}
+    if: ${{ github.repository == 'stablyai/orca' && (!cancelled() && github.ref == 'refs/heads/main' && needs.plan.result == 'success' && needs.plan.outputs.builds != '[]') }}
     strategy:
       fail-fast: false
       matrix:
@@ -175,7 +175,7 @@ jobs:
   # First run of the signed helper, on a fresh machine that never held the signing secrets.
   check:
     needs: [plan, sign]
-    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.builds != '[]' }}
+    if: ${{ github.repository == 'stablyai/orca' && (!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.builds != '[]') }}
     strategy:
       fail-fast: false
       matrix:
@@ -219,7 +219,7 @@ jobs:
   # Runs no repository code and holds no signing secrets.
   publish:
     needs: [plan, check]
-    if: ${{ !cancelled() && !contains(inputs.tag, '-adhoc.') && needs.plan.result == 'success' && needs.plan.outputs.builds != '[]' }}
+    if: ${{ github.repository == 'stablyai/orca' && (!cancelled() && !contains(inputs.tag, '-adhoc.') && needs.plan.result == 'success' && needs.plan.outputs.builds != '[]') }}
     strategy:
       fail-fast: false
       matrix:

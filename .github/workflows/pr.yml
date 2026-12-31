@@ -38,7 +38,7 @@ env:
 jobs:
   # Keep required verify present for docs-only PRs while routing expensive jobs by inputs; empty diffs fail closed to full checks.
   code_paths:
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
+    if: github.repository == 'stablyai/orca' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true)
     name: detect changes and check repository guards
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 5
@@ -246,7 +246,7 @@ jobs:
   preflight:
     name: static analysis
     needs: [code_paths]
-    if: needs.code_paths.outputs.static_analysis == 'true' || needs.code_paths.outputs.managed_hook_node18 == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.code_paths.outputs.static_analysis == 'true' || needs.code_paths.outputs.managed_hook_node18 == 'true')
     # Free hosted ARM: no job on the gate's critical path waits for preflight.
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 180
@@ -474,7 +474,7 @@ jobs:
   preflight_quality:
     name: code quality
     needs: [code_paths]
-    if: needs.code_paths.outputs.static_analysis == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.code_paths.outputs.static_analysis == 'true')
     # Its own runner: type-aware and changed-code quality checks queued behind Wave 1 lint for memory.
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
@@ -537,7 +537,7 @@ jobs:
   typecheck:
     name: typecheck
     needs: [code_paths]
-    if: needs.code_paths.outputs.typecheck == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.code_paths.outputs.typecheck == 'true')
     # Its own runner: sharing preflight's queued it behind the type-aware lint for memory.
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
@@ -585,7 +585,7 @@ jobs:
   preflight_generated:
     name: localization and generated files
     needs: [code_paths]
-    if: needs.code_paths.outputs.static_analysis == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.code_paths.outputs.static_analysis == 'true')
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
 
@@ -668,7 +668,7 @@ jobs:
   preflight_ratchets:
     name: ratchets
     needs: [code_paths]
-    if: needs.code_paths.outputs.static_analysis == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.code_paths.outputs.static_analysis == 'true')
     # Dedicated 4-vCPU runner so ratchets use all cores without contending with localization checks.
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
@@ -697,7 +697,7 @@ jobs:
   orcad_terminal_smoke:
     name: orcad terminal smoke
     needs: [code_paths]
-    if: needs.code_paths.outputs.static_analysis == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.code_paths.outputs.static_analysis == 'true')
     # Its own runner: the ~90s bundle and boot were static analysis's tail.
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
@@ -755,7 +755,7 @@ jobs:
   xterm_build:
     name: vendored xterm
     needs: [code_paths]
-    if: needs.code_paths.outputs.xterm_build == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.code_paths.outputs.xterm_build == 'true')
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 20
     env:
@@ -783,7 +783,7 @@ jobs:
   fish_test:
     name: fish integration test
     needs: [code_paths]
-    if: needs.code_paths.outputs.test == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.code_paths.outputs.test == 'true')
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
     steps:
@@ -828,7 +828,7 @@ jobs:
 
   test:
     needs: [code_paths]
-    if: needs.code_paths.outputs.test == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.code_paths.outputs.test == 'true')
     uses: ./.github/workflows/unit-tests.yml
     with:
       node_versions: '["24"]'
@@ -841,7 +841,7 @@ jobs:
   mobile_web_app:
     name: mobile web app bundle
     needs: [code_paths]
-    if: needs.code_paths.outputs.mobile_web_app == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.code_paths.outputs.mobile_web_app == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
@@ -947,7 +947,7 @@ jobs:
   cross-version-wire:
     name: cross-version wire compatibility
     needs: [code_paths]
-    if: needs.code_paths.outputs.cross-version-wire == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.code_paths.outputs.cross-version-wire == 'true')
     # Why ARM: source-only: tagged checkout plus in-process vitest, no docker or browser.
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 180
@@ -998,10 +998,12 @@ jobs:
     name: managed hooks on Node 18
     needs: [code_paths, preflight]
     if: >-
+      github.repository == 'stablyai/orca' && (
       !cancelled() &&
       needs.code_paths.result == 'success' &&
       needs.code_paths.outputs.managed_hook_node18 == 'true' &&
       needs.preflight.result == 'success'
+      )
     # Retain the required check while sharing preflight's checkout and built packages.
     runs-on: ubuntu-slim
     timeout-minutes: 5
@@ -1019,7 +1021,7 @@ jobs:
   package:
     name: package
     needs: [code_paths]
-    if: needs.code_paths.outputs.package == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.code_paths.outputs.package == 'true')
     runs-on: ubuntu-24.04
     # Let the serial Docker gates reach their own deadlines and report cleanup failures.
     timeout-minutes: 90
@@ -1267,7 +1269,7 @@ jobs:
   package_windows_tests:
     name: package tests (windows)
     needs: [code_paths]
-    if: needs.code_paths.outputs.package_windows_tests == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.code_paths.outputs.package_windows_tests == 'true')
     runs-on: windows-2022
     timeout-minutes: 30
 
@@ -1348,7 +1350,7 @@ jobs:
   package_windows:
     name: package (windows)
     needs: [code_paths]
-    if: needs.code_paths.outputs.package_windows == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.code_paths.outputs.package_windows == 'true')
     runs-on: windows-2022
     timeout-minutes: 30
 
@@ -1489,7 +1491,7 @@ jobs:
     name: e2e
     # The spec list comes from path detection. Static analysis runs independently and still gates merge.
     needs: code_paths
-    if: needs.code_paths.outputs.e2e_should_run == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.code_paths.outputs.e2e_should_run == 'true')
     # Why: reusable e2e.yml only checkouts, builds, and uploads artifacts.
     permissions:
       contents: read
@@ -1507,7 +1509,7 @@ jobs:
   windows_wsl:
     name: real WSL terminal
     needs: code_paths
-    if: needs.code_paths.outputs.wsl_source_changed == 'true'
+    if: github.repository == 'stablyai/orca' && (needs.code_paths.outputs.wsl_source_changed == 'true')
     permissions:
       contents: read
     uses: ./.github/workflows/windows-wsl-e2e.yml
@@ -1519,9 +1521,11 @@ jobs:
     name: dependency isolation under the global virtual store
     needs: [code_paths]
     if: >-
+      github.repository == 'stablyai/orca' && (
       !cancelled() &&
       needs.code_paths.result == 'success' &&
       needs.code_paths.outputs.dependency_isolation == 'true'
+      )
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -1571,7 +1575,7 @@ jobs:
   verify:
     name: PR checks passed
     # Publish an explicit result after every required dependency settles.
-    if: ${{ !cancelled() && github.event.pull_request.draft != true }}
+    if: ${{ github.repository == 'stablyai/orca' && (!cancelled() && github.event.pull_request.draft != true) }}
     needs:
       - code_paths
       - preflight
